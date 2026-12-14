@@ -310,7 +310,7 @@
             animation: photoExitRight 0.56s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
-        /* Animations d'entrée choregraphiées */
+        /* Animations d'entrée chorégraphiées */
         body.enter-from-left .content-card {
             animation: cardEnterFromLeft 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
         }
@@ -562,7 +562,7 @@
                 <button class="nav-item active" data-active="true" onclick="smoothNavigate('index.html', 'stay', this)">
                     <i class="fas fa-home"></i><span>Accueil</span>
                 </button>
-                <button class="nav-item" onclick="smoothNavigate('infos.html', 'right', this)">
+                <button class="nav-item" onclick="smoothNavigate('profil.html', 'right', this)">
                     <i class="fas fa-user"></i><span>Profil</span>
                 </button>
                 <button class="nav-item" onclick="smoothNavigate('projets.html', 'right', this)">
@@ -620,7 +620,6 @@
             sessionStorage.removeItem('portfolioNavDir');
         })();
 
-        // Gère aussi le retour arrière navigateur (bfcache)
         window.addEventListener('pageshow', (e) => {
             if (e.persisted) {
                 document.body.classList.remove('is-leaving', 'leave-to-right', 'leave-to-left');
@@ -632,7 +631,6 @@
             if (direction === 'stay' || isNavigating) return;
             isNavigating = true;
 
-            // Fait glisser la pilule vers l'onglet cliqué avant le changement de page
             if (btnEl && window.moveNavPillTo) {
                 window.moveNavPillTo(btnEl);
             }
