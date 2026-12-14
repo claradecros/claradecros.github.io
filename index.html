@@ -9,11 +9,47 @@
     <style>
         :root {
             --bg: #f8f6f4;
+            --bg-end: #f1ebe5;
             --beige: #e8dfd8;
             --rose: #d4a3a3;
             --rose-soft: #e7c8c8;
             --text: #2f2f2f;
             --white: #ffffff;
+            --nav-bg: rgba(255, 255, 255, 0.82);
+            --nav-border: rgba(255, 255, 255, 0.95);
+            --card-bg: rgba(255, 255, 255, 0.68);
+            --card-border: rgba(255, 255, 255, 0.92);
+            --pill-bg: linear-gradient(135deg, var(--rose-soft), rgba(232, 223, 216, 0.85));
+            --pill-border: rgba(212, 163, 163, 0.45);
+            --shadow-color: rgba(47, 47, 47, 0.08);
+            --glow-color: rgba(212, 163, 163, 0.22);
+            --radial-1: #e7c8c8;
+            --radial-2: #d4a3a3;
+            --radial-3: #e8dfd8;
+        }
+
+        /* =========================================================
+           MODE SOMBRE DANS DES TEINTES VIOLACÉES
+           ========================================================= */
+        body.dark-mode {
+            --bg: #14101d;
+            --bg-end: #1c1629;
+            --beige: #2c233f;
+            --rose: #a882dd;
+            --rose-soft: #6c4d9c;
+            --text: #f3effa;
+            --white: #241d35;
+            --nav-bg: rgba(29, 23, 44, 0.78);
+            --nav-border: rgba(168, 130, 221, 0.28);
+            --card-bg: rgba(28, 22, 42, 0.72);
+            --card-border: rgba(168, 130, 221, 0.25);
+            --pill-bg: linear-gradient(135deg, rgba(168, 130, 221, 0.34), rgba(108, 77, 156, 0.42));
+            --pill-border: rgba(196, 167, 240, 0.42);
+            --shadow-color: rgba(6, 4, 12, 0.45);
+            --glow-color: rgba(142, 98, 209, 0.28);
+            --radial-1: rgba(114, 72, 179, 0.42);
+            --radial-2: rgba(154, 108, 219, 0.32);
+            --radial-3: rgba(74, 48, 122, 0.45);
         }
 
         * {
@@ -25,24 +61,26 @@
             padding: 0;
             min-height: 100vh;
             font-family: 'Poppins', sans-serif;
-            background: linear-gradient(120deg, #f8f6f4, #f1ebe5);
+            background: linear-gradient(120deg, var(--bg), var(--bg-end));
             color: var(--text);
             overflow-x: hidden;
+            transition: background 0.55s ease, color 0.45s ease;
         }
 
-        /* Fond radial animé d'origine conservé exactement */
+        /* Fond radial animé */
         body::before {
             content: "";
             position: fixed;
             inset: -50%;
             width: 200%;
             height: 200%;
-            background: radial-gradient(circle at 30% 30%, #e7c8c8 0%, transparent 40%),
-                        radial-gradient(circle at 70% 60%, #d4a3a3 0%, transparent 40%),
-                        radial-gradient(circle at 50% 80%, #e8dfd8 0%, transparent 40%);
+            background: radial-gradient(circle at 30% 30%, var(--radial-1) 0%, transparent 40%),
+                        radial-gradient(circle at 70% 60%, var(--radial-2) 0%, transparent 40%),
+                        radial-gradient(circle at 50% 80%, var(--radial-3) 0%, transparent 40%);
             animation: moveBg 12s infinite alternate ease-in-out;
             z-index: 0;
             pointer-events: none;
+            transition: background 0.6s ease;
         }
 
         @keyframes moveBg {
@@ -50,7 +88,7 @@
             100% { transform: translate(-10%, -10%); }
         }
 
-        /* Canvas constellation bien visible au-dessus du fond radial */
+        /* Canvas constellation */
         #constellation-canvas {
             position: fixed;
             inset: 0;
@@ -58,6 +96,106 @@
             height: 100%;
             z-index: 1;
             pointer-events: none;
+        }
+
+        /* =========================================================
+           CURSEUR SOLEIL / LUNE EN HAUT À DROITE
+           ========================================================= */
+        .theme-switch-wrapper {
+            position: fixed;
+            top: 26px;
+            right: 28px;
+            z-index: 120;
+            animation: dropTheme 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .theme-switch {
+            position: relative;
+            width: 82px;
+            height: 42px;
+            border-radius: 999px;
+            border: 1px solid var(--nav-border);
+            background: var(--nav-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow:
+                0 12px 28px -8px var(--shadow-color),
+                0 4px 14px var(--glow-color);
+            cursor: pointer;
+            padding: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: background 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease, transform 0.25s ease;
+        }
+
+        .theme-switch:hover {
+            transform: translateY(-2px);
+        }
+
+        .theme-switch .icon-sun,
+        .theme-switch .icon-moon {
+            position: relative;
+            z-index: 2;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            transition: color 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+        }
+
+        .theme-switch .icon-sun {
+            color: #ffffff;
+            transform: rotate(0deg) scale(1.05);
+        }
+
+        .theme-switch .icon-moon {
+            color: var(--rose);
+            opacity: 0.72;
+            transform: rotate(-18deg) scale(0.92);
+        }
+
+        body.dark-mode .theme-switch .icon-sun {
+            color: var(--rose);
+            opacity: 0.7;
+            transform: rotate(45deg) scale(0.9);
+        }
+
+        body.dark-mode .theme-switch .icon-moon {
+            color: #ffffff;
+            opacity: 1;
+            transform: rotate(0deg) scale(1.08);
+        }
+
+        .theme-thumb {
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--rose), var(--rose-soft));
+            box-shadow: 0 4px 12px var(--glow-color);
+            transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), background 0.45s ease;
+            z-index: 1;
+        }
+
+        body.dark-mode .theme-thumb {
+            transform: translateX(40px);
+            background: linear-gradient(135deg, #9d72dc, #6c48a8);
+        }
+
+        @keyframes dropTheme {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         /* =========================================================
@@ -69,7 +207,7 @@
             left: 50%;
             transform: translateX(-50%);
             z-index: 100;
-            width: min(94%, 860px);
+            width: min(92%, 820px);
             animation: dropNav 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
 
@@ -81,14 +219,14 @@
             width: 100%;
             padding: 12px 18px;
             border-radius: 999px;
-            background: rgba(255, 255, 255, 0.82);
+            background: var(--nav-bg);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
-            border: 1px solid rgba(255, 255, 255, 0.95);
+            border: 1px solid var(--nav-border);
             box-shadow:
-                0 18px 40px -12px rgba(47, 47, 47, 0.08),
-                0 4px 16px rgba(212, 163, 163, 0.22),
-                inset 0 1px 0 rgba(255, 255, 255, 1);
+                0 18px 40px -12px var(--shadow-color),
+                0 4px 16px var(--glow-color);
+            transition: background 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease;
         }
 
         .nav-links {
@@ -100,17 +238,16 @@
             gap: 8px;
         }
 
-        /* Pilule lumineuse glissante au survol */
         .nav-pill {
             position: absolute;
             top: 0;
             left: 0;
             height: 100%;
             border-radius: 999px;
-            background: linear-gradient(135deg, var(--rose-soft), rgba(232, 223, 216, 0.85));
-            border: 1px solid rgba(212, 163, 163, 0.45);
-            box-shadow: 0 6px 16px rgba(212, 163, 163, 0.25);
-            transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), width 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+            background: var(--pill-bg);
+            border: 1px solid var(--pill-border);
+            box-shadow: 0 6px 16px var(--glow-color);
+            transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), width 0.38s cubic-bezier(0.22, 1, 0.36, 1), background 0.45s ease, border-color 0.45s ease;
             pointer-events: none;
             z-index: 0;
         }
@@ -127,20 +264,20 @@
             font-size: 15.5px;
             font-weight: 500;
             letter-spacing: 0.02em;
-            padding: 13px 20px;
+            padding: 13px 18px;
             border-radius: 999px;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             gap: 10px;
-            transition: color 0.3s ease, transform 0.25s ease;
+            transition: color 0.35s ease, transform 0.25s ease;
             white-space: nowrap;
         }
 
         .nav-item i {
             color: var(--rose);
             font-size: 15px;
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease;
         }
 
         .nav-item:hover {
@@ -165,6 +302,7 @@
             height: 5px;
             border-radius: 50%;
             background: var(--rose);
+            transition: background 0.35s ease;
         }
 
         @keyframes dropNav {
@@ -179,7 +317,7 @@
         }
 
         /* =========================================================
-           DISPOSITION ÉDITORIALE : PHOTO + TEXTE PLUS FIN
+           DISPOSITION ÉDITORIALE : PHOTO + TEXTE
            ========================================================= */
         .hero {
             position: relative;
@@ -200,7 +338,6 @@
             justify-content: center;
         }
 
-        /* Bloc Texte en verre dépoli à gauche */
         .content-card {
             position: relative;
             z-index: 2;
@@ -208,17 +345,17 @@
             max-width: 560px;
             padding: 40px 84px 40px 44px;
             border-radius: 32px;
-            background: rgba(255, 255, 255, 0.68);
+            background: var(--card-bg);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
-            border: 1px solid rgba(255, 255, 255, 0.92);
+            border: 1px solid var(--card-border);
             box-shadow:
-                0 22px 48px -18px rgba(47, 47, 47, 0.08),
-                0 6px 20px rgba(212, 163, 163, 0.14);
+                0 22px 48px -18px var(--shadow-color),
+                0 6px 20px var(--glow-color);
+            transition: background 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease;
             animation: cardReveal 1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
         }
 
-        /* Liseré décoratif vertical aux couleurs exactes */
         .content-card::before {
             content: "";
             position: absolute;
@@ -228,6 +365,7 @@
             width: 4px;
             border-radius: 0 4px 4px 0;
             background: linear-gradient(180deg, var(--rose), var(--rose-soft), var(--beige));
+            transition: background 0.45s ease;
         }
 
         h1 {
@@ -238,6 +376,7 @@
             letter-spacing: -0.015em;
             margin: 0;
             color: var(--text);
+            transition: color 0.45s ease;
         }
 
         h1 span {
@@ -245,6 +384,7 @@
             color: var(--rose);
             font-style: italic;
             font-weight: 600;
+            transition: color 0.45s ease;
         }
 
         .line {
@@ -254,6 +394,7 @@
             background: linear-gradient(90deg, var(--rose), var(--rose-soft));
             margin: 16px 0 20px;
             transform-origin: left;
+            transition: background 0.45s ease;
             animation: growLine 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
         }
 
@@ -263,6 +404,7 @@
             font-size: 0.93rem;
             font-weight: 400;
             color: var(--text);
+            transition: color 0.45s ease;
         }
 
         /* Cadre Photo en chevauchement à droite */
@@ -279,9 +421,11 @@
             position: absolute;
             inset: -14px;
             border-radius: 36px;
-            border: 1.5px dashed rgba(212, 163, 163, 0.65);
+            border: 1.5px dashed var(--rose);
+            opacity: 0.65;
             animation: slowSpin 30s linear infinite;
             pointer-events: none;
+            transition: border-color 0.45s ease;
         }
 
         .photo-backdrop {
@@ -291,7 +435,7 @@
             background: linear-gradient(135deg, var(--rose-soft), var(--beige));
             opacity: 0.85;
             z-index: -1;
-            transition: transform 0.4s ease;
+            transition: transform 0.4s ease, background 0.45s ease;
         }
 
         .photo-wrapper:hover .photo-backdrop {
@@ -304,13 +448,13 @@
             height: 360px;
             padding: 9px;
             border-radius: 28px;
-            background: rgba(255, 255, 255, 0.88);
-            border: 1px solid var(--white);
+            background: var(--nav-bg);
+            border: 1px solid var(--card-border);
             box-shadow:
-                0 24px 48px -14px rgba(47, 47, 47, 0.16),
-                0 8px 20px rgba(212, 163, 163, 0.22);
+                0 24px 48px -14px var(--shadow-color),
+                0 8px 20px var(--glow-color);
             transform-style: preserve-3d;
-            transition: transform 0.22s ease-out, box-shadow 0.3s ease;
+            transition: transform 0.22s ease-out, box-shadow 0.45s ease, background 0.45s ease, border-color 0.45s ease;
             animation: floatCard 6s ease-in-out infinite;
             overflow: hidden;
         }
@@ -394,19 +538,61 @@
         /* =========================================================
            RESPONSIVE TABLETTE & MOBILE
            ========================================================= */
+        @media (max-width: 1120px) {
+            .nav-header {
+                left: 24px;
+                transform: none;
+                width: calc(100% - 140px);
+            }
+
+            @keyframes dropNav {
+                from {
+                    opacity: 0;
+                    transform: translateY(-22px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        }
+
         @media (max-width: 900px) {
+            .theme-switch-wrapper {
+                top: 15px;
+                right: 14px;
+            }
+
+            .theme-switch {
+                width: 72px;
+                height: 38px;
+            }
+
+            .theme-switch .icon-sun,
+            .theme-switch .icon-moon,
+            .theme-thumb {
+                width: 28px;
+                height: 28px;
+                font-size: 12px;
+            }
+
+            body.dark-mode .theme-thumb {
+                transform: translateX(34px);
+            }
+
             .nav-header {
                 top: 14px;
-                width: 95%;
+                left: 14px;
+                width: calc(100% - 108px);
             }
 
             .nav {
-                padding: 9px 10px;
+                padding: 8px 10px;
             }
 
             .nav-item {
-                font-size: 13.5px;
-                padding: 10px 10px;
+                font-size: 13px;
+                padding: 9px 8px;
                 gap: 6px;
             }
 
@@ -452,21 +638,30 @@
             }
         }
 
-        @media (max-width: 540px) {
+        @media (max-width: 620px) {
             .nav-item span {
                 display: none;
             }
             .nav-item {
-                padding: 11px;
-                font-size: 16px;
+                padding: 10px 6px;
+                font-size: 15px;
             }
         }
     </style>
 </head>
 <body>
 
-    <!-- Constellation de particules interactive avec tes couleurs exactes -->
+    <!-- Constellation de particules interactive -->
     <canvas id="constellation-canvas" aria-hidden="true"></canvas>
+
+    <!-- Curseur Soleil / Lune en haut à droite -->
+    <div class="theme-switch-wrapper">
+        <button class="theme-switch" id="themeSwitch" type="button" aria-label="Basculer entre le mode clair et le mode sombre violacé" title="Mode clair / Mode sombre">
+            <span class="theme-thumb"></span>
+            <span class="icon-sun"><i class="fas fa-sun"></i></span>
+            <span class="icon-moon"><i class="fas fa-moon"></i></span>
+        </button>
+    </div>
 
     <!-- Bandeau de navigation agrandi -->
     <header class="nav-header">
@@ -492,7 +687,7 @@
         </nav>
     </header>
 
-    <!-- Scène éditoriale : Texte + Photo uniquement -->
+    <!-- Scène éditoriale : Texte + Photo -->
     <main class="hero">
         <section class="editorial-stage">
             <div class="content-card">
@@ -521,6 +716,34 @@
     </main>
 
     <script>
+        // =========================================================
+        // 0. GESTION DU MODE CLAIR / MODE SOMBRE VIOLACÉ
+        // =========================================================
+        let isDarkMode = false;
+        const themeSwitch = document.getElementById('themeSwitch');
+
+        function applyTheme(dark) {
+            isDarkMode = dark;
+            document.body.classList.toggle('dark-mode', dark);
+            try {
+                localStorage.setItem('clara_portfolio_theme', dark ? 'dark' : 'light');
+            } catch (e) {}
+            if (window.updateConstellationTheme) {
+                window.updateConstellationTheme(dark);
+            }
+        }
+
+        // Restaure le thème choisi si déjà enregistré
+        try {
+            if (localStorage.getItem('clara_portfolio_theme') === 'dark') {
+                applyTheme(true);
+            }
+        } catch (e) {}
+
+        themeSwitch.addEventListener('click', () => {
+            applyTheme(!isDarkMode);
+        });
+
         // =========================================================
         // 1. PILULE GLISSANTE DU BANDEAU DE NAVIGATION
         // =========================================================
@@ -580,21 +803,36 @@
         })();
 
         // =========================================================
-        // 3. CONSTELLATION DE PARTICULES INTERACTIVE (COULEURS EXACTES)
+        // 3. CONSTELLATION DE PARTICULES (PLUS FONCÉE EN CLAIR / VIOLACÉE EN SOMBRE)
         // =========================================================
         (function () {
             const canvas = document.getElementById('constellation-canvas');
             const ctx = canvas.getContext('2d');
             let width, height, particles = [], ripples = [];
-            const mouse = { x: -1000, y: -1000, radius: 170 };
+            const mouse = { x: -1000, y: -1000, radius: 175 };
 
-            // Couleurs exactes de ton thème (--rose, --rose-soft, --beige, --text)
-            const palette = [
-    'rgba(166, 112, 112, 0.92)',
-    'rgba(148, 96, 96, 0.85)',
-    'rgba(184, 126, 126, 0.88)',
-    'rgba(47, 47, 47, 0.45)'
+            // Palette plus foncée pour le mode clair
+            const lightPalette = [
+                'rgba(166, 112, 112, 0.92)',
+                'rgba(148, 96, 96, 0.85)',
+                'rgba(184, 126, 126, 0.88)',
+                'rgba(47, 47, 47, 0.45)'
             ];
+
+            // Palette violacée lumineuse pour le mode sombre
+            const darkPalette = [
+                'rgba(188, 152, 245, 0.95)',
+                'rgba(156, 116, 224, 0.88)',
+                'rgba(218, 194, 255, 0.9)',
+                'rgba(130, 92, 198, 0.78)'
+            ];
+
+            window.updateConstellationTheme = function (dark) {
+                const pal = dark ? darkPalette : lightPalette;
+                particles.forEach((p, idx) => {
+                    p.color = pal[idx % pal.length];
+                });
+            };
 
             function resize() {
                 const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -607,7 +845,8 @@
             }
 
             function initParticles() {
-                const count = Math.min(85, Math.max(42, Math.floor((width * height) / 14500)));
+                const count = Math.min(88, Math.max(44, Math.floor((width * height) / 14000)));
+                const pal = isDarkMode ? darkPalette : lightPalette;
                 particles = [];
                 for (let i = 0; i < count; i++) {
                     particles.push({
@@ -615,8 +854,8 @@
                         y: Math.random() * height,
                         vx: (Math.random() - 0.5) * 0.52,
                         vy: (Math.random() - 0.5) * 0.52,
-                        r: Math.random() * 2.4 + 1.6,
-                        color: palette[i % palette.length],
+                        r: Math.random() * 2.5 + 1.7,
+                        color: pal[i % pal.length],
                         pulse: Math.random() * Math.PI * 2
                     });
                 }
@@ -633,7 +872,7 @@
             });
 
             window.addEventListener('click', (e) => {
-                ripples.push({ x: e.clientX, y: e.clientY, r: 0, alpha: 0.55 });
+                ripples.push({ x: e.clientX, y: e.clientY, r: 0, alpha: 0.65 });
                 particles.forEach(p => {
                     const dx = p.x - e.clientX;
                     const dy = p.y - e.clientY;
@@ -649,6 +888,9 @@
             function animate() {
                 ctx.clearRect(0, 0, width, height);
 
+                const lineRgb = isDarkMode ? '176, 138, 238' : '166, 112, 112';
+                const mouseRgb = isDarkMode ? '212, 184, 255' : '148, 96, 96';
+
                 // Ondes au clic
                 for (let i = ripples.length - 1; i >= 0; i--) {
                     const rp = ripples[i];
@@ -656,9 +898,8 @@
                     rp.alpha *= 0.955;
                     ctx.beginPath();
                     ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
-                    ctx.strokeStyle = `rgba(166, 112, 112, ${alpha})`;
-                    ctx.strokeStyle = `rgba(148, 96, 96, ${alpha})`;
-                    ctx.lineWidth = 1.6;
+                    ctx.strokeStyle = `rgba(${lineRgb}, ${rp.alpha})`;
+                    ctx.lineWidth = 1.7;
                     ctx.stroke();
                     if (rp.alpha < 0.015) ripples.splice(i, 1);
                 }
@@ -701,25 +942,25 @@
                     for (let j = i + 1; j < particles.length; j++) {
                         const p2 = particles[j];
                         const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-                        if (dist < 145) {
-                            const alpha = (1 - dist / 145) * 0.42;
+                        if (dist < 148) {
+                            const alpha = (1 - dist / 148) * (isDarkMode ? 0.55 : 0.52);
                             ctx.beginPath();
                             ctx.moveTo(p.x, p.y);
                             ctx.lineTo(p2.x, p2.y);
-                            ctx.strokeStyle = `rgba(212, 163, 163, ${alpha})`;
-                            ctx.lineWidth = 1.05;
+                            ctx.strokeStyle = `rgba(${lineRgb}, ${alpha})`;
+                            ctx.lineWidth = 1.15;
                             ctx.stroke();
                         }
                     }
 
                     // Liens interactifs vers le curseur
                     if (distMouse < mouse.radius) {
-                        const alpha = (1 - distMouse / mouse.radius) * 0.55;
+                        const alpha = (1 - distMouse / mouse.radius) * 0.68;
                         ctx.beginPath();
                         ctx.moveTo(p.x, p.y);
                         ctx.lineTo(mouse.x, mouse.y);
-                        ctx.strokeStyle = `rgba(212, 163, 163, ${alpha})`;
-                        ctx.lineWidth = 1.25;
+                        ctx.strokeStyle = `rgba(${mouseRgb}, ${alpha})`;
+                        ctx.lineWidth = 1.35;
                         ctx.stroke();
                     }
                 }
