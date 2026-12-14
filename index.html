@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Clara Decros | Portfolio</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
         :root {
@@ -16,175 +16,720 @@
             --white: #ffffff;
         }
 
-        body {
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
             margin: 0;
+            padding: 0;
+            min-height: 100vh;
             font-family: 'Poppins', sans-serif;
             background: linear-gradient(120deg, #f8f6f4, #f1ebe5);
             color: var(--text);
             overflow-x: hidden;
         }
 
+        /* Fond radial animé d'origine conservé exactement */
         body::before {
             content: "";
             position: fixed;
+            inset: -50%;
             width: 200%;
             height: 200%;
             background: radial-gradient(circle at 30% 30%, #e7c8c8 0%, transparent 40%),
                         radial-gradient(circle at 70% 60%, #d4a3a3 0%, transparent 40%),
                         radial-gradient(circle at 50% 80%, #e8dfd8 0%, transparent 40%);
             animation: moveBg 12s infinite alternate ease-in-out;
-            z-index: -1;
+            z-index: 0;
+            pointer-events: none;
         }
 
         @keyframes moveBg {
-            0% {transform: translate(0,0);}
-            100% {transform: translate(-10%, -10%);}
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-10%, -10%); }
+        }
+
+        /* Canvas constellation bien visible au-dessus du fond radial */
+        #constellation-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* =========================================================
+           BANDEAU DE NAVIGATION AGRANDI ET MIS EN VALEUR
+           ========================================================= */
+        .nav-header {
+            position: fixed;
+            top: 22px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            width: min(94%, 860px);
+            animation: dropNav 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
 
         .nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
+            position: relative;
             display: flex;
-            justify-content: center;
-            padding: 15px 0;
-            backdrop-filter: blur(8px);
-            background: rgba(255,255,255,0.7);
-            z-index: 100;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            padding: 12px 18px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            box-shadow:
+                0 18px 40px -12px rgba(47, 47, 47, 0.08),
+                0 4px 16px rgba(212, 163, 163, 0.22),
+                inset 0 1px 0 rgba(255, 255, 255, 1);
         }
 
         .nav-links {
+            position: relative;
             display: flex;
-            gap: 30px;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            gap: 8px;
+        }
+
+        /* Pilule lumineuse glissante au survol */
+        .nav-pill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--rose-soft), rgba(232, 223, 216, 0.85));
+            border: 1px solid rgba(212, 163, 163, 0.45);
+            box-shadow: 0 6px 16px rgba(212, 163, 163, 0.25);
+            transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), width 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+            pointer-events: none;
+            z-index: 0;
         }
 
         .nav-item {
-            border: none;
-            background: none;
-            color: var(--text);
-            font-size: 14px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 8px;
             position: relative;
+            z-index: 1;
+            flex: 1;
+            justify-content: center;
+            border: none;
+            background: transparent;
+            color: var(--text);
+            font-family: 'Poppins', sans-serif;
+            font-size: 15.5px;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            padding: 13px 20px;
+            border-radius: 999px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: color 0.3s ease, transform 0.25s ease;
+            white-space: nowrap;
         }
 
         .nav-item i {
             color: var(--rose);
+            font-size: 15px;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease;
         }
 
-        .nav-item::after {
+        .nav-item:hover {
+            transform: translateY(-1px);
+        }
+
+        .nav-item:hover i {
+            transform: scale(1.18) rotate(-6deg);
+        }
+
+        .nav-item.active {
+            font-weight: 600;
+        }
+
+        .nav-item.active::after {
             content: "";
             position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: -5px;
-            left: 0;
-            background: linear-gradient(90deg, var(--rose), var(--rose-soft));
-            transition: 0.3s;
+            bottom: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--rose);
         }
 
-        .nav-item:hover::after {
-            width: 100%;
+        @keyframes dropNav {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -22px);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, 0);
+            }
         }
 
+        /* =========================================================
+           DISPOSITION ÉDITORIALE : PHOTO + TEXTE PLUS FIN
+           ========================================================= */
         .hero {
+            position: relative;
+            z-index: 2;
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 80px;
-            padding: 120px 10%;
-            animation: fadeUp 1s ease;
+            padding: 130px 6vw 60px;
         }
 
-        .photo img {
-            width: 340px;
-            border-radius: 20px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
-            animation: float 4s ease-in-out infinite;
+        .editorial-stage {
+            position: relative;
+            width: 100%;
+            max-width: 960px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        @keyframes float {
-            0%,100% {transform: translateY(0);}
-            50% {transform: translateY(-15px);}
+        /* Bloc Texte en verre dépoli à gauche */
+        .content-card {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 560px;
+            padding: 40px 84px 40px 44px;
+            border-radius: 32px;
+            background: rgba(255, 255, 255, 0.68);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.92);
+            box-shadow:
+                0 22px 48px -18px rgba(47, 47, 47, 0.08),
+                0 6px 20px rgba(212, 163, 163, 0.14);
+            animation: cardReveal 1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
         }
 
-        .content {
-            max-width: 520px;
+        /* Liseré décoratif vertical aux couleurs exactes */
+        .content-card::before {
+            content: "";
+            position: absolute;
+            top: 38px;
+            bottom: 38px;
+            left: 0;
+            width: 4px;
+            border-radius: 0 4px 4px 0;
+            background: linear-gradient(180deg, var(--rose), var(--rose-soft), var(--beige));
         }
 
         h1 {
             font-family: 'Playfair Display', serif;
-            font-size: 3.8rem;
+            font-size: clamp(2rem, 3.1vw, 2.65rem);
+            font-weight: 700;
+            line-height: 1.16;
+            letter-spacing: -0.015em;
             margin: 0;
+            color: var(--text);
         }
 
         h1 span {
+            display: inline-block;
             color: var(--rose);
+            font-style: italic;
+            font-weight: 600;
         }
 
         .line {
-            width: 80px;
-            height: 4px;
+            width: 64px;
+            height: 3px;
+            border-radius: 999px;
             background: linear-gradient(90deg, var(--rose), var(--rose-soft));
-            margin: 20px 0;
+            margin: 16px 0 20px;
+            transform-origin: left;
+            animation: growLine 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
         }
 
         p {
-            line-height: 1.8;
-            font-size: 1.1rem;
+            margin: 0;
+            line-height: 1.72;
+            font-size: 0.93rem;
+            font-weight: 400;
+            color: var(--text);
         }
 
-        @keyframes fadeUp {
-            from {opacity:0; transform: translateY(40px);}
-            to {opacity:1; transform: translateY(0);}
+        /* Cadre Photo en chevauchement à droite */
+        .photo-wrapper {
+            position: relative;
+            z-index: 3;
+            margin-left: -52px;
+            margin-top: 24px;
+            perspective: 1100px;
+            animation: photoReveal 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
         }
 
-        @media(max-width:900px){
-            .hero{
-                flex-direction: column;
+        .photo-orbit {
+            position: absolute;
+            inset: -14px;
+            border-radius: 36px;
+            border: 1.5px dashed rgba(212, 163, 163, 0.65);
+            animation: slowSpin 30s linear infinite;
+            pointer-events: none;
+        }
+
+        .photo-backdrop {
+            position: absolute;
+            inset: 12px -12px -12px 12px;
+            border-radius: 28px;
+            background: linear-gradient(135deg, var(--rose-soft), var(--beige));
+            opacity: 0.85;
+            z-index: -1;
+            transition: transform 0.4s ease;
+        }
+
+        .photo-wrapper:hover .photo-backdrop {
+            transform: translate(5px, 5px);
+        }
+
+        .photo {
+            position: relative;
+            width: 285px;
+            height: 360px;
+            padding: 9px;
+            border-radius: 28px;
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid var(--white);
+            box-shadow:
+                0 24px 48px -14px rgba(47, 47, 47, 0.16),
+                0 8px 20px rgba(212, 163, 163, 0.22);
+            transform-style: preserve-3d;
+            transition: transform 0.22s ease-out, box-shadow 0.3s ease;
+            animation: floatCard 6s ease-in-out infinite;
+            overflow: hidden;
+        }
+
+        .photo-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            background: var(--beige);
+        }
+
+        .photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .photo:hover img {
+            transform: scale(1.04);
+        }
+
+        .photo-glare {
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.42), transparent 62%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            mix-blend-mode: soft-light;
+        }
+
+        @keyframes floatCard {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-9px); }
+        }
+
+        @keyframes slowSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes cardReveal {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes photoReveal {
+            from {
+                opacity: 0;
+                transform: translateY(28px) scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes growLine {
+            from {
+                transform: scaleX(0);
+                opacity: 0;
+            }
+            to {
+                transform: scaleX(1);
+                opacity: 1;
+            }
+        }
+
+        /* =========================================================
+           RESPONSIVE TABLETTE & MOBILE
+           ========================================================= */
+        @media (max-width: 900px) {
+            .nav-header {
+                top: 14px;
+                width: 95%;
+            }
+
+            .nav {
+                padding: 9px 10px;
+            }
+
+            .nav-item {
+                font-size: 13.5px;
+                padding: 10px 10px;
+                gap: 6px;
+            }
+
+            .hero {
+                padding: 105px 20px 44px;
+            }
+
+            .editorial-stage {
+                flex-direction: column-reverse;
+            }
+
+            .photo-wrapper {
+                margin-left: 0;
+                margin-top: 0;
+                margin-bottom: -36px;
+            }
+
+            .photo {
+                width: 225px;
+                height: 275px;
+            }
+
+            .content-card {
+                max-width: 520px;
+                padding: 54px 26px 32px;
                 text-align: center;
-                gap: 40px;
             }
-            .nav-links {
-                gap: 15px;
+
+            .content-card::before {
+                top: 0;
+                bottom: auto;
+                left: 34px;
+                right: 34px;
+                width: auto;
+                height: 4px;
+                border-radius: 0 0 4px 4px;
+                background: linear-gradient(90deg, var(--rose), var(--rose-soft), var(--beige));
             }
-            .photo img {
-                width: 280px;
+
+            .line {
+                margin: 14px auto 18px;
+                transform-origin: center;
+            }
+        }
+
+        @media (max-width: 540px) {
+            .nav-item span {
+                display: none;
+            }
+            .nav-item {
+                padding: 11px;
+                font-size: 16px;
             }
         }
     </style>
 </head>
 <body>
 
-    <nav class="nav">
-        <div class="nav-links">
-            <button class="nav-item" onclick="location.href='index.html'"><i class="fas fa-home"></i>Accueil</button>
-            <button class="nav-item" onclick="location.href='infos.html'"><i class="fas fa-user"></i>Profil</button>
-            <button class="nav-item" onclick="location.href='projets.html'"><i class="fas fa-chart-bar"></i>Projets</button>
-            <button class="nav-item" onclick="location.href='bilan.html'"><i class="fas fa-book"></i>Bilan</button>
-            <button class="nav-item" onclick="location.href='contact.html'"><i class="fas fa-phone"></i>Contact</button>
-        </div>
-    </nav>
+    <!-- Constellation de particules interactive avec tes couleurs exactes -->
+    <canvas id="constellation-canvas" aria-hidden="true"></canvas>
 
-    <section class="hero">
-        <div class="photo">
-            <img src="photomoi.jpeg" alt="Clara Decros">
-        </div>
-        <div class="content">
-            <h1>Bonjour, je suis <span>Clara Decros</span></h1>
-            <div class="line"></div>
-            <p>
-                Bienvenue sur mon portfolio. Je m’appelle Clara Decros et je suis étudiante en BUT Science des données.
-                <br><br>
-                À travers ce site, je vous propose de découvrir mon parcours, mes projets académiques ainsi que les compétences que j’ai acquises au fil de ma formation.
-                <br><br>
-                Je partage également mon expérience, mon évolution et les différents défis que j’ai pu relever tout au long de mon cursus.
-            </p>
-        </div>
-    </section>
+    <!-- Bandeau de navigation agrandi -->
+    <header class="nav-header">
+        <nav class="nav" aria-label="Navigation principale">
+            <div class="nav-links" id="navLinks">
+                <div class="nav-pill" id="navPill"></div>
+                <button class="nav-item active" data-active="true" onclick="location.href='index.html'">
+                    <i class="fas fa-home"></i><span>Accueil</span>
+                </button>
+                <button class="nav-item" onclick="location.href='infos.html'">
+                    <i class="fas fa-user"></i><span>Profil</span>
+                </button>
+                <button class="nav-item" onclick="location.href='projets.html'">
+                    <i class="fas fa-chart-bar"></i><span>Projets</span>
+                </button>
+                <button class="nav-item" onclick="location.href='bilan.html'">
+                    <i class="fas fa-book"></i><span>Bilan</span>
+                </button>
+                <button class="nav-item" onclick="location.href='contact.html'">
+                    <i class="fas fa-phone"></i><span>Contact</span>
+                </button>
+            </div>
+        </nav>
+    </header>
 
+    <!-- Scène éditoriale : Texte + Photo uniquement -->
+    <main class="hero">
+        <section class="editorial-stage">
+            <div class="content-card">
+                <h1>Bonjour, je suis <span>Clara Decros</span></h1>
+                <div class="line"></div>
+                <p>
+                    Bienvenue sur mon portfolio. Je m’appelle Clara Decros et je suis étudiante en BUT Science des données.
+                    <br><br>
+                    À travers ce site, je vous propose de découvrir mon parcours, mes projets académiques ainsi que les compétences que j’ai acquises au fil de ma formation.
+                    <br><br>
+                    Je partage également mon expérience, mon évolution et les différents défis que j’ai pu relever tout au long de mon cursus.
+                </p>
+            </div>
+
+            <div class="photo-wrapper" id="photoWrapper">
+                <div class="photo-orbit"></div>
+                <div class="photo-backdrop"></div>
+                <div class="photo" id="photoCard">
+                    <div class="photo-inner">
+                        <img src="photomoi.jpeg" alt="Clara Decros">
+                        <div class="photo-glare" id="photoGlare"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // =========================================================
+        // 1. PILULE GLISSANTE DU BANDEAU DE NAVIGATION
+        // =========================================================
+        (function () {
+            const navLinks = document.getElementById('navLinks');
+            const navPill = document.getElementById('navPill');
+            const items = Array.from(navLinks.querySelectorAll('.nav-item'));
+            const activeItem = navLinks.querySelector('.nav-item[data-active="true"]') || items[0];
+
+            function movePillTo(el) {
+                if (!el) return;
+                const parentRect = navLinks.getBoundingClientRect();
+                const rect = el.getBoundingClientRect();
+                navPill.style.width = rect.width + 'px';
+                navPill.style.height = rect.height + 'px';
+                navPill.style.transform = `translate(${rect.left - parentRect.left}px, ${rect.top - parentRect.top}px)`;
+            }
+
+            items.forEach(item => {
+                item.addEventListener('mouseenter', () => movePillTo(item));
+            });
+
+            navLinks.addEventListener('mouseleave', () => movePillTo(activeItem));
+            window.addEventListener('resize', () => movePillTo(activeItem));
+            requestAnimationFrame(() => movePillTo(activeItem));
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(() => movePillTo(activeItem));
+            }
+        })();
+
+        // =========================================================
+        // 2. EFFET 3D TILT & REFLET SUR LA PHOTO
+        // =========================================================
+        (function () {
+            const wrapper = document.getElementById('photoWrapper');
+            const card = document.getElementById('photoCard');
+            const glare = document.getElementById('photoGlare');
+
+            wrapper.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width;
+                const y = (e.clientY - rect.top) / rect.height;
+                const rotateX = (0.5 - y) * 14;
+                const rotateY = (x - 0.5) * 14;
+
+                card.style.animation = 'none';
+                card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+                glare.style.opacity = '1';
+                glare.style.background = `radial-gradient(circle at ${x * 100}% ${y * 100}%, rgba(255,255,255,0.62), transparent 62%)`;
+            });
+
+            wrapper.addEventListener('mouseleave', () => {
+                card.style.transform = '';
+                card.style.animation = 'floatCard 6s ease-in-out infinite';
+                glare.style.opacity = '0';
+            });
+        })();
+
+        // =========================================================
+        // 3. CONSTELLATION DE PARTICULES INTERACTIVE (COULEURS EXACTES)
+        // =========================================================
+        (function () {
+            const canvas = document.getElementById('constellation-canvas');
+            const ctx = canvas.getContext('2d');
+            let width, height, particles = [], ripples = [];
+            const mouse = { x: -1000, y: -1000, radius: 170 };
+
+            // Couleurs exactes de ton thème (--rose, --rose-soft, --beige, --text)
+            const palette = [
+                'rgba(212, 163, 163, 0.85)', // --rose #d4a3a3
+                'rgba(212, 163, 163, 0.65)',
+                'rgba(186, 132, 132, 0.72)',
+                'rgba(47, 47, 47, 0.28)'     // --text #2f2f2f subtil
+            ];
+
+            function resize() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = width * dpr;
+                canvas.height = height * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                initParticles();
+            }
+
+            function initParticles() {
+                const count = Math.min(85, Math.max(42, Math.floor((width * height) / 14500)));
+                particles = [];
+                for (let i = 0; i < count; i++) {
+                    particles.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        vx: (Math.random() - 0.5) * 0.52,
+                        vy: (Math.random() - 0.5) * 0.52,
+                        r: Math.random() * 2.4 + 1.6,
+                        color: palette[i % palette.length],
+                        pulse: Math.random() * Math.PI * 2
+                    });
+                }
+            }
+
+            window.addEventListener('mousemove', (e) => {
+                mouse.x = e.clientX;
+                mouse.y = e.clientY;
+            });
+
+            window.addEventListener('mouseout', () => {
+                mouse.x = -1000;
+                mouse.y = -1000;
+            });
+
+            window.addEventListener('click', (e) => {
+                ripples.push({ x: e.clientX, y: e.clientY, r: 0, alpha: 0.55 });
+                particles.forEach(p => {
+                    const dx = p.x - e.clientX;
+                    const dy = p.y - e.clientY;
+                    const dist = Math.hypot(dx, dy);
+                    if (dist < 220 && dist > 0) {
+                        const force = (220 - dist) / 220;
+                        p.vx += (dx / dist) * force * 2.6;
+                        p.vy += (dy / dist) * force * 2.6;
+                    }
+                });
+            });
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+
+                // Ondes au clic
+                for (let i = ripples.length - 1; i >= 0; i--) {
+                    const rp = ripples[i];
+                    rp.r += 4;
+                    rp.alpha *= 0.955;
+                    ctx.beginPath();
+                    ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+                    ctx.strokeStyle = `rgba(212, 163, 163, ${rp.alpha})`;
+                    ctx.lineWidth = 1.6;
+                    ctx.stroke();
+                    if (rp.alpha < 0.015) ripples.splice(i, 1);
+                }
+
+                // Mise à jour et dessin des noeuds
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    p.pulse += 0.025;
+
+                    const dxm = p.x - mouse.x;
+                    const dym = p.y - mouse.y;
+                    const distMouse = Math.hypot(dxm, dym);
+                    if (distMouse < mouse.radius && distMouse > 0) {
+                        const force = (mouse.radius - distMouse) / mouse.radius;
+                        p.vx += (dxm / distMouse) * force * 0.14;
+                        p.vy += (dym / distMouse) * force * 0.14;
+                    }
+
+                    p.vx *= 0.986;
+                    p.vy *= 0.986;
+
+                    if (Math.abs(p.vx) < 0.14) p.vx += (Math.random() - 0.5) * 0.04;
+                    if (Math.abs(p.vy) < 0.14) p.vy += (Math.random() - 0.5) * 0.04;
+
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    if (p.x < -15) p.x = width + 15;
+                    if (p.x > width + 15) p.x = -15;
+                    if (p.y < -15) p.y = height + 15;
+                    if (p.y > height + 15) p.y = -15;
+
+                    const currentRadius = p.r + Math.sin(p.pulse) * 0.5;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, currentRadius, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.fill();
+
+                    // Liens de constellation entre particules proches
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const p2 = particles[j];
+                        const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+                        if (dist < 145) {
+                            const alpha = (1 - dist / 145) * 0.42;
+                            ctx.beginPath();
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(p2.x, p2.y);
+                            ctx.strokeStyle = `rgba(212, 163, 163, ${alpha})`;
+                            ctx.lineWidth = 1.05;
+                            ctx.stroke();
+                        }
+                    }
+
+                    // Liens interactifs vers le curseur
+                    if (distMouse < mouse.radius) {
+                        const alpha = (1 - distMouse / mouse.radius) * 0.55;
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(mouse.x, mouse.y);
+                        ctx.strokeStyle = `rgba(212, 163, 163, ${alpha})`;
+                        ctx.lineWidth = 1.25;
+                        ctx.stroke();
+                    }
+                }
+
+                requestAnimationFrame(animate);
+            }
+
+            window.addEventListener('resize', resize);
+            resize();
+            animate();
+        })();
+    </script>
 </body>
 </html>
