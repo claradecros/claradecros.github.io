@@ -590,10 +590,10 @@
 
             // Couleurs exactes de ton thème (--rose, --rose-soft, --beige, --text)
             const palette = [
-                'rgba(212, 163, 163, 0.85)', // --rose #d4a3a3
-                'rgba(212, 163, 163, 0.65)',
-                'rgba(186, 132, 132, 0.72)',
-                'rgba(47, 47, 47, 0.28)'     // --text #2f2f2f subtil
+    'rgba(166, 112, 112, 0.92)',
+    'rgba(148, 96, 96, 0.85)',
+    'rgba(184, 126, 126, 0.88)',
+    'rgba(47, 47, 47, 0.45)'
             ];
 
             function resize() {
@@ -656,7 +656,8 @@
                     rp.alpha *= 0.955;
                     ctx.beginPath();
                     ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
-                    ctx.strokeStyle = `rgba(212, 163, 163, ${rp.alpha})`;
+                    ctx.strokeStyle = `rgba(166, 112, 112, ${alpha})`;
+                    ctx.strokeStyle = `rgba(148, 96, 96, ${alpha})`;
                     ctx.lineWidth = 1.6;
                     ctx.stroke();
                     if (rp.alpha < 0.015) ripples.splice(i, 1);
