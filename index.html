@@ -317,12 +317,36 @@
         }
 
         /* =========================================================
-           DISPOSITION ÉDITORIALE : PHOTO + TEXTE
+           CONTENEUR DE SWITCH HORIZONTAL (ACCUEIL <-> PROFIL)
            ========================================================= */
-        .hero {
+        .viewport-slider {
             position: relative;
             z-index: 2;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .slides-track {
+            display: flex;
+            width: 200%;
+            transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
+
+        .slides-track.show-profil {
+            transform: translateX(-50%);
+        }
+
+        .slide-panel {
+            width: 50%;
+            flex-shrink: 0;
             min-height: 100vh;
+        }
+
+        /* =========================================================
+           SLIDE 1 : DISPOSITION ÉDITORIALE (PHOTO + TEXTE)
+           ========================================================= */
+        .hero {
             display: flex;
             align-items: center;
             justify-content: center;
@@ -492,6 +516,144 @@
             mix-blend-mode: soft-light;
         }
 
+        /* =========================================================
+           SLIDE 2 : PARTIE PROFIL (À DROITE)
+           ========================================================= */
+        .profil-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 130px 6vw 60px;
+        }
+
+        .profil-container {
+            width: 100%;
+            max-width: 960px;
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .profil-header-card {
+            padding: 28px 36px;
+            border-radius: 28px;
+            background: var(--card-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--card-border);
+            box-shadow:
+                0 22px 48px -18px var(--shadow-color),
+                0 6px 20px var(--glow-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .profil-header-card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.75rem, 2.7vw, 2.25rem);
+            margin: 0;
+            color: var(--text);
+        }
+
+        .profil-header-card h2 span {
+            color: var(--rose);
+            font-style: italic;
+        }
+
+        .profil-sub {
+            margin: 6px 0 0;
+            font-size: 0.9rem;
+            opacity: 0.88;
+        }
+
+        .profil-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .profil-card {
+            padding: 26px 24px;
+            border-radius: 26px;
+            background: var(--card-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--card-border);
+            box-shadow:
+                0 18px 40px -16px var(--shadow-color),
+                0 4px 16px var(--glow-color);
+            transition: transform 0.3s ease, background 0.45s ease, border-color 0.45s ease;
+        }
+
+        .profil-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .profil-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: var(--pill-bg);
+            border: 1px solid var(--pill-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--rose);
+            margin-bottom: 14px;
+        }
+
+        .profil-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.18rem;
+            margin: 0 0 10px;
+            color: var(--text);
+        }
+
+        .profil-card p {
+            font-size: 0.87rem;
+            line-height: 1.65;
+        }
+
+        .tags-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: 12px;
+        }
+
+        .tag-chip {
+            font-size: 0.76rem;
+            font-weight: 500;
+            padding: 5px 11px;
+            border-radius: 999px;
+            background: var(--pill-bg);
+            border: 1px solid var(--pill-border);
+            color: var(--text);
+        }
+
+        .back-btn {
+            border: 1px solid var(--pill-border);
+            background: var(--pill-bg);
+            color: var(--text);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 10px 18px;
+            border-radius: 999px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.25s ease;
+        }
+
+        .back-btn:hover {
+            transform: translateX(-3px);
+        }
+
         @keyframes floatCard {
             0%, 100% { transform: translateY(0px); }
             50% { transform: translateY(-9px); }
@@ -596,7 +758,7 @@
                 gap: 6px;
             }
 
-            .hero {
+            .hero, .profil-section {
                 padding: 105px 20px 44px;
             }
 
@@ -636,6 +798,10 @@
                 margin: 14px auto 18px;
                 transform-origin: center;
             }
+
+            .profil-grid {
+                grid-template-columns: 1fr;
+            }
         }
 
         @media (max-width: 620px) {
@@ -668,10 +834,10 @@
         <nav class="nav" aria-label="Navigation principale">
             <div class="nav-links" id="navLinks">
                 <div class="nav-pill" id="navPill"></div>
-                <button class="nav-item active" data-active="true" onclick="location.href='index.html'">
+                <button class="nav-item active" data-view="accueil" data-active="true">
                     <i class="fas fa-home"></i><span>Accueil</span>
                 </button>
-                <button class="nav-item" onclick="location.href='infos.html'">
+                <button class="nav-item" data-view="profil">
                     <i class="fas fa-user"></i><span>Profil</span>
                 </button>
                 <button class="nav-item" onclick="location.href='projets.html'">
@@ -687,33 +853,91 @@
         </nav>
     </header>
 
-    <!-- Scène éditoriale : Texte + Photo -->
-    <main class="hero">
-        <section class="editorial-stage">
-            <div class="content-card">
-                <h1>Bonjour, je suis <span>Clara Decros</span></h1>
-                <div class="line"></div>
-                <p>
-                    Bienvenue sur mon portfolio. Je m’appelle Clara Decros et je suis étudiante en BUT Science des données.
-                    <br><br>
-                    À travers ce site, je vous propose de découvrir mon parcours, mes projets académiques ainsi que les compétences que j’ai acquises au fil de ma formation.
-                    <br><br>
-                    Je partage également mon expérience, mon évolution et les différents défis que j’ai pu relever tout au long de mon cursus.
-                </p>
-            </div>
+    <!-- Conteneur de switch horizontal : Accueil <-> Profil -->
+    <div class="viewport-slider">
+        <div class="slides-track" id="slidesTrack">
 
-            <div class="photo-wrapper" id="photoWrapper">
-                <div class="photo-orbit"></div>
-                <div class="photo-backdrop"></div>
-                <div class="photo" id="photoCard">
-                    <div class="photo-inner">
-                        <img src="photo_clara.jpeg" alt="Clara Decros">
-                        <div class="photo-glare" id="photoGlare"></div>
+            <!-- SLIDE 1 : ACCUEIL -->
+            <main class="hero slide-panel" id="slide-accueil">
+                <section class="editorial-stage">
+                    <div class="content-card">
+                        <h1>Bonjour, je suis <span>Clara Decros</span></h1>
+                        <div class="line"></div>
+                        <p>
+                            Bienvenue sur mon portfolio. Je m’appelle Clara Decros et je suis étudiante en BUT Science des données.
+                            <br><br>
+                            À travers ce site, je vous propose de découvrir mon parcours, mes projets académiques ainsi que les compétences que j’ai acquises au fil de ma formation.
+                            <br><br>
+                            Je partage également mon expérience, mon évolution et les différents défis que j’ai pu relever tout au long de mon cursus.
+                        </p>
+                    </div>
+
+                    <div class="photo-wrapper" id="photoWrapper">
+                        <div class="photo-orbit"></div>
+                        <div class="photo-backdrop"></div>
+                        <div class="photo" id="photoCard">
+                            <div class="photo-inner">
+                                <img src="photo_clara.jpeg" alt="Clara Decros">
+                                <div class="photo-glare" id="photoGlare"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <!-- SLIDE 2 : PROFIL (SWITCH VERS LA DROITE) -->
+            <section class="profil-section slide-panel" id="slide-profil">
+                <div class="profil-container">
+                    <div class="profil-header-card">
+                        <div>
+                            <h2>Mon <span>Profil</span> & Parcours</h2>
+                            <p class="profil-sub">Étudiante en BUT Science des données — Analyse, statistique & valorisation de l’information</p>
+                        </div>
+                        <button class="back-btn" type="button" onclick="switchView('accueil')">
+                            <i class="fas fa-arrow-left"></i> Retour à l'accueil
+                        </button>
+                    </div>
+
+                    <div class="profil-grid">
+                        <article class="profil-card">
+                            <div class="profil-icon"><i class="fas fa-graduation-cap"></i></div>
+                            <h3>Formation</h3>
+                            <p><strong>BUT Science des données</strong><br>Acquisition d'une double compétence en statistique appliquée et informatique décisionnelle.</p>
+                            <div class="tags-list">
+                                <span class="tag-chip">Statistiques</span>
+                                <span class="tag-chip">Data Mining</span>
+                                <span class="tag-chip">BI</span>
+                            </div>
+                        </article>
+
+                        <article class="profil-card">
+                            <div class="profil-icon"><i class="fas fa-code"></i></div>
+                            <h3>Outils & Langages</h3>
+                            <p>Manipulation, nettoyage et modélisation de jeux de données complexes pour la prise de décision.</p>
+                            <div class="tags-list">
+                                <span class="tag-chip">Python</span>
+                                <span class="tag-chip">R / RStudio</span>
+                                <span class="tag-chip">SQL</span>
+                                <span class="tag-chip">Power BI</span>
+                            </div>
+                        </article>
+
+                        <article class="profil-card">
+                            <div class="profil-icon"><i class="fas fa-sparkles"></i></div>
+                            <h3>Atouts & Méthode</h3>
+                            <p>Rigueur analytique, esprit de synthèse, travail en équipe projet et restitution claire des résultats.</p>
+                            <div class="tags-list">
+                                <span class="tag-chip">Curiosité</span>
+                                <span class="tag-chip">Esprit critique</span>
+                                <span class="tag-chip">Dataviz</span>
+                            </div>
+                        </article>
                     </div>
                 </div>
-            </div>
-        </section>
-    </main>
+            </section>
+
+        </div>
+    </div>
 
     <script>
         // =========================================================
@@ -733,7 +957,6 @@
             }
         }
 
-        // Restaure le thème choisi si déjà enregistré
         try {
             if (localStorage.getItem('clara_portfolio_theme') === 'dark') {
                 applyTheme(true);
@@ -745,34 +968,66 @@
         });
 
         // =========================================================
-        // 1. PILULE GLISSANTE DU BANDEAU DE NAVIGATION
+        // 1. PILULE GLISSANTE & SWITCH HORIZONTAL ACCUEIL <-> PROFIL
         // =========================================================
-        (function () {
-            const navLinks = document.getElementById('navLinks');
-            const navPill = document.getElementById('navPill');
-            const items = Array.from(navLinks.querySelectorAll('.nav-item'));
-            const activeItem = navLinks.querySelector('.nav-item[data-active="true"]') || items[0];
+        const navLinks = document.getElementById('navLinks');
+        const navPill = document.getElementById('navPill');
+        const items = Array.from(navLinks.querySelectorAll('.nav-item'));
+        const slidesTrack = document.getElementById('slidesTrack');
+        let activeItem = navLinks.querySelector('.nav-item[data-active="true"]') || items[0];
 
-            function movePillTo(el) {
-                if (!el) return;
-                const parentRect = navLinks.getBoundingClientRect();
-                const rect = el.getBoundingClientRect();
-                navPill.style.width = rect.width + 'px';
-                navPill.style.height = rect.height + 'px';
-                navPill.style.transform = `translate(${rect.left - parentRect.left}px, ${rect.top - parentRect.top}px)`;
+        function movePillTo(el) {
+            if (!el) return;
+            const parentRect = navLinks.getBoundingClientRect();
+            const rect = el.getBoundingClientRect();
+            navPill.style.width = rect.width + 'px';
+            navPill.style.height = rect.height + 'px';
+            navPill.style.transform = `translate(${rect.left - parentRect.left}px, ${rect.top - parentRect.top}px)`;
+        }
+
+        function switchView(viewName) {
+            const targetBtn = navLinks.querySelector(`.nav-item[data-view="${viewName}"]`);
+            if (targetBtn) {
+                items.forEach(btn => {
+                    btn.classList.remove('active');
+                    btn.removeAttribute('data-active');
+                });
+                targetBtn.classList.add('active');
+                targetBtn.setAttribute('data-active', 'true');
+                activeItem = targetBtn;
+                movePillTo(activeItem);
             }
 
-            items.forEach(item => {
-                item.addEventListener('mouseenter', () => movePillTo(item));
-            });
-
-            navLinks.addEventListener('mouseleave', () => movePillTo(activeItem));
-            window.addEventListener('resize', () => movePillTo(activeItem));
-            requestAnimationFrame(() => movePillTo(activeItem));
-            if (document.fonts && document.fonts.ready) {
-                document.fonts.ready.then(() => movePillTo(activeItem));
+            if (viewName === 'profil') {
+                slidesTrack.classList.add('show-profil');
+                history.replaceState(null, '', '#profil');
+            } else {
+                slidesTrack.classList.remove('show-profil');
+                history.replaceState(null, '', window.location.pathname);
             }
-        })();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        items.forEach(item => {
+            item.addEventListener('mouseenter', () => movePillTo(item));
+            const view = item.getAttribute('data-view');
+            if (view) {
+                item.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    switchView(view);
+                });
+            }
+        });
+
+        navLinks.addEventListener('mouseleave', () => movePillTo(activeItem));
+        window.addEventListener('resize', () => movePillTo(activeItem));
+        requestAnimationFrame(() => movePillTo(activeItem));
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(() => movePillTo(activeItem));
+        }
+        if (window.location.hash === '#profil') {
+            switchView('profil');
+        }
 
         // =========================================================
         // 2. EFFET 3D TILT & REFLET SUR LA PHOTO
@@ -811,7 +1066,6 @@
             let width, height, particles = [], ripples = [];
             const mouse = { x: -1000, y: -1000, radius: 175 };
 
-            // Palette plus foncée pour le mode clair
             const lightPalette = [
                 'rgba(166, 112, 112, 0.92)',
                 'rgba(148, 96, 96, 0.85)',
@@ -819,7 +1073,6 @@
                 'rgba(47, 47, 47, 0.45)'
             ];
 
-            // Palette violacée lumineuse pour le mode sombre
             const darkPalette = [
                 'rgba(188, 152, 245, 0.95)',
                 'rgba(156, 116, 224, 0.88)',
@@ -891,7 +1144,6 @@
                 const lineRgb = isDarkMode ? '176, 138, 238' : '166, 112, 112';
                 const mouseRgb = isDarkMode ? '212, 184, 255' : '148, 96, 96';
 
-                // Ondes au clic
                 for (let i = ripples.length - 1; i >= 0; i--) {
                     const rp = ripples[i];
                     rp.r += 4;
@@ -904,7 +1156,6 @@
                     if (rp.alpha < 0.015) ripples.splice(i, 1);
                 }
 
-                // Mise à jour et dessin des noeuds
                 for (let i = 0; i < particles.length; i++) {
                     const p = particles[i];
                     p.pulse += 0.025;
@@ -938,7 +1189,6 @@
                     ctx.fillStyle = p.color;
                     ctx.fill();
 
-                    // Liens de constellation entre particules proches
                     for (let j = i + 1; j < particles.length; j++) {
                         const p2 = particles[j];
                         const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
@@ -953,7 +1203,6 @@
                         }
                     }
 
-                    // Liens interactifs vers le curseur
                     if (distMouse < mouse.radius) {
                         const alpha = (1 - distMouse / mouse.radius) * 0.68;
                         ctx.beginPath();
