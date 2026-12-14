@@ -608,8 +608,16 @@
 
     <script>
         // =========================================================
-        // 0. TRANSITIONS DE PAGE ULTRA-FLUIDES
+        // 0. TRANSITIONS DE PAGE ULTRA-FLUIDES (AVEC RESET CACHE)
         // =========================================================
+        let isNavigating = false;
+
+        function resetTransitionState() {
+            isNavigating = false;
+            document.body.classList.remove('is-leaving', 'leave-to-right', 'leave-to-left');
+            if (window.resetNavPill) window.resetNavPill();
+        }
+
         (function initPageEntrance() {
             const incoming = sessionStorage.getItem('portfolioNavDir');
             if (incoming === 'from-right') {
@@ -620,13 +628,8 @@
             sessionStorage.removeItem('portfolioNavDir');
         })();
 
-        window.addEventListener('pageshow', (e) => {
-            if (e.persisted) {
-                document.body.classList.remove('is-leaving', 'leave-to-right', 'leave-to-left');
-            }
-        });
+        window.addEventListener('pageshow', resetTransitionState);
 
-        let isNavigating = false;
         function smoothNavigate(url, direction, btnEl) {
             if (direction === 'stay' || isNavigating) return;
             isNavigating = true;
@@ -648,7 +651,7 @@
 
             setTimeout(() => {
                 window.location.href = url;
-            }, 380);
+            }, 360);
         }
 
         // =========================================================
@@ -689,6 +692,7 @@
             }
 
             window.moveNavPillTo = movePillTo;
+            window.resetNavPill = () => movePillTo(activeItem);
 
             items.forEach(item => item.addEventListener('mouseenter', () => {
                 if (!isNavigating) movePillTo(item);
