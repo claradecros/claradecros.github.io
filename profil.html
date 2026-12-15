@@ -87,6 +87,26 @@
             transition: background 0.55s ease, color 0.45s ease;
         }
 
+        /* Barre de progression de lecture en haut */
+        .reading-progress-track {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            z-index: 200;
+            background: transparent;
+            pointer-events: none;
+        }
+
+        .reading-progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--rose), var(--rose-soft), var(--rose));
+            box-shadow: 0 0 12px var(--glow-color);
+            transition: width 0.08s linear;
+        }
+
         body::before {
             content: "";
             position: fixed;
@@ -826,7 +846,7 @@
             filter: drop-shadow(0 10px 18px var(--shadow-color));
             animation: avatarAlive 3.4s ease-in-out infinite;
             transition: filter 0.35s ease;
-            pointer-events: none;
+            cursor: pointer;
         }
 
         .passion-card:nth-child(2) .passion-avatar {
@@ -842,6 +862,10 @@
         .passion-card:hover .passion-avatar {
             animation: avatarExcited 1.4s ease-in-out infinite;
             filter: drop-shadow(0 14px 24px var(--glow-color));
+        }
+
+        .passion-avatar.pop-click {
+            animation: avatarPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) !important;
         }
 
         @keyframes avatarAlive {
@@ -866,6 +890,54 @@
             50% {
                 transform: translateY(-16px) rotate(4deg) scale(1.1);
             }
+        }
+
+        @keyframes avatarPop {
+            0% { transform: scale(1) rotate(0deg); }
+            45% { transform: translateY(-18px) scale(1.15) rotate(-6deg); }
+            100% { transform: scale(1.05) rotate(2deg); }
+        }
+
+        /* Bulle d'anecdote du personnage */
+        .avatar-anecdote-bubble {
+            position: absolute;
+            left: 8px;
+            top: -16px;
+            max-width: 245px;
+            padding: 11px 14px;
+            border-radius: 16px;
+            background: var(--nav-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--rose);
+            box-shadow: 0 12px 26px var(--shadow-color), 0 4px 14px var(--glow-color);
+            font-size: 0.78rem;
+            line-height: 1.45;
+            color: var(--text);
+            z-index: 20;
+            opacity: 0;
+            transform: translateY(8px) scale(0.95);
+            pointer-events: none;
+            transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .passion-card:hover .avatar-anecdote-bubble,
+        .avatar-anecdote-bubble.pinned {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+
+        .anecdote-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.68rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--rose);
+            margin-bottom: 3px;
         }
 
         .polaroid-single {
@@ -1052,6 +1124,16 @@
                 flex-direction: column;
                 min-height: auto;
             }
+            .avatar-anecdote-bubble {
+                position: relative;
+                left: 0;
+                top: 0;
+                max-width: 100%;
+                margin-bottom: 10px;
+                opacity: 1;
+                transform: none;
+                pointer-events: auto;
+            }
             .passion-avatar {
                 position: relative;
                 left: 0;
@@ -1069,6 +1151,11 @@
     </style>
 </head>
 <body>
+
+    <!-- Barre de progression de lecture -->
+    <div class="reading-progress-track" aria-hidden="true">
+        <div class="reading-progress-bar" id="readingProgressBar"></div>
+    </div>
 
     <canvas id="constellation-canvas" aria-hidden="true"></canvas>
     <div class="page-transition-veil" aria-hidden="true"></div>
@@ -1210,7 +1297,11 @@
                             </div>
 
                             <div class="passion-visual-stage">
-                                <img src="sticker_cinema.png" alt="Avatar Cinéma" class="passion-avatar">
+                                <div class="avatar-anecdote-bubble" id="anecdote-0">
+                                    <div class="anecdote-label"><i class="fas fa-comment-dots"></i> Anecdote ciné</div>
+                                    Parmi mes favoris que je recommande, <em>Les Dents de la mer</em>, <em>Shining</em>, <em>Poltergeist</em> et <em>Le Silence des agneaux</em> sont des classiques.
+                                </div>
+                                <img src="sticker_cinema.png" alt="Avatar Cinéma" class="passion-avatar" onclick="toggleAnecdote('anecdote-0', this)" title="Clique pour faire réagir l'avatar">
                                 <div class="polaroid-single">
                                     <div class="polaroid-frame" style="transform: rotate(2.5deg);" onclick="openPhotoLightbox('photocinema.jpeg')">
                                         <img src="photocinema.jpeg" alt="Cinéma">
@@ -1239,7 +1330,11 @@
                             </div>
 
                             <div class="passion-visual-stage">
-                                <img src="sticker_patisserie.png" alt="Avatar Pâtisserie" class="passion-avatar">
+                                <div class="avatar-anecdote-bubble" id="anecdote-1">
+                                    <div class="anecdote-label"><i class="fas fa-comment-dots"></i> Anecdote pâtisserie</div>
+                                    Après des années, je m’autoproclame reine du brownie : personne ne le fait aussi bien que moi (en toute modestie).
+                                </div>
+                                <img src="sticker_patisserie.png" alt="Avatar Pâtisserie" class="passion-avatar" onclick="toggleAnecdote('anecdote-1', this)" title="Clique pour faire réagir l'avatar">
                                 <div class="polaroid-grid-5">
                                     <div class="polaroid-frame" style="transform: rotate(-3deg);" onclick="openPhotoLightbox('photopatisserie1.jpeg')">
                                         <img src="photopatisserie1.jpeg" alt="Pâtisserie 1">
@@ -1280,7 +1375,11 @@
                             </div>
 
                             <div class="passion-visual-stage">
-                                <img src="sticker_dessin.png" alt="Avatar Dessin" class="passion-avatar">
+                                <div class="avatar-anecdote-bubble" id="anecdote-2">
+                                    <div class="anecdote-label"><i class="fas fa-comment-dots"></i> Anecdote dessin</div>
+                                    Junji Itō est un artiste que j’adore reproduire : son style me captive et m’inspire.
+                                </div>
+                                <img src="sticker_dessin.png" alt="Avatar Dessin" class="passion-avatar" onclick="toggleAnecdote('anecdote-2', this)" title="Clique pour faire réagir l'avatar">
                                 <div class="polaroid-single">
                                     <div class="polaroid-frame" style="transform: rotate(-2.5deg);" onclick="openPhotoLightbox('photodessin.jpeg')">
                                         <img src="photodessin.jpeg" alt="Dessin">
@@ -1309,7 +1408,11 @@
                             </div>
 
                             <div class="passion-visual-stage">
-                                <img src="sticker_balade.png" alt="Avatar Marche" class="passion-avatar">
+                                <div class="avatar-anecdote-bubble" id="anecdote-3">
+                                    <div class="anecdote-label"><i class="fas fa-comment-dots"></i> Anecdote bien-être</div>
+                                    Outre la marche, je m’entretiens aussi via la salle et le Pilates : au-delà de la performance, je cherche à faire bouger mon corps.
+                                </div>
+                                <img src="sticker_balade.png" alt="Avatar Marche" class="passion-avatar" onclick="toggleAnecdote('anecdote-3', this)" title="Clique pour faire réagir l'avatar">
                                 <div class="polaroid-grid-2">
                                     <div class="polaroid-frame" style="transform: rotate(-2.5deg);" onclick="openPhotoLightbox('photobalade1.jpeg')">
                                         <img src="photobalade1.jpeg" alt="Balade 1">
@@ -1348,6 +1451,38 @@
     </div>
 
     <script>
+        // =========================================================
+        // 00. BARRE DE PROGRESSION DE LECTURE
+        // =========================================================
+        (function initReadingProgress() {
+            const bar = document.getElementById('readingProgressBar');
+            function updateProgress() {
+                const scrollTop = window.scrollY || document.documentElement.scrollTop;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+                bar.style.width = pct + '%';
+            }
+            window.addEventListener('scroll', updateProgress, { passive: true });
+            window.addEventListener('resize', updateProgress);
+            updateProgress();
+        })();
+
+        // =========================================================
+        // 00b. INTERACTION AVATARS & ANECDOTES
+        // =========================================================
+        function toggleAnecdote(bubbleId, avatarEl) {
+            const bubble = document.getElementById(bubbleId);
+            if (bubble) {
+                bubble.classList.toggle('pinned');
+            }
+            if (avatarEl) {
+                avatarEl.classList.remove('pop-click');
+                void avatarEl.offsetWidth;
+                avatarEl.classList.add('pop-click');
+                setTimeout(() => avatarEl.classList.remove('pop-click'), 600);
+            }
+        }
+
         // =========================================================
         // 0. TRANSITIONS DE PAGE ULTRA-FLUIDES (AVEC RESET CACHE)
         // =========================================================
