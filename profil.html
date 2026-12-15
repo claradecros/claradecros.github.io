@@ -200,7 +200,7 @@
             left: 50%;
             transform: translateX(-50%);
             z-index: 100;
-            width: min(92%, 820px);
+            width: min(92%, 940px);
         }
 
         .nav {
@@ -223,7 +223,7 @@
             align-items: center;
             justify-content: space-between;
             width: 100%;
-            gap: 8px;
+            gap: 6px;
         }
 
         .nav-pill {
@@ -249,21 +249,21 @@
             background: transparent;
             color: var(--text);
             font-family: 'Poppins', sans-serif;
-            font-size: 15.5px;
+            font-size: 15px;
             font-weight: 500;
-            padding: 13px 18px;
+            padding: 13px 14px;
             border-radius: 999px;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
-            gap: 10px;
+            gap: 9px;
             white-space: nowrap;
             transition: transform 0.25s ease;
         }
 
         .nav-item i {
             color: var(--rose);
-            font-size: 15px;
+            font-size: 14.5px;
             transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
@@ -822,20 +822,50 @@
             max-width: 44%;
             height: auto;
             z-index: 10;
-            filter: drop-shadow(0 8px 16px var(--shadow-color));
-            animation: avatarFloat 4.2s ease-in-out infinite;
-            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            transform-origin: bottom center;
+            filter: drop-shadow(0 10px 18px var(--shadow-color));
+            animation: avatarAlive 3.4s ease-in-out infinite;
+            transition: filter 0.35s ease;
             pointer-events: none;
         }
 
-        .passion-card:hover .passion-avatar {
-            animation-play-state: paused;
-            transform: scale(1.07) translateY(-4px) rotate(-2deg);
+        .passion-card:nth-child(2) .passion-avatar {
+            animation-delay: -0.9s;
+        }
+        .passion-card:nth-child(3) .passion-avatar {
+            animation-delay: -1.8s;
+        }
+        .passion-card:nth-child(4) .passion-avatar {
+            animation-delay: -2.6s;
         }
 
-        @keyframes avatarFloat {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-5px); }
+        .passion-card:hover .passion-avatar {
+            animation: avatarExcited 1.4s ease-in-out infinite;
+            filter: drop-shadow(0 14px 24px var(--glow-color));
+        }
+
+        @keyframes avatarAlive {
+            0%, 100% {
+                transform: translateY(0px) rotate(-2deg) scale(1);
+            }
+            25% {
+                transform: translateY(-10px) rotate(2.5deg) scale(1.03);
+            }
+            50% {
+                transform: translateY(-3px) rotate(-1.5deg) scale(1.01);
+            }
+            75% {
+                transform: translateY(-12px) rotate(3deg) scale(1.04);
+            }
+        }
+
+        @keyframes avatarExcited {
+            0%, 100% {
+                transform: translateY(-4px) rotate(-3.5deg) scale(1.07);
+            }
+            50% {
+                transform: translateY(-16px) rotate(4deg) scale(1.1);
+            }
         }
 
         .polaroid-single {
@@ -1002,9 +1032,12 @@
             box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
         }
 
-        @media (max-width: 900px) {
+        @media (max-width: 1020px) {
             .nav-header { left: 14px; transform: none; width: calc(100% - 108px); }
             .theme-switch-wrapper { top: 15px; right: 14px; }
+        }
+
+        @media (max-width: 900px) {
             .profil-main { padding: 105px 18px 50px; }
             .intro-card, .timeline-section { padding: 26px 22px; }
             .chrono-nodes { grid-template-columns: repeat(2, 1fr); gap: 18px; }
@@ -1012,7 +1045,7 @@
             .passions-grid { grid-template-columns: 1fr; }
         }
 
-        @media (max-width: 620px) {
+        @media (max-width: 720px) {
             .nav-item span { display: none; }
             .nav-item { padding: 10px 6px; font-size: 15px; }
             .passion-visual-stage {
@@ -1062,6 +1095,9 @@
                 </button>
                 <button class="nav-item" onclick="smoothNavigate('projets.html', 'right', this)">
                     <i class="fas fa-chart-bar"></i><span>Projets</span>
+                </button>
+                <button class="nav-item" onclick="smoothNavigate('alternance.html', 'right', this)">
+                    <i class="fas fa-briefcase"></i><span>Alternance</span>
                 </button>
                 <button class="nav-item" onclick="smoothNavigate('bilan.html', 'right', this)">
                     <i class="fas fa-book"></i><span>Bilan</span>
