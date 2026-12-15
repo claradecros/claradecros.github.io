@@ -294,10 +294,9 @@
             max-width: 1040px;
             display: flex;
             flex-direction: column;
-            gap: 30px;
+            gap: 32px;
         }
 
-        /* Transitions de page */
         body.enter-from-right .anim-block {
             animation: slideInRight 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
         }
@@ -477,7 +476,6 @@
             border-radius: 999px;
         }
 
-        /* Barre horizontale de frise interactive */
         .chrono-track-wrapper {
             position: relative;
             margin-bottom: 30px;
@@ -587,7 +585,6 @@
             font-weight: 600;
         }
 
-        /* Panneau détaillé de l'étape active */
         .chrono-detail-box {
             position: relative;
             padding: 28px 32px;
@@ -695,12 +692,12 @@
         }
 
         /* =========================================================
-           3. SECTION PASSIONS (DÉTAILLÉES + AFFICHES & STICKERS)
+           3. SECTION PASSIONS (DÉTAILLÉES + PORTRAITS IA + PHOTOS)
            ========================================================= */
         .passions-section {
             display: flex;
             flex-direction: column;
-            gap: 24px;
+            gap: 28px;
         }
 
         .passions-header-card {
@@ -736,26 +733,25 @@
             opacity: 0.9;
         }
 
-        /* Cartes larges et détaillées en colonne unique ou 2 colonnes riches */
         .passions-list {
             display: flex;
             flex-direction: column;
-            gap: 24px;
+            gap: 32px;
         }
 
         .passion-showcase {
             position: relative;
-            padding: 32px 36px;
-            border-radius: 30px;
+            padding: 34px 38px;
+            border-radius: 32px;
             background: var(--card-bg);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
             border: 1px solid var(--card-border);
             box-shadow: 0 22px 48px -18px var(--shadow-color), 0 6px 20px var(--glow-color);
             display: grid;
-            grid-template-columns: 1.35fr 0.85fr;
-            gap: 30px;
-            align-items: center;
+            grid-template-columns: 1.25fr 0.95fr;
+            gap: 34px;
+            align-items: start;
             transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
         }
 
@@ -766,10 +762,10 @@
         }
 
         .passion-showcase.reverse {
-            grid-template-columns: 0.85fr 1.35fr;
+            grid-template-columns: 0.95fr 1.25fr;
         }
 
-        .passion-showcase.reverse .passion-visual-board {
+        .passion-showcase.reverse .passion-visual-column {
             order: -1;
         }
 
@@ -778,7 +774,7 @@
             align-items: center;
             flex-wrap: wrap;
             gap: 10px;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
         }
 
         .passion-badge-icon {
@@ -806,26 +802,26 @@
 
         .passion-content h3 {
             font-family: 'Playfair Display', serif;
-            font-size: 1.45rem;
-            margin: 0 0 12px;
+            font-size: 1.5rem;
+            margin: 0 0 14px;
         }
 
         .passion-content p {
-            margin: 0 0 12px;
-            font-size: 0.91rem;
+            margin: 0 0 14px;
+            font-size: 0.92rem;
             line-height: 1.74;
             opacity: 0.93;
         }
 
         .passion-content p:last-of-type {
-            margin-bottom: 18px;
+            margin-bottom: 20px;
         }
 
         .passion-takeaways {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
-            padding-top: 14px;
+            padding-top: 16px;
             border-top: 1px solid var(--pill-border);
         }
 
@@ -847,199 +843,199 @@
             font-size: 0.74rem;
         }
 
-        /* =========================================================
-           TABLEAUX VISUELS : AFFICHES & STICKERS AUTOCOLLANTS
-           ========================================================= */
-        .passion-visual-board {
-            position: relative;
-            min-height: 270px;
-            border-radius: 24px;
-            background: linear-gradient(135deg, var(--pill-bg), var(--card-strong));
-            border: 1px solid var(--pill-border);
-            padding: 20px;
+        /* Colonne visuelle : Portrait IA + Vraie photo / Galerie */
+        .passion-visual-column {
             display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
+            flex-direction: column;
+            gap: 16px;
         }
 
-        /* Sticker style autocollant avec bordure blanche */
-        .sticker {
-            position: absolute;
-            background: var(--sticker-bg);
+        .portrait-ia-box {
+            position: relative;
+            border-radius: 22px;
+            overflow: hidden;
             border: 3px solid #ffffff;
-            border-radius: 18px;
-            padding: 8px 11px;
-            box-shadow: 0 10px 22px -6px rgba(0, 0, 0, 0.22);
+            box-shadow: 0 14px 32px -8px rgba(0, 0, 0, 0.22);
+            background: var(--beige);
+            aspect-ratio: 3/4;
+        }
+
+        .portrait-ia-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .portrait-ia-box:hover img {
+            transform: scale(1.03);
+        }
+
+        .portrait-badge {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            background: rgba(34, 28, 46, 0.85);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            color: #ffffff;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 500;
             display: inline-flex;
             align-items: center;
             gap: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            z-index: 5;
+        }
+
+        /* Stickers autocollants sur l'image */
+        .visual-sticker {
+            position: absolute;
+            background: var(--sticker-bg);
+            border: 2.5px solid #ffffff;
+            color: var(--text);
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+            z-index: 5;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: transform 0.3s ease;
+        }
+
+        .visual-sticker i {
+            color: var(--rose);
+        }
+
+        .passion-showcase:hover .visual-sticker {
+            transform: scale(1.07) rotate(0deg) !important;
+        }
+
+        /* Galerie / Photos réelles */
+        .real-photos-box {
+            border-radius: 20px;
+            background: var(--card-strong);
+            border: 1px solid var(--pill-border);
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .real-photo-title {
             font-size: 0.74rem;
             font-weight: 600;
-            color: var(--text);
-            z-index: 4;
-            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-            user-select: none;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--rose);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 2px;
+            padding-left: 4px;
         }
 
-        .passion-showcase:hover .sticker {
-            transform: scale(1.08) rotate(0deg) !important;
+        .real-photo-single {
+            width: 100%;
+            height: 145px;
+            border-radius: 14px;
+            object-fit: cover;
+            border: 1px solid var(--pill-border);
         }
 
-        .sticker svg {
-            width: 24px;
-            height: 24px;
-            flex-shrink: 0;
-        }
-
-        /* --- 1. AFFICHES DE FILMS D'HORREUR & STICKERS CINÉMA --- */
-        .posters-fan {
+        /* Carrousel interactif pour les 5 photos de pâtisserie */
+        .pastry-carousel-wrapper {
             position: relative;
             width: 100%;
-            height: 230px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .movie-poster {
-            position: absolute;
-            width: 112px;
-            height: 164px;
-            border-radius: 12px;
-            border: 3px solid #ffffff;
-            box-shadow: 0 14px 28px -8px rgba(0, 0, 0, 0.38);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            padding: 10px 8px;
-            color: #ffffff;
-            text-align: center;
-            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
             overflow: hidden;
+            border-radius: 14px;
+            border: 1px solid var(--pill-border);
         }
 
-        .poster-left {
-            background: linear-gradient(160deg, #1b1726 0%, #4b1d2f 65%, #8c2638 100%);
-            transform: translateX(-68px) rotate(-11deg) translateY(8px);
-            z-index: 1;
+        .pastry-track {
+            display: flex;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .poster-center {
-            background: linear-gradient(165deg, #0f0d15 0%, #2c1e38 55%, #6e2b45 100%);
-            width: 122px;
-            height: 178px;
-            transform: translateY(-4px);
-            z-index: 3;
+        .pastry-slide {
+            min-width: 100%;
+            height: 155px;
+            object-fit: cover;
+            display: block;
         }
 
-        .poster-right {
-            background: linear-gradient(160deg, #181a24 0%, #2a3342 60%, #5c2535 100%);
-            transform: translateX(68px) rotate(11deg) translateY(8px);
-            z-index: 2;
-        }
-
-        .passion-showcase:hover .poster-left {
-            transform: translateX(-82px) rotate(-14deg) translateY(4px);
-        }
-        .passion-showcase:hover .poster-center {
-            transform: translateY(-10px) scale(1.04);
-        }
-        .passion-showcase:hover .poster-right {
-            transform: translateX(82px) rotate(14deg) translateY(4px);
-        }
-
-        .poster-tag {
-            font-size: 0.54rem;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            opacity: 0.8;
-            border-bottom: 1px solid rgba(255,255,255,0.22);
-            padding-bottom: 3px;
-        }
-
-        .poster-art {
+        .carousel-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(0,0,0,0.08);
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: auto 0;
+            font-size: 11px;
+            color: #2f2f2f;
+            cursor: pointer;
+            z-index: 6;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+            transition: transform 0.2s ease, background 0.2s ease;
         }
 
-        .poster-art svg {
-            width: 48px;
-            height: 48px;
-            filter: drop-shadow(0 4px 10px rgba(0,0,0,0.45));
+        .carousel-nav-btn:hover {
+            transform: translateY(-50%) scale(1.08);
+            background: #ffffff;
         }
 
-        .poster-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 0.74rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            line-height: 1.15;
-        }
+        .carousel-prev { left: 8px; }
+        .carousel-next { right: 8px; }
 
-        .poster-sub {
-            font-size: 0.52rem;
-            opacity: 0.75;
-            margin-top: 2px;
-        }
-
-        /* --- 2. CARTE VISUELLE PÂTISSERIE --- */
-        .visual-card-center {
-            position: relative;
-            width: 185px;
-            height: 195px;
-            border-radius: 22px;
-            border: 3px solid #ffffff;
-            box-shadow: 0 16px 32px -10px rgba(0, 0, 0, 0.22);
+        .carousel-dots {
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
             display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-            text-align: center;
-            z-index: 2;
-            transition: transform 0.35s ease;
+            gap: 5px;
+            z-index: 6;
         }
 
-        .passion-showcase:hover .visual-card-center {
-            transform: scale(1.04);
+        .carousel-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.55);
+            cursor: pointer;
+            transition: background 0.3s ease, width 0.3s ease;
         }
 
-        .pastry-theme {
-            background: linear-gradient(155deg, #fff5f2 0%, #f5dfd8 55%, #e8c7be 100%);
-            color: #4a2e2b;
+        .carousel-dot.active {
+            background: #ffffff;
+            width: 14px;
+            border-radius: 3px;
         }
 
-        .sketch-theme {
-            background: linear-gradient(155deg, #fdfbf7 0%, #ede6dc 60%, #dcd0c0 100%);
-            color: #2f2a24;
+        /* Grille pour les 2 photos de balade */
+        .walk-photos-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
         }
 
-        .walk-theme {
-            background: linear-gradient(155deg, #eef6f0 0%, #d5e8da 55%, #b8d6c1 100%);
-            color: #233b2b;
-        }
-
-        .visual-card-center svg.hero-svg {
-            width: 96px;
-            height: 96px;
-            margin-bottom: 10px;
-            filter: drop-shadow(0 6px 12px rgba(0,0,0,0.12));
-        }
-
-        .visual-card-caption {
-            font-family: 'Playfair Display', serif;
-            font-size: 0.86rem;
-            font-weight: 700;
-        }
-
-        .visual-card-sub {
-            font-size: 0.68rem;
-            opacity: 0.78;
-            margin-top: 2px;
+        .walk-photos-grid img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 1px solid var(--pill-border);
         }
 
         @media (max-width: 900px) {
@@ -1052,8 +1048,13 @@
             .passion-showcase, .passion-showcase.reverse {
                 grid-template-columns: 1fr;
             }
-            .passion-showcase.reverse .passion-visual-board {
+            .passion-showcase.reverse .passion-visual-column {
                 order: 0;
+            }
+            .portrait-ia-box {
+                max-width: 420px;
+                margin: 0 auto;
+                width: 100%;
             }
         }
 
@@ -1183,7 +1184,7 @@
                 </div>
             </section>
 
-            <!-- 3. Mes Passions (Détaillées avec affiches et stickers illustrés) -->
+            <!-- 3. Mes Passions (Détaillées avec portraits IA + vraies photos) -->
             <section class="passions-section anim-block anim-delay-2">
                 <div class="passions-header-card">
                     <div>
@@ -1196,9 +1197,7 @@
 
                 <div class="passions-list">
 
-                    <!-- =========================================================
-                         PASSION 1 : CINÉMA & ÉPOUVANTE + AFFICHES & STICKERS
-                         ========================================================= -->
+                    <!-- PASSION 1 : CINÉMA & ÉPOUVANTE -->
                     <article class="passion-showcase">
                         <div class="passion-content">
                             <div class="passion-meta">
@@ -1219,86 +1218,21 @@
                             </div>
                         </div>
 
-                        <!-- Tableau visuel : 3 affiches de films d'horreur + stickers cinéma -->
-                        <div class="passion-visual-board">
-                            <!-- Sticker Clap cinéma -->
-                            <div class="sticker" style="top: 14px; left: 16px; transform: rotate(-7deg);">
-                                <svg viewBox="0 0 36 36" fill="none">
-                                    <rect x="4" y="13" width="28" height="19" rx="3" fill="#2f2f2f"/>
-                                    <path d="M4 13L32 7L30 2L3 8L4 13Z" fill="#d4a3a3"/>
-                                    <path d="M9 12L12 7M17 10L20 5M25 8L28 3" stroke="#ffffff" stroke-width="2"/>
-                                    <circle cx="18" cy="22" r="4" stroke="#e7c8c8" stroke-width="2"/>
-                                </svg>
-                                <span>Critique & Blog</span>
+                        <div class="passion-visual-column">
+                            <div class="portrait-ia-box">
+                                <img src="5eeaa6-0-ready_to_use.jpg" alt="Portrait Clara - Cinéma">
+                                <span class="portrait-badge"><i class="fas fa-sparkles"></i> Clara · Rédaction Blog Cinéma</span>
+                                <span class="visual-sticker" style="top: 12px; right: 12px; transform: rotate(5deg);"><i class="fas fa-film"></i> Horror Fan</span>
+                                <span class="visual-sticker" style="top: 12px; left: 12px; transform: rotate(-5deg);"><i class="fas fa-ticket-alt"></i> Séance Minuit</span>
                             </div>
-
-                            <!-- Sticker Ticket Cinéma -->
-                            <div class="sticker" style="bottom: 14px; right: 16px; transform: rotate(6deg);">
-                                <svg viewBox="0 0 36 36" fill="none">
-                                    <rect x="3" y="9" width="30" height="18" rx="4" fill="#d4a3a3"/>
-                                    <line x1="23" y1="9" x2="23" y2="27" stroke="#ffffff" stroke-width="2" stroke-dasharray="3 2"/>
-                                    <polygon points="13,14 14.5,17 18,17.5 15.5,19.8 16,23 13,21.5 10,23 10.5,19.8 8,17.5 11.5,17" fill="#ffffff"/>
-                                </svg>
-                                <span>Séance Minuit</span>
-                            </div>
-
-                            <!-- Éventail de 3 affiches de films d'horreur -->
-                            <div class="posters-fan">
-                                <!-- Affiche Gauche : Scream / Slasher -->
-                                <div class="movie-poster poster-left">
-                                    <span class="poster-tag">CULT SLASHER</span>
-                                    <div class="poster-art">
-                                        <svg viewBox="0 0 48 48" fill="none">
-                                            <path d="M24 6C15 6 10 13 10 22C10 31 16 42 24 42C32 42 38 31 38 22C38 13 33 6 24 6Z" fill="#f5f0f2"/>
-                                            <ellipse cx="18" cy="20" rx="3.2" ry="5" transform="rotate(-12 18 20)" fill="#18121e"/>
-                                            <ellipse cx="30" cy="20" rx="3.2" ry="5" transform="rotate(12 30 20)" fill="#18121e"/>
-                                            <ellipse cx="24" cy="32" rx="3.5" ry="6.5" fill="#18121e"/>
-                                        </svg>
-                                    </div>
-                                    <div>
-                                        <div class="poster-title">SCREAM</div>
-                                        <div class="poster-sub">1996 · Wes Craven</div>
-                                    </div>
-                                </div>
-
-                                <!-- Affiche Centre : The Shining -->
-                                <div class="movie-poster poster-center">
-                                    <span class="poster-tag">PSYCHOLOGICAL HORROR</span>
-                                    <div class="poster-art">
-                                        <svg viewBox="0 0 48 48" fill="none">
-                                            <rect x="8" y="6" width="32" height="36" rx="3" stroke="#e7c8c8" stroke-width="2" fill="rgba(255,255,255,0.06)"/>
-                                            <path d="M16 42V24L24 18L32 24V42" stroke="#d4a3a3" stroke-width="2.2"/>
-                                            <circle cx="24" cy="13" r="3" fill="#e7c8c8"/>
-                                            <path d="M12 34H36" stroke="#8c2638" stroke-width="2"/>
-                                        </svg>
-                                    </div>
-                                    <div>
-                                        <div class="poster-title">THE SHINING</div>
-                                        <div class="poster-sub">1980 · S. Kubrick</div>
-                                    </div>
-                                </div>
-
-                                <!-- Affiche Droite : The Conjuring / Maison hantée -->
-                                <div class="movie-poster poster-right">
-                                    <span class="poster-tag">SUPERNATURAL</span>
-                                    <div class="poster-art">
-                                        <svg viewBox="0 0 48 48" fill="none">
-                                            <circle cx="24" cy="24" r="15" stroke="#e7c8c8" stroke-width="1.8" stroke-dasharray="3 2"/>
-                                            <path d="M24 11L27 20H36L29 25L32 34L24 29L16 34L19 25L12 20H21L24 11Z" fill="#d4a3a3"/>
-                                        </svg>
-                                    </div>
-                                    <div>
-                                        <div class="poster-title">CONJURING</div>
-                                        <div class="poster-sub">2013 · James Wan</div>
-                                    </div>
-                                </div>
+                            <div class="real-photos-box">
+                                <span class="real-photo-title"><i class="fas fa-camera"></i> Mon univers cinéma</span>
+                                <img src="photocinema.jpeg" alt="Instant cinéma" class="real-photo-single">
                             </div>
                         </div>
                     </article>
 
-                    <!-- =========================================================
-                         PASSION 2 : CUISINE & PÂTISSERIE + STICKERS
-                         ========================================================= -->
+                    <!-- PASSION 2 : CUISINE & PÂTISSERIE -->
                     <article class="passion-showcase reverse">
                         <div class="passion-content">
                             <div class="passion-meta">
@@ -1319,51 +1253,32 @@
                             </div>
                         </div>
 
-                        <!-- Tableau visuel Pâtisserie + Stickers -->
-                        <div class="passion-visual-board">
-                            <!-- Sticker Macaron -->
-                            <div class="sticker" style="top: 16px; right: 16px; transform: rotate(7deg);">
-                                <svg viewBox="0 0 36 36" fill="none">
-                                    <rect x="6" y="10" width="24" height="6" rx="3" fill="#d4a3a3"/>
-                                    <rect x="5" y="16" width="26" height="4" rx="2" fill="#f7e8e4"/>
-                                    <rect x="6" y="20" width="24" height="6" rx="3" fill="#d4a3a3"/>
-                                </svg>
-                                <span>Fait Maison</span>
+                        <div class="passion-visual-column">
+                            <div class="portrait-ia-box">
+                                <img src="O8NewROkq3.jpg" alt="Portrait Clara - Pâtisserie">
+                                <span class="portrait-badge"><i class="fas fa-sparkles"></i> Clara · En cuisine</span>
+                                <span class="visual-sticker" style="top: 12px; right: 12px; transform: rotate(5deg);"><i class="fas fa-cookie-bite"></i> Fait Maison</span>
+                                <span class="visual-sticker" style="top: 12px; left: 12px; transform: rotate(-5deg);"><i class="fas fa-utensils"></i> Précision</span>
                             </div>
-
-                            <!-- Sticker Fouet de cuisine -->
-                            <div class="sticker" style="bottom: 16px; left: 16px; transform: rotate(-6deg);">
-                                <svg viewBox="0 0 36 36" fill="none">
-                                    <path d="M10 26L16 20" stroke="#6d5652" stroke-width="3" stroke-linecap="round"/>
-                                    <ellipse cx="22" cy="14" rx="5" ry="9" transform="rotate(45 22 14)" stroke="#d4a3a3" stroke-width="2"/>
-                                    <ellipse cx="22" cy="14" rx="2.5" ry="9" transform="rotate(45 22 14)" stroke="#9e6b6b" stroke-width="1.5"/>
-                                </svg>
-                                <span>Précision au gramme</span>
-                            </div>
-
-                            <!-- Carte centrale illustrée -->
-                            <div class="visual-card-center pastry-theme">
-                                <svg class="hero-svg" viewBox="0 0 96 96" fill="none">
-                                    <!-- Assiette -->
-                                    <ellipse cx="48" cy="76" rx="34" ry="7" fill="#ffffff" opacity="0.85"/>
-                                    <!-- Base gâteau -->
-                                    <rect x="24" y="46" width="48" height="26" rx="6" fill="#d4a3a3"/>
-                                    <rect x="24" y="56" width="48" height="5" fill="#fff5f2"/>
-                                    <!-- Glaçage -->
-                                    <path d="M22 48C22 43 26 40 31 40H65C70 40 74 43 74 48C74 51 71 53 68 51C65 49 62 54 58 51C54 48 51 54 48 51C45 48 41 54 37 51C33 48 30 53 27 51C24 49 22 51 22 48Z" fill="#ffffff"/>
-                                    <!-- Fraise / Cerise au sommet -->
-                                    <circle cx="48" cy="33" r="7" fill="#b84a58"/>
-                                    <path d="M48 26C48 22 52 20 55 21" stroke="#4d7c58" stroke-width="2.5" stroke-linecap="round"/>
-                                </svg>
-                                <div class="visual-card-caption">Atelier Pâtisserie</div>
-                                <div class="visual-card-sub">Créativité & Exigence</div>
+                            <div class="real-photos-box">
+                                <span class="real-photo-title"><i class="fas fa-camera"></i> Mes réalisations pâtissières (1 à 5)</span>
+                                <div class="pastry-carousel-wrapper">
+                                    <div class="pastry-track" id="pastryTrack">
+                                        <img src="photopatisserie1.jpeg" class="pastry-slide" alt="Pâtisserie 1">
+                                        <img src="photopatisserie2.jpeg" class="pastry-slide" alt="Pâtisserie 2">
+                                        <img src="photopatisserie3.jpeg" class="pastry-slide" alt="Pâtisserie 3">
+                                        <img src="photopatisserie4.jpeg" class="pastry-slide" alt="Pâtisserie 4">
+                                        <img src="photopatisserie5.jpeg" class="pastry-slide" alt="Pâtisserie 5">
+                                    </div>
+                                    <button class="carousel-nav-btn carousel-prev" onclick="movePastry(-1)" aria-label="Photo précédente"><i class="fas fa-chevron-left"></i></button>
+                                    <button class="carousel-nav-btn carousel-next" onclick="movePastry(1)" aria-label="Photo suivante"><i class="fas fa-chevron-right"></i></button>
+                                    <div class="carousel-dots" id="carouselDots"></div>
+                                </div>
                             </div>
                         </div>
                     </article>
 
-                    <!-- =========================================================
-                         PASSION 3 : DESSIN + STICKERS CARNET & PALETTE
-                         ========================================================= -->
+                    <!-- PASSION 3 : DESSIN -->
                     <article class="passion-showcase">
                         <div class="passion-content">
                             <div class="passion-meta">
@@ -1384,53 +1299,21 @@
                             </div>
                         </div>
 
-                        <!-- Tableau visuel Dessin + Stickers -->
-                        <div class="passion-visual-board">
-                            <!-- Sticker Palette -->
-                            <div class="sticker" style="top: 16px; left: 16px; transform: rotate(-6deg);">
-                                <svg viewBox="0 0 36 36" fill="none">
-                                    <path d="M18 6C10.5 6 5 11.5 5 18.5C5 25 10 29 15.5 29C17.5 29 18.5 27.5 18.5 26C18.5 24.5 19.5 23.5 21 23.5H24C28.5 23.5 31 20.5 31 16.5C31 10.5 25 6 18 6Z" fill="#f2dfd3" stroke="#d4a3a3" stroke-width="1.8"/>
-                                    <circle cx="12" cy="15" r="2.2" fill="#d4a3a3"/>
-                                    <circle cx="18" cy="12" r="2.2" fill="#a882dd"/>
-                                    <circle cx="24" cy="15" r="2.2" fill="#7da88b"/>
-                                </svg>
-                                <span>Progression continue</span>
+                        <div class="passion-visual-column">
+                            <div class="portrait-ia-box">
+                                <img src="24fa9b-7-v2.jpg" alt="Portrait Clara - Dessin">
+                                <span class="portrait-badge"><i class="fas fa-sparkles"></i> Clara · À l'atelier</span>
+                                <span class="visual-sticker" style="top: 12px; right: 12px; transform: rotate(5deg);"><i class="fas fa-pencil-alt"></i> Croquis</span>
+                                <span class="visual-sticker" style="top: 12px; left: 12px; transform: rotate(-5deg);"><i class="fas fa-palette"></i> Persévérance</span>
                             </div>
-
-                            <!-- Sticker Crayon Graphite -->
-                            <div class="sticker" style="bottom: 16px; right: 16px; transform: rotate(7deg);">
-                                <svg viewBox="0 0 36 36" fill="none">
-                                    <path d="M8 28L10 21L24 7L29 12L15 26L8 28Z" fill="#e7c8c8" stroke="#6d5652" stroke-width="1.8"/>
-                                    <path d="M22 9L27 14" stroke="#6d5652" stroke-width="1.8"/>
-                                </svg>
-                                <span>Patience & Trait</span>
-                            </div>
-
-                            <!-- Carte centrale Carnet de croquis -->
-                            <div class="visual-card-center sketch-theme">
-                                <svg class="hero-svg" viewBox="0 0 96 96" fill="none">
-                                    <!-- Carnet -->
-                                    <rect x="22" y="16" width="52" height="64" rx="6" fill="#ffffff" stroke="#c9b8a6" stroke-width="2.5"/>
-                                    <!-- Spirales -->
-                                    <line x1="19" y1="26" x2="25" y2="26" stroke="#8c7a6b" stroke-width="2.5" stroke-linecap="round"/>
-                                    <line x1="19" y1="38" x2="25" y2="38" stroke="#8c7a6b" stroke-width="2.5" stroke-linecap="round"/>
-                                    <line x1="19" y1="50" x2="25" y2="50" stroke="#8c7a6b" stroke-width="2.5" stroke-linecap="round"/>
-                                    <line x1="19" y1="62" x2="25" y2="62" stroke="#8c7a6b" stroke-width="2.5" stroke-linecap="round"/>
-                                    <!-- Esquisse géométrique & courbe -->
-                                    <circle cx="49" cy="44" r="14" stroke="#d4a3a3" stroke-width="2" stroke-dasharray="4 3"/>
-                                    <path d="M35 62C41 50 55 50 63 62" stroke="#5c5046" stroke-width="2.2" stroke-linecap="round"/>
-                                    <!-- Crayon posé -->
-                                    <path d="M58 24L74 40" stroke="#a882dd" stroke-width="4" stroke-linecap="round"/>
-                                </svg>
-                                <div class="visual-card-caption">Carnet de Croquis</div>
-                                <div class="visual-card-sub">Calme & Persévérance</div>
+                            <div class="real-photos-box">
+                                <span class="real-photo-title"><i class="fas fa-camera"></i> Mon dessin</span>
+                                <img src="photodessin.jpeg" alt="Mon dessin" class="real-photo-single">
                             </div>
                         </div>
                     </article>
 
-                    <!-- =========================================================
-                         PASSION 4 : MARCHE & BIEN-ÊTRE + STICKERS NATURE
-                         ========================================================= -->
+                    <!-- PASSION 4 : MARCHE & BIEN-ÊTRE -->
                     <article class="passion-showcase reverse">
                         <div class="passion-content">
                             <div class="passion-meta">
@@ -1451,43 +1334,19 @@
                             </div>
                         </div>
 
-                        <!-- Tableau visuel Nature & Marche + Stickers -->
-                        <div class="passion-visual-board">
-                            <!-- Sticker Boussole / Plein air -->
-                            <div class="sticker" style="top: 16px; right: 16px; transform: rotate(6deg);">
-                                <svg viewBox="0 0 36 36" fill="none">
-                                    <circle cx="18" cy="18" r="12" fill="#e6f2ea" stroke="#5b8c6b" stroke-width="2"/>
-                                    <polygon points="18,10 21,18 18,26 15,18" fill="#d4a3a3"/>
-                                    <circle cx="18" cy="18" r="2" fill="#ffffff"/>
-                                </svg>
-                                <span>Grand Air</span>
+                        <div class="passion-visual-column">
+                            <div class="portrait-ia-box">
+                                <img src="uploaded_file_ddfc39_v3.jpg" alt="Portrait Clara - Marche">
+                                <span class="portrait-badge"><i class="fas fa-sparkles"></i> Clara · En balade</span>
+                                <span class="visual-sticker" style="top: 12px; right: 12px; transform: rotate(5deg);"><i class="fas fa-tree"></i> Grand Air</span>
+                                <span class="visual-sticker" style="top: 12px; left: 12px; transform: rotate(-5deg);"><i class="fas fa-sun"></i> Sérénité</span>
                             </div>
-
-                            <!-- Sticker Feuilles -->
-                            <div class="sticker" style="bottom: 16px; left: 16px; transform: rotate(-6deg);">
-                                <svg viewBox="0 0 36 36" fill="none">
-                                    <path d="M10 26C10 15 18 9 27 9C27 18 21 26 10 26Z" fill="#7da88b"/>
-                                    <path d="M10 26L22 14" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
-                                </svg>
-                                <span>Équilibre Mental</span>
-                            </div>
-
-                            <!-- Carte centrale Sentier & Soleil -->
-                            <div class="visual-card-center walk-theme">
-                                <svg class="hero-svg" viewBox="0 0 96 96" fill="none">
-                                    <!-- Soleil doux -->
-                                    <circle cx="64" cy="28" r="10" fill="#f2c57c"/>
-                                    <!-- Collines -->
-                                    <path d="M14 66C24 48 42 48 54 66H14Z" fill="#7da88b"/>
-                                    <path d="M38 66C50 44 70 44 82 66H38Z" fill="#5b8c6b"/>
-                                    <!-- Sentier sinueux -->
-                                    <path d="M44 66C44 60 52 58 50 52" stroke="#f8f6f4" stroke-width="3.5" stroke-linecap="round"/>
-                                    <!-- Arbre stylisé -->
-                                    <rect x="27" y="54" width="3" height="12" fill="#5c4738"/>
-                                    <circle cx="28.5" cy="49" r="7" fill="#4d7c58"/>
-                                </svg>
-                                <div class="visual-card-caption">Balade & Respiration</div>
-                                <div class="visual-card-sub">Sérénité au quotidien</div>
+                            <div class="real-photos-box">
+                                <span class="real-photo-title"><i class="fas fa-camera"></i> Mes balades au grand air</span>
+                                <div class="walk-photos-grid">
+                                    <img src="photobalade1.jpeg" alt="Balade 1">
+                                    <img src="photobalade2.jpeg" alt="Balade 2">
+                                </div>
                             </div>
                         </div>
                     </article>
@@ -1549,7 +1408,40 @@
         }
 
         // =========================================================
-        // 1. FRISE CHRONOLOGIQUE DYNAMIQUE
+        // 1. CARROUSEL INTERACTIF PÂTISSERIE
+        // =========================================================
+        let pastryIndex = 0;
+        const pastryCount = 5;
+        const pastryTrack = document.getElementById('pastryTrack');
+        const dotsContainer = document.getElementById('carouselDots');
+
+        for (let i = 0; i < pastryCount; i++) {
+            const dot = document.createElement('div');
+            dot.className = `carousel-dot ${i === 0 ? 'active' : ''}`;
+            dot.onclick = () => jumpToPastry(i);
+            dotsContainer.appendChild(dot);
+        }
+
+        function updatePastryCarousel() {
+            pastryTrack.style.transform = `translateX(-${pastryIndex * 100}%)`;
+            const dots = dotsContainer.querySelectorAll('.carousel-dot');
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === pastryIndex);
+            });
+        }
+
+        function movePastry(step) {
+            pastryIndex = (pastryIndex + step + pastryCount) % pastryCount;
+            updatePastryCarousel();
+        }
+
+        function jumpToPastry(index) {
+            pastryIndex = index;
+            updatePastryCarousel();
+        }
+
+        // =========================================================
+        // 2. FRISE CHRONOLOGIQUE DYNAMIQUE
         // =========================================================
         (function initChronoTimeline() {
             const stepsData = [
@@ -1645,7 +1537,7 @@
         })();
 
         // =========================================================
-        // 2. MODE CLAIR / SOMBRE VIOLACÉ SYNCHRONISÉ
+        // 3. MODE CLAIR / SOMBRE VIOLACÉ SYNCHRONISÉ
         // =========================================================
         let isDarkMode = false;
         const themeSwitch = document.getElementById('themeSwitch');
@@ -1664,7 +1556,7 @@
         themeSwitch.addEventListener('click', () => applyTheme(!isDarkMode));
 
         // =========================================================
-        // 3. PILULE GLISSANTE DU BANDEAU (ACTIVE SUR PROFIL)
+        // 4. PILULE GLISSANTE DU BANDEAU (ACTIVE SUR PROFIL)
         // =========================================================
         (function () {
             const navLinks = document.getElementById('navLinks');
@@ -1698,7 +1590,7 @@
         })();
 
         // =========================================================
-        // 4. CONSTELLATION DE PARTICULES
+        // 5. CONSTELLATION DE PARTICULES
         // =========================================================
         (function () {
             const canvas = document.getElementById('constellation-canvas');
