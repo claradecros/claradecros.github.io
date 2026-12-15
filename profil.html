@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,15 +9,43 @@
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <style>
-        :root {
-            --bg-cream: #f6efe9;
-            --card-white: #fdfaf7;
-            --rose-soft: #e8cfc8;
-            --rose-accent: #c98a82;
-            --rose-dark: #9e5f58;
-            --text-dark: #2c2421;
-            --text-muted: #5c504b;
-            --border-soft: #e5d6ce;
+        /* =========================================
+           VARIABLES & THÈMES (MODE JOUR / MODE NUIT)
+           ========================================= */
+        :root[data-theme="light"] {
+            --bg-primary: #f8f1ec;
+            --bg-secondary: #f2e5de;
+            --glass-bg: rgba(255, 250, 247, 0.78);
+            --glass-card: rgba(255, 252, 249, 0.88);
+            --glass-border: rgba(214, 178, 168, 0.45);
+            --rose-light: #edd5ce;
+            --rose-main: #c9867d;
+            --rose-deep: #9c574f;
+            --text-main: #2a211e;
+            --text-soft: #5e4f4a;
+            --shadow-soft: 0 12px 35px rgba(156, 87, 79, 0.10);
+            --shadow-hover: 0 20px 45px rgba(156, 87, 79, 0.18);
+            --particle-color: rgba(185, 118, 109, 0.48);
+            --line-color: rgba(201, 134, 125, 0.24);
+            --stage-bg: rgba(242, 228, 221, 0.65);
+        }
+
+        :root[data-theme="dark"] {
+            --bg-primary: #120f16;
+            --bg-secondary: #1b1622;
+            --glass-bg: rgba(29, 24, 37, 0.78);
+            --glass-card: rgba(34, 28, 43, 0.86);
+            --glass-border: rgba(219, 154, 146, 0.28);
+            --rose-light: #3a2a33;
+            --rose-main: #e39e95;
+            --rose-deep: #f4b8b0;
+            --text-main: #f5ece9;
+            --text-soft: #cbbab5;
+            --shadow-soft: 0 14px 38px rgba(0, 0, 0, 0.45);
+            --shadow-hover: 0 22px 50px rgba(227, 158, 149, 0.16);
+            --particle-color: rgba(244, 184, 176, 0.68);
+            --line-color: rgba(227, 158, 149, 0.24);
+            --stage-bg: rgba(22, 18, 29, 0.72);
         }
 
         * {
@@ -28,163 +56,319 @@
 
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: var(--bg-cream);
-            background-image: 
-                radial-gradient(circle at 10% 15%, rgba(232, 207, 200, 0.45) 0%, transparent 45%),
-                radial-gradient(circle at 90% 85%, rgba(232, 207, 200, 0.45) 0%, transparent 45%);
-            color: var(--text-dark);
+            background: radial-gradient(circle at top left, var(--bg-secondary), var(--bg-primary) 65%);
+            color: var(--text-main);
+            min-height: 100vh;
             line-height: 1.65;
-            padding: 30px 20px 70px;
+            overflow-x: hidden;
+            transition: background 0.45s ease, color 0.45s ease;
         }
 
-        .container {
-            max-width: 1140px;
+        /* =========================================
+           CANVAS CONSTELLATIONS EN ARRIÈRE-PLAN
+           ========================================= */
+        #constellation-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .page-wrapper {
+            position: relative;
+            z-index: 1;
+            max-width: 1180px;
             margin: 0 auto;
+            padding: 24px 20px 80px;
         }
 
-        /* --- NAVIGATION --- */
-        nav {
+        /* =========================================
+           BARRE DE NAVIGATION + BOUTON JOUR / NUIT
+           ========================================= */
+        .top-bar {
             display: flex;
-            justify-content: center;
-            gap: 14px;
+            justify-content: space-between;
+            align-items: center;
             flex-wrap: wrap;
-            margin-bottom: 35px;
+            gap: 16px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--glass-border);
+            border-radius: 60px;
+            padding: 10px 20px;
+            margin-bottom: 42px;
+            box-shadow: var(--shadow-soft);
         }
 
-        nav a {
+        .brand-mini {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--text-main);
             text-decoration: none;
-            color: var(--text-dark);
-            background: var(--card-white);
-            border: 1px solid var(--border-soft);
-            padding: 9px 20px;
-            border-radius: 50px;
+        }
+
+        .brand-mini img {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--rose-main);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-soft);
             font-size: 0.9rem;
             font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 40px;
             transition: all 0.25s ease;
-            box-shadow: 0 3px 10px rgba(44, 36, 33, 0.04);
         }
 
-        nav a:hover, nav a.active {
-            background: var(--rose-accent);
-            color: #fff;
-            border-color: var(--rose-accent);
-            transform: translateY(-2px);
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: var(--rose-main);
+            color: #181214;
         }
 
-        /* --- HEADER --- */
-        header {
-            text-align: center;
-            margin-bottom: 42px;
+        :root[data-theme="light"] .nav-links a:hover,
+        :root[data-theme="light"] .nav-links a.active {
+            color: #ffffff;
         }
 
-        header h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(2.2rem, 4.5vw, 3.3rem);
+        .theme-toggle {
+            background: var(--rose-light);
+            color: var(--text-main);
+            border: 1px solid var(--glass-border);
+            border-radius: 40px;
+            padding: 8px 16px;
+            font-family: inherit;
+            font-size: 0.85rem;
             font-weight: 700;
-            color: var(--text-dark);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.04);
+            border-color: var(--rose-main);
+        }
+
+        /* =========================================
+           EN-TÊTE HERO
+           ========================================= */
+        header.hero {
+            text-align: center;
+            margin-bottom: 44px;
+            animation: fadeUp 0.7s ease both;
+        }
+
+        header.hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.3rem, 4.8vw, 3.5rem);
+            font-weight: 700;
             letter-spacing: -0.5px;
             margin-bottom: 8px;
         }
 
-        header .subtitle {
-            font-size: 1.1rem;
+        header.hero .subtitle {
+            font-size: 1.12rem;
             font-weight: 600;
-            color: var(--text-muted);
+            color: var(--text-soft);
             margin-bottom: 18px;
         }
 
-        .status-pill {
+        .status-badge {
             display: inline-flex;
             align-items: center;
             gap: 10px;
-            background: var(--card-white);
-            border: 1.5px solid var(--rose-soft);
+            background: var(--glass-card);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
             padding: 10px 24px;
             border-radius: 50px;
             font-size: 0.95rem;
             font-weight: 600;
-            color: var(--text-dark);
-            box-shadow: 0 6px 18px rgba(158, 95, 88, 0.08);
+            box-shadow: var(--shadow-soft);
         }
 
-        .status-pill i {
-            color: var(--rose-dark);
-            font-size: 1.1rem;
+        .status-badge i {
+            color: var(--rose-main);
         }
 
-        /* --- FRISE CHRONOLOGIQUE (AU-DESSUS) --- */
-        .timeline-section {
-            background: var(--card-white);
-            border: 1px solid var(--border-soft);
-            border-radius: 26px;
-            padding: 32px 28px;
-            margin-bottom: 48px;
-            box-shadow: 0 10px 30px rgba(44, 36, 33, 0.05);
+        /* =========================================
+           FRISE CHRONOLOGIQUE DYNAMIQUE & INTERACTIVE
+           ========================================= */
+        .timeline-wrapper {
+            background: var(--glass-card);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--glass-border);
+            border-radius: 28px;
+            padding: 34px 30px;
+            margin-bottom: 52px;
+            box-shadow: var(--shadow-soft);
+            animation: fadeUp 0.85s ease both;
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 28px;
+        }
+
+        .timeline-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.45rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .timeline-header h2 i {
+            color: var(--rose-main);
+        }
+
+        .timeline-hint {
+            font-size: 0.84rem;
+            color: var(--text-soft);
+            font-style: italic;
+        }
+
+        .timeline-container {
             position: relative;
+            padding: 10px 0 6px;
         }
 
-        .timeline-track {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-            position: relative;
-        }
-
-        .timeline-track::before {
-            content: '';
+        .timeline-line-bg {
             position: absolute;
-            top: 22px;
-            left: 10%;
-            right: 10%;
-            height: 3px;
-            background: linear-gradient(90deg, var(--rose-soft), var(--rose-accent), var(--rose-soft));
-            border-radius: 3px;
+            top: 34px;
+            left: 12%;
+            right: 12%;
+            height: 4px;
+            background: var(--rose-light);
+            border-radius: 4px;
             z-index: 1;
         }
 
-        .timeline-step {
-            text-align: center;
-            position: relative;
+        .timeline-line-progress {
+            position: absolute;
+            top: 34px;
+            left: 12%;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--rose-main), var(--rose-deep));
+            border-radius: 4px;
             z-index: 2;
+            transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 0 12px var(--rose-main);
         }
 
-        .timeline-dot {
-            width: 44px;
-            height: 44px;
+        .timeline-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            position: relative;
+            z-index: 3;
+        }
+
+        .step-item {
+            text-align: center;
+            cursor: pointer;
+            padding: 8px 10px 14px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .step-item:hover,
+        .step-item.active {
+            background: var(--stage-bg);
+            transform: translateY(-4px);
+        }
+
+        .step-node {
+            width: 50px;
+            height: 50px;
             margin: 0 auto 14px;
-            background: var(--card-white);
-            border: 3px solid var(--rose-accent);
             border-radius: 50%;
+            background: var(--bg-primary);
+            border: 3px solid var(--rose-main);
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--rose-dark);
-            font-weight: 700;
-            font-size: 0.95rem;
-            box-shadow: 0 4px 12px rgba(201, 138, 130, 0.25);
-            transition: transform 0.25s ease;
+            font-size: 1.05rem;
+            color: var(--rose-deep);
+            box-shadow: 0 6px 16px rgba(201, 134, 125, 0.25);
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
-        .timeline-step:hover .timeline-dot {
-            transform: scale(1.1);
-            background: var(--rose-accent);
-            color: #fff;
+        .step-item.active .step-node,
+        .step-item:hover .step-node {
+            background: var(--rose-main);
+            color: #ffffff;
+            transform: scale(1.14);
+            box-shadow: 0 0 20px var(--rose-main);
         }
 
-        .timeline-step h3 {
+        :root[data-theme="dark"] .step-item.active .step-node,
+        :root[data-theme="dark"] .step-item:hover .step-node {
+            color: #161118;
+        }
+
+        .step-item h3 {
             font-size: 1.05rem;
             font-weight: 700;
-            color: var(--text-dark);
             margin-bottom: 4px;
         }
 
-        .timeline-step p {
+        .step-item span {
+            display: block;
             font-size: 0.88rem;
-            color: var(--text-muted);
+            color: var(--text-soft);
             font-weight: 500;
         }
 
-        /* --- GRILLE DES 4 PASSIONS --- */
+        .timeline-detail-box {
+            margin-top: 22px;
+            padding: 16px 22px;
+            border-radius: 18px;
+            background: var(--stage-bg);
+            border-left: 4px solid var(--rose-main);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-detail-box i {
+            font-size: 1.25rem;
+            color: var(--rose-main);
+            flex-shrink: 0;
+        }
+
+        /* =========================================
+           GRILLE DES 4 PASSIONS & SCRAPBOOK DYNAMIQUE
+           ========================================= */
         .passions-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -192,58 +376,64 @@
         }
 
         .passion-card {
-            background: var(--card-white);
-            border: 1px solid var(--border-soft);
-            border-radius: 28px;
+            background: var(--glass-card);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
             padding: 28px;
-            box-shadow: 0 12px 32px rgba(44, 36, 33, 0.06);
+            box-shadow: var(--shadow-soft);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
             overflow: visible;
         }
 
         .passion-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 18px 40px rgba(44, 36, 33, 0.09);
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--rose-main);
         }
 
-        /* Zone visuelle : Sticker + Polaroids sans aucune coupure */
+        /* Scène interactive : Sticker IA + Polaroids entiers */
         .scrapbook-stage {
             position: relative;
-            background: #f3e8e2;
-            border-radius: 20px;
-            padding: 22px 18px 26px;
+            background: var(--stage-bg);
+            border-radius: 22px;
+            padding: 24px 18px 28px;
             margin-bottom: 22px;
-            min-height: 270px;
+            min-height: 285px;
             display: flex;
             align-items: center;
             justify-content: flex-end;
-            border: 1px dashed #d8c2b8;
+            border: 1px dashed var(--glass-border);
+            transition: background 0.35s ease;
         }
 
-        /* Sticker IA transparent qui chevauche naturellement */
+        /* Sticker IA transparent animé */
         .character-sticker {
             position: absolute;
             left: -14px;
-            bottom: -14px;
-            width: 195px;
-            max-width: 44%;
+            bottom: -16px;
+            width: 200px;
+            max-width: 45%;
             height: auto;
             z-index: 10;
-            filter: drop-shadow(0 8px 14px rgba(44, 36, 33, 0.2));
-            transition: transform 0.3s ease;
+            filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.22));
+            animation: floatSticker 4.5s ease-in-out infinite;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
             pointer-events: none;
         }
 
         .passion-card:hover .character-sticker {
-            transform: scale(1.05) rotate(-2deg);
+            animation-play-state: paused;
+            transform: scale(1.08) translateY(-6px) rotate(-2deg);
         }
 
-        /* Cadre Polaroid pour tes vraies photos (AUCUNE COUPURE) */
+        /* Polaroid individuel (AUCUNE COUPURE + ZOOM AU CLIC) */
         .polaroid-wrap {
-            width: 64%;
+            width: 63%;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -254,50 +444,53 @@
             background: #ffffff;
             padding: 9px 9px 24px 9px;
             border-radius: 6px;
-            box-shadow: 0 8px 22px rgba(44, 36, 33, 0.14);
-            border: 1px solid #ece3dd;
-            transition: transform 0.3s ease, z-index 0.1s;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            cursor: zoom-in;
+            transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
             max-width: 100%;
+            position: relative;
         }
 
         .polaroid img {
             display: block;
             width: 100%;
-            max-height: 215px;
+            max-height: 220px;
             height: auto;
-            object-fit: contain; /* Garantit que la photo n'est JAMAIS coupée */
+            object-fit: contain; /* Photo 100% entière, jamais coupée */
             border-radius: 3px;
             background: #faf6f3;
         }
 
         .polaroid:hover {
-            transform: scale(1.06) rotate(0deg) !important;
-            z-index: 20;
+            transform: scale(1.09) rotate(0deg) translateY(-4px) !important;
+            box-shadow: 0 18px 34px rgba(0, 0, 0, 0.26);
+            z-index: 25;
         }
 
-        /* Grille spéciale pour les 5 photos de pâtisserie (entières, non coupées) */
+        /* Collage dynamique des 5 photos de pâtisserie */
         .patisserie-collage {
-            width: 68%;
+            width: 67%;
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
+            gap: 9px;
             align-items: center;
             z-index: 5;
         }
 
         .patisserie-collage .polaroid {
-            padding: 5px 5px 12px 5px;
+            padding: 5px 5px 13px 5px;
         }
 
         .patisserie-collage .polaroid img {
-            max-height: 92px;
+            max-height: 94px;
             width: 100%;
             object-fit: contain;
         }
 
-        /* Duo de photos pour la balade */
+        /* Duo dynamique pour la balade */
         .balade-collage {
-            width: 66%;
+            width: 65%;
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 10px;
@@ -310,72 +503,158 @@
         }
 
         .balade-collage .polaroid img {
-            max-height: 170px;
+            max-height: 175px;
             width: 100%;
             object-fit: contain;
         }
 
-        /* Petits détails décoratifs scrapbook */
+        /* Badge décoratif manuscrit */
         .deco-badge {
             position: absolute;
             top: 12px;
             right: 14px;
-            background: rgba(255, 255, 255, 0.88);
-            color: var(--rose-dark);
+            background: var(--glass-card);
+            color: var(--rose-deep);
             font-family: 'Caveat', cursive;
             font-size: 1.15rem;
             font-weight: 700;
-            padding: 3px 12px;
+            padding: 3px 13px;
             border-radius: 20px;
-            border: 1px solid var(--rose-soft);
+            border: 1px solid var(--glass-border);
             transform: rotate(3deg);
             z-index: 6;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
         }
 
-        /* Texte de la carte (inchangé) */
+        /* Textes originaux (strictement inchangés) */
         .card-content h2 {
             font-family: 'Playfair Display', serif;
             font-size: 1.45rem;
             font-weight: 700;
-            color: var(--text-dark);
             margin-bottom: 10px;
         }
 
         .card-content p {
             font-size: 0.96rem;
-            color: var(--text-muted);
+            color: var(--text-soft);
             text-align: justify;
         }
 
-        /* --- RESPONSIVE --- */
-        @media (max-width: 920px) {
+        /* =========================================
+           VISIONNEUSE PHOTO PLEIN ÉCRAN (LIGHTBOX)
+           ========================================= */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 12, 18, 0.86);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            z-index: 9999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .lightbox.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .lightbox-inner {
+            position: relative;
+            background: #ffffff;
+            padding: 14px 14px 36px 14px;
+            border-radius: 10px;
+            max-width: 90vw;
+            max-height: 88vh;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+            transform: scale(0.92);
+            transition: transform 0.3s ease;
+        }
+
+        .lightbox.open .lightbox-inner {
+            transform: scale(1);
+        }
+
+        .lightbox-inner img {
+            display: block;
+            max-width: 84vw;
+            max-height: 76vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 4px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -16px;
+            right: -16px;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: none;
+            background: var(--rose-main);
+            color: #fff;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        /* =========================================
+           ANIMATIONS KEYFRAMES
+           ========================================= */
+        @keyframes floatSticker {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(-1.2deg); }
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* =========================================
+           RESPONSIVE
+           ========================================= */
+        @media (max-width: 940px) {
             .passions-grid {
                 grid-template-columns: 1fr;
             }
-            .timeline-track {
+            .timeline-steps {
                 grid-template-columns: repeat(2, 1fr);
-                gap: 24px;
+                gap: 20px;
             }
-            .timeline-track::before {
+            .timeline-line-bg,
+            .timeline-line-progress {
                 display: none;
             }
         }
 
-        @media (max-width: 540px) {
+        @media (max-width: 560px) {
+            .top-bar {
+                border-radius: 24px;
+                justify-content: center;
+            }
             .scrapbook-stage {
                 flex-direction: column;
-                padding-top: 18px;
+                padding-top: 20px;
                 min-height: auto;
             }
             .character-sticker {
                 position: relative;
                 left: 0;
                 bottom: 0;
-                width: 150px;
+                width: 155px;
                 max-width: 60%;
-                margin-bottom: 12px;
+                margin-bottom: 14px;
             }
-            .polaroid-wrap, .patisserie-collage, .balade-collage {
+            .polaroid-wrap,
+            .patisserie-collage,
+            .balade-collage {
                 width: 100%;
             }
         }
@@ -383,61 +662,94 @@
 </head>
 <body>
 
-    <div class="container">
-        <!-- NAVIGATION -->
-        <nav>
-            <a href="index.html">Accueil</a>
-            <a href="profil.html" class="active">Profil & Parcours</a>
-            <a href="projets.html">Projets & SAÉ</a>
-            <a href="bilan.html">Bilan & Compétences</a>
+    <!-- FOND ANIMÉ CONSTELLATIONS -->
+    <canvas id="constellation-canvas"></canvas>
+
+    <div class="page-wrapper">
+        <!-- BARRE DE NAVIGATION + MODE JOUR/NUIT -->
+        <nav class="top-bar">
+            <a href="index.html" class="brand-mini">
+                <img src="photomoi.jpeg" alt="Clara Decros">
+                <span>Clara Decros</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="index.html">Accueil</a>
+                <a href="profil.html" class="active">Profil &amp; Parcours</a>
+                <a href="projets.html">Projets &amp; SAÉ</a>
+                <a href="bilan.html">Bilan &amp; Compétences</a>
+            </div>
+
+            <button class="theme-toggle" id="themeToggle" aria-label="Changer de thème">
+                <i class="fas fa-moon" id="themeIcon"></i>
+                <span id="themeText">Mode Nuit</span>
+            </button>
         </nav>
 
         <!-- EN-TÊTE -->
-        <header>
-            <h1>Mon Profil & Mon Parcours</h1>
+        <header class="hero">
+            <h1>Mon Profil &amp; Mon Parcours</h1>
             <p class="subtitle">Clara Decros · BUT Science des Données (Poitiers)</p>
-            <div class="status-pill">
+            <div class="status-badge">
                 <i class="fas fa-award"></i>
                 <span>3e année BUT Science des Données · Candidate Master</span>
             </div>
         </header>
 
-        <!-- FRISE CHRONOLOGIQUE EN HAUT -->
-        <section class="timeline-section" aria-label="Frise chronologique de mon parcours">
-            <div class="timeline-track">
-                <div class="timeline-step">
-                    <div class="timeline-dot">1</div>
-                    <h3>Origines</h3>
-                    <p>Sensibilité littéraire</p>
+        <!-- FRISE CHRONOLOGIQUE DYNAMIQUE & INTERACTIVE -->
+        <section class="timeline-wrapper" aria-label="Frise chronologique interactive">
+            <div class="timeline-header">
+                <h2><i class="fas fa-route"></i> Mon Parcours en 4 étapes</h2>
+                <span class="timeline-hint">Clique sur une étape pour explorer son évolution</span>
+            </div>
+
+            <div class="timeline-container">
+                <div class="timeline-line-bg"></div>
+                <div class="timeline-line-progress" id="timelineProgress"></div>
+
+                <div class="timeline-steps">
+                    <div class="step-item active" data-step="0" data-progress="0%" data-icon="fa-feather-alt" data-detail="Origines · Sensibilité littéraire : le goût de l'analyse, de la rédaction structurée et de la compréhension fine des idées.">
+                        <div class="step-node"><i class="fas fa-feather-alt"></i></div>
+                        <h3>Origines</h3>
+                        <span>Sensibilité littéraire</span>
+                    </div>
+
+                    <div class="step-item" data-step="1" data-progress="33%" data-icon="fa-heartbeat" data-detail="Lycée · Défi médecine : l'apprentissage de la rigueur scientifique, d'une méthode de travail exigeante et de la persévérance.">
+                        <div class="step-node"><i class="fas fa-heartbeat"></i></div>
+                        <h3>Lycée</h3>
+                        <span>Défi médecine</span>
+                    </div>
+
+                    <div class="step-item" data-step="2" data-progress="66%" data-icon="fa-chart-pie" data-detail="Parcoursup · Choix Science des données : l'alliance idéale entre raisonnement statistique, programmation et valorisation de l'information.">
+                        <div class="step-node"><i class="fas fa-chart-pie"></i></div>
+                        <h3>Parcoursup</h3>
+                        <span>Choix Science des données</span>
+                    </div>
+
+                    <div class="step-item" data-step="3" data-progress="100%" data-icon="fa-graduation-cap" data-detail="3e année · Ambition Master : consolider mes compétences en data science et poursuivre vers un Master spécialisé.">
+                        <div class="step-node"><i class="fas fa-graduation-cap"></i></div>
+                        <h3>3e année</h3>
+                        <span>Ambition Master</span>
+                    </div>
                 </div>
-                <div class="timeline-step">
-                    <div class="timeline-dot">2</div>
-                    <h3>Lycée</h3>
-                    <p>Défi médecine</p>
-                </div>
-                <div class="timeline-step">
-                    <div class="timeline-dot">3</div>
-                    <h3>Parcoursup</h3>
-                    <p>Choix Science des données</p>
-                </div>
-                <div class="timeline-step">
-                    <div class="timeline-dot">4</div>
-                    <h3>3e année</h3>
-                    <p>Ambition Master</p>
-                </div>
+            </div>
+
+            <div class="timeline-detail-box" id="timelineDetail">
+                <i class="fas fa-feather-alt"></i>
+                <p><strong>Origines · Sensibilité littéraire :</strong> le goût de l'analyse, de la rédaction structurée et de la compréhension fine des idées.</p>
             </div>
         </section>
 
-        <!-- GRILLE DES PASSIONS -->
+        <!-- GRILLE DES 4 PASSIONS (TEXTES STRICTEMENT INCHANGÉS) -->
         <main class="passions-grid">
 
             <!-- 1. CINÉMA & ÉPOUVANTE -->
             <article class="passion-card">
                 <div class="scrapbook-stage">
-                    <span class="deco-badge"><i class="fas fa-ticket-alt"></i> Séance & Critique</span>
+                    <span class="deco-badge"><i class="fas fa-ticket-alt"></i> Séance &amp; Critique</span>
                     <img src="sticker_cinema.png" alt="Sticker Clara Cinéma" class="character-sticker">
                     <div class="polaroid-wrap">
-                        <div class="polaroid" style="transform: rotate(2.5deg);">
+                        <div class="polaroid" style="transform: rotate(2.5deg);" onclick="openLightbox('photocinema.jpeg', 'Le Cinéma & l’univers de l’épouvante')">
                             <img src="photocinema.jpeg" alt="Photo cinéma">
                         </div>
                     </div>
@@ -454,19 +766,19 @@
                     <span class="deco-badge"><i class="fas fa-cookie-bite"></i> Fait Maison</span>
                     <img src="sticker_patisserie.png" alt="Sticker Clara Pâtisserie" class="character-sticker">
                     <div class="patisserie-collage">
-                        <div class="polaroid" style="transform: rotate(-3deg);">
+                        <div class="polaroid" style="transform: rotate(-3deg);" onclick="openLightbox('photopatisserie1.jpeg', 'La Cuisine & la Pâtisserie')">
                             <img src="photopatisserie1.jpeg" alt="Pâtisserie 1">
                         </div>
-                        <div class="polaroid" style="transform: rotate(2deg);">
+                        <div class="polaroid" style="transform: rotate(2.5deg);" onclick="openLightbox('photopatisserie2.jpeg', 'La Cuisine & la Pâtisserie')">
                             <img src="photopatisserie2.jpeg" alt="Pâtisserie 2">
                         </div>
-                        <div class="polaroid" style="transform: rotate(-2deg);">
+                        <div class="polaroid" style="transform: rotate(-2deg);" onclick="openLightbox('photopatisserie3.jpeg', 'La Cuisine & la Pâtisserie')">
                             <img src="photopatisserie3.jpeg" alt="Pâtisserie 3">
                         </div>
-                        <div class="polaroid" style="transform: rotate(3deg);">
+                        <div class="polaroid" style="transform: rotate(3deg);" onclick="openLightbox('photopatisserie4.jpeg', 'La Cuisine & la Pâtisserie')">
                             <img src="photopatisserie4.jpeg" alt="Pâtisserie 4">
                         </div>
-                        <div class="polaroid" style="transform: rotate(-1.5deg); grid-column: span 2;">
+                        <div class="polaroid" style="transform: rotate(-1.5deg); grid-column: span 2;" onclick="openLightbox('photopatisserie5.jpeg', 'La Cuisine & la Pâtisserie')">
                             <img src="photopatisserie5.jpeg" alt="Pâtisserie 5">
                         </div>
                     </div>
@@ -480,10 +792,10 @@
             <!-- 3. DESSIN -->
             <article class="passion-card">
                 <div class="scrapbook-stage">
-                    <span class="deco-badge"><i class="fas fa-pencil-alt"></i> Croquis & Observation</span>
+                    <span class="deco-badge"><i class="fas fa-pencil-alt"></i> Croquis &amp; Observation</span>
                     <img src="sticker_dessin.png" alt="Sticker Clara Dessin" class="character-sticker">
                     <div class="polaroid-wrap">
-                        <div class="polaroid" style="transform: rotate(-2.5deg);">
+                        <div class="polaroid" style="transform: rotate(-2.5deg);" onclick="openLightbox('photodessin.jpeg', 'Le Dessin')">
                             <img src="photodessin.jpeg" alt="Photo dessin">
                         </div>
                     </div>
@@ -500,10 +812,10 @@
                     <span class="deco-badge"><i class="fas fa-leaf"></i> Grand Air</span>
                     <img src="sticker_balade.png" alt="Sticker Clara Marche" class="character-sticker">
                     <div class="balade-collage">
-                        <div class="polaroid" style="transform: rotate(-2.5deg);">
+                        <div class="polaroid" style="transform: rotate(-2.5deg);" onclick="openLightbox('photobalade1.jpeg', 'La Marche & le Bien-être')">
                             <img src="photobalade1.jpeg" alt="Photo balade 1">
                         </div>
-                        <div class="polaroid" style="transform: rotate(2.5deg);">
+                        <div class="polaroid" style="transform: rotate(2.5deg);" onclick="openLightbox('photobalade2.jpeg', 'La Marche & le Bien-être')">
                             <img src="photobalade2.jpeg" alt="Photo balade 2">
                         </div>
                     </div>
@@ -517,5 +829,214 @@
         </main>
     </div>
 
+    <!-- VISIONNEUSE PHOTO AU CLIC -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+        <div class="lightbox-inner">
+            <button class="lightbox-close" onclick="closeLightbox(event)" aria-label="Fermer"><i class="fas fa-times"></i></button>
+            <img id="lightboxImg" src="" alt="Agrandissement photo">
+        </div>
+    </div>
+
+    <script>
+        /* =========================================
+           1. MODE JOUR / MODE NUIT (SAUVEGARDÉ)
+           ========================================= */
+        const htmlEl = document.documentElement;
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const themeText = document.getElementById('themeText');
+
+        function applyTheme(theme) {
+            htmlEl.setAttribute('data-theme', theme);
+            localStorage.setItem('clara-portfolio-theme', theme);
+            if (theme === 'dark') {
+                themeIcon.className = 'fas fa-sun';
+                themeText.textContent = 'Mode Jour';
+            } else {
+                themeIcon.className = 'fas fa-moon';
+                themeText.textContent = 'Mode Nuit';
+            }
+        }
+
+        const savedTheme = localStorage.getItem('clara-portfolio-theme') || 'light';
+        applyTheme(savedTheme);
+
+        themeToggle.addEventListener('click', () => {
+            const nextTheme = htmlEl.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+            applyTheme(nextTheme);
+        });
+
+        /* =========================================
+           2. FRISE CHRONOLOGIQUE DYNAMIQUE
+           ========================================= */
+        const stepItems = document.querySelectorAll('.step-item');
+        const progressLine = document.getElementById('timelineProgress');
+        const detailBox = document.getElementById('timelineDetail');
+
+        const stepContents = [
+            {
+                icon: 'fa-feather-alt',
+                title: 'Origines · Sensibilité littéraire :',
+                desc: "le goût de l'analyse, de la rédaction structurée et de la compréhension fine des idées."
+            },
+            {
+                icon: 'fa-heartbeat',
+                title: 'Lycée · Défi médecine :',
+                desc: "l'apprentissage de la rigueur scientifique, d'une méthode de travail exigeante et de la persévérance."
+            },
+            {
+                icon: 'fa-chart-pie',
+                title: 'Parcoursup · Choix Science des données :',
+                desc: "l'alliance idéale entre raisonnement statistique, programmation et valorisation de l'information."
+            },
+            {
+                icon: 'fa-graduation-cap',
+                title: '3e année · Ambition Master :',
+                desc: "consolider mes compétences en data science et poursuivre vers un Master spécialisé."
+            }
+        ];
+
+        function activateStep(index) {
+            stepItems.forEach((item, idx) => {
+                item.classList.toggle('active', idx <= index);
+            });
+            const percent = (index / (stepItems.length - 1)) * 76; // 76% correspond à l'écart 12% -> 88%
+            progressLine.style.width = percent + '%';
+
+            const current = stepContents[index];
+            detailBox.innerHTML = `<i class="fas ${current.icon}"></i><p><strong>${current.title}</strong> ${current.desc}</p>`;
+        }
+
+        stepItems.forEach((item, index) => {
+            item.addEventListener('click', () => activateStep(index));
+            item.addEventListener('mouseenter', () => activateStep(index));
+        });
+
+        // Animation initiale jusqu'à la 3e année (étape 4)
+        setTimeout(() => activateStep(3), 450);
+
+        /* =========================================
+           3. CONSTELLATIONS INTERACTIVES EN ARRIÈRE-PLAN
+           ========================================= */
+        const canvas = document.getElementById('constellation-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let mouse = { x: null, y: null, radius: 140 };
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+        });
+
+        window.addEventListener('mouseout', () => {
+            mouse.x = null;
+            mouse.y = null;
+        });
+
+        class StarParticle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.vx = (Math.random() - 0.5) * 0.45;
+                this.vy = (Math.random() - 0.5) * 0.45;
+                this.size = Math.random() * 2.2 + 1.1;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+            }
+            draw(color) {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = color;
+                ctx.fill();
+            }
+        }
+
+        function initConstellation() {
+            particles = [];
+            const count = Math.min(75, Math.floor((canvas.width * canvas.height) / 16000));
+            for (let i = 0; i < count; i++) {
+                particles.push(new StarParticle());
+            }
+        }
+
+        function animateConstellation() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const styles = getComputedStyle(document.documentElement);
+            const pColor = styles.getPropertyValue('--particle-color').trim();
+            const lColor = styles.getPropertyValue('--line-color').trim();
+
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw(pColor);
+
+                // Relier les étoiles proches entre elles
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.hypot(dx, dy);
+                    if (dist < 130) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = lColor;
+                        ctx.lineWidth = 1 - dist / 130;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+
+                // Relier les étoiles au curseur de la souris
+                if (mouse.x !== null && mouse.y !== null) {
+                    const dxm = particles[i].x - mouse.x;
+                    const dym = particles[i].y - mouse.y;
+                    const distM = Math.hypot(dxm, dym);
+                    if (distM < mouse.radius) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = pColor;
+                        ctx.lineWidth = 1.1 * (1 - distM / mouse.radius);
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(mouse.x, mouse.y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animateConstellation);
+        }
+
+        initConstellation();
+        animateConstellation();
+
+        /* =========================================
+           4. VISIONNEUSE PHOTO (LIGHTBOX)
+           ========================================= */
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+
+        function openLightbox(src, altText) {
+            lightboxImg.src = src;
+            lightboxImg.alt = altText;
+            lightbox.classList.add('open');
+        }
+
+        function closeLightbox(e) {
+            if (e.target === lightbox || e.target.closest('.lightbox-close')) {
+                lightbox.classList.remove('open');
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') lightbox.classList.remove('open');
+        });
+    </script>
 </body>
 </html>
