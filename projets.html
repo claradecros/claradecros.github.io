@@ -926,7 +926,7 @@
                         </div>
 
                         <div class="status-bar">
-                            <span class="projects-counter" id="projectsCounter">12 projets affichés</span>
+                            <span class="projects-counter" id="projectsCounter">13 projets affichés</span>
                             <button type="button" class="btn-reset" id="resetFiltersBtn" onclick="resetAllFilters()">
                                 <i class="fas fa-rotate-left"></i> Réinitialiser
                             </button>
@@ -976,6 +976,21 @@
             </section>
 
             <section class="projects-grid anim-block anim-delay-1" id="projectsGrid">
+
+                <!-- Projet 13 (en premier de ligne) -> BUT 3 -->
+                <div class="project-card" data-but="3" data-domains="rshiny powerbi statsml" data-extra="sae 5.ems.01 ima inter mutuelles assistance gam xgboost previsions series temporelles plateau" onclick="ouvrirModale('modal13')">
+                    <img src="projet13.png" alt="Prévision des dossiers d'assistance routière IMA" class="card-image">
+                    <div class="card-content">
+                        <h2>Prévision des dossiers d'assistance (IMA)</h2>
+                        <p>Modélisation hybride GAM + XGBoost sous R pour prévoir les volumes journaliers d'assistance et dimensionner les plateaux sur Power BI.</p>
+                        <div class="tags">
+                            <span class="tag">R</span>
+                            <span class="tag">GAM & XGBoost</span>
+                            <span class="tag">Power BI</span>
+                            <span class="tag">Prévisions</span>
+                        </div>
+                    </div>
+                </div>
 
                 <!-- Projet 1 -> BUT 2 -->
                 <div class="project-card" data-but="2" data-domains="pythonetl" data-extra="html css js web portfolio" onclick="ouvrirModale('modal1')">
@@ -1155,6 +1170,31 @@
     </main>
 
     <!-- SECTION MODALES ENTIÈREMENT RESTAURÉES -->
+    <div id="modal13" class="modal">
+        <div class="modal-content">
+            <button class="close-modal" type="button" onclick="fermerModale('modal13')" aria-label="Fermer">&times;</button>
+            <h2 class="modal-title">Prévision des dossiers d'assistance (IMA)</h2>
+            <p>Projet SAÉ 5.EMS.01 réalisé pour Inter Mutuelles Assistance (IMA) sur la période 2015–2025 afin d'anticiper les volumes journaliers d'assistance routière sur le segment DD01 et d'optimiser le dimensionnement des plateaux.</p>
+            <div class="modal-grid">
+                <div>
+                    <h3 class="modal-section-title">Modélisation & Validation (R)</h3>
+                    <ul class="modal-list">
+                        <li><strong>Référentiel calendaire :</strong> Intégration des jours mobiles, ponts, vacances et neutralisation des chocs passés (Covid, grèves, blocages).</li>
+                        <li><strong>Approche hybride GAM + XGBoost :</strong> Modèle additif généralisé (REML) couplé au gradient boosting sur résidus avec correction de Duan ($\text{WAPE}$ journalier de 6,20 % sur le test 2025).</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="modal-section-title">Décisionnel & Pilotage (Power BI)</h3>
+                    <ul class="modal-list">
+                        <li><strong>Incertitude & prudence :</strong> Intervalles empiriques glissants et scénarios de couverture (P50, P80, P90, P97,5) avec recalage mensuel.</li>
+                        <li><strong>Restitution Power BI :</strong> Tableau de bord dédié au suivi des prévisions, de la précision et du dimensionnement des équipes.</li>
+                    </ul>
+                </div>
+            </div>
+            <a href="Projet13_IMA.pdf" download="Projet13_IMA.pdf" class="btn-telecharger"><i class="fas fa-download"></i> Télécharger le projet</a>
+        </div>
+    </div>
+
     <div id="modal1" class="modal">
         <div class="modal-content">
             <button class="close-modal" type="button" onclick="fermerModale('modal1')" aria-label="Fermer">&times;</button>
