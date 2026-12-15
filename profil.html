@@ -74,7 +74,7 @@
             --radial-3: rgba(74, 48, 122, 0.45);
         }
 
-        * { box-sizing: border-box; }
+- { box-sizing: border-box; }
 
         html, body {
             margin: 0;
@@ -355,7 +355,7 @@
         }
 
         /* =========================================================
-           1. CARTE D'INTRODUCTION
+1. CARTE D'INTRODUCTION
            ========================================================= */
         .intro-card {
             position: relative;
@@ -433,7 +433,7 @@
         }
 
         /* =========================================================
-           2. FRISE CHRONOLOGIQUE DYNAMIQUE (PARCOURS)
+2. FRISE CHRONOLOGIQUE DYNAMIQUE (PARCOURS)
            ========================================================= */
         .timeline-section {
             padding: 36px 40px;
@@ -713,7 +713,7 @@
         }
 
         /* =========================================================
-           3. SECTION PASSIONS (4 CARTES BIEN SÉPARÉES + AVATAR & PHOTOS)
+3. SECTION PASSIONS (4 CARTES BIEN SÉPARÉES + AVATAR & PHOTOS)
            ========================================================= */
         .passions-section {
             display: flex;
@@ -859,7 +859,7 @@
             animation-delay: -2.6s;
         }
 
-        .passion-avatar:hover {
+        .passion-card:hover .passion-avatar {
             animation: avatarExcited 1.4s ease-in-out infinite;
             filter: drop-shadow(0 14px 24px var(--glow-color));
         }
@@ -898,49 +898,50 @@
             100% { transform: scale(1.05) rotate(2deg); }
         }
 
-        /* Format bulle du personnage : visible uniquement quand on est sur l'avatar */
+        /* Bulle d'anecdote du personnage */
         .avatar-anecdote-bubble {
-            position: relative;
-            align-self: flex-start;
-            margin-right: auto;
-            max-width: 225px;
-            padding: 12px 15px;
-            border-radius: 20px;
+            position: absolute;
+            left: 8px;
+            top: -16px;
+            max-width: 245px;
+            padding: 11px 14px;
+            border-radius: 16px;
             background: var(--nav-bg);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             border: 1px solid var(--rose);
             box-shadow: 0 12px 26px var(--shadow-color), 0 4px 14px var(--glow-color);
             font-size: 0.78rem;
-            line-height: 1.48;
+            line-height: 1.45;
             color: var(--text);
             z-index: 20;
             opacity: 0;
-            transform: translateY(6px) scale(0.94);
+            transform: translateY(8px) scale(0.95);
             pointer-events: none;
-            transition: opacity 0.16s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .avatar-anecdote-bubble::after {
-            content: "";
-            position: absolute;
-            left: 22px;
-            bottom: -7px;
-            width: 12px;
-            height: 12px;
-            background: var(--nav-bg);
-            border-right: 1px solid var(--rose);
-            border-bottom: 1px solid var(--rose);
-            transform: rotate(45deg);
-        }
-
-        .avatar-anecdote-bubble.is-visible {
+        .passion-card:hover .avatar-anecdote-bubble,
+        .avatar-anecdote-bubble.pinned {
             opacity: 1;
             transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+
+        .anecdote-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.68rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--rose);
+            margin-bottom: 3px;
         }
 
         .polaroid-single {
-            width: 56%;
+            width: 62%;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -975,7 +976,7 @@
         }
 
         .polaroid-grid-5 {
-            width: 58%;
+            width: 65%;
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 7px;
@@ -992,7 +993,7 @@
         }
 
         .polaroid-grid-2 {
-            width: 58%;
+            width: 64%;
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 8px;
@@ -1124,8 +1125,14 @@
                 min-height: auto;
             }
             .avatar-anecdote-bubble {
+                position: relative;
+                left: 0;
+                top: 0;
                 max-width: 100%;
                 margin-bottom: 10px;
+                opacity: 1;
+                transform: none;
+                pointer-events: auto;
             }
             .passion-avatar {
                 position: relative;
@@ -1290,13 +1297,11 @@
                             </div>
 
                             <div class="passion-visual-stage">
-                                <img src="sticker_cinema.png" alt="Avatar Cinéma" class="passion-avatar"
-                                     onmouseenter="setBubbleVisible('anecdote-0', true)"
-                                     onmouseleave="setBubbleVisible('anecdote-0', false)"
-                                     onclick="pulseAvatar(this)">
                                 <div class="avatar-anecdote-bubble" id="anecdote-0">
-                                    Parmis mes favoris que je recommande les dents de la mer,shining,poltergeist et le silence des agneaux sont des classiques
+                                    <div class="anecdote-label"><i class="fas fa-comment-dots"></i> Anecdote ciné</div>
+                                    Parmi mes favoris que je recommande, <em>Les Dents de la mer</em>, <em>Shining</em>, <em>Poltergeist</em> et <em>Le Silence des agneaux</em> sont des classiques.
                                 </div>
+                                <img src="sticker_cinema.png" alt="Avatar Cinéma" class="passion-avatar" onclick="toggleAnecdote('anecdote-0', this)" title="Clique pour faire réagir l'avatar">
                                 <div class="polaroid-single">
                                     <div class="polaroid-frame" style="transform: rotate(2.5deg);" onclick="openPhotoLightbox('photocinema.jpeg')">
                                         <img src="photocinema.jpeg" alt="Cinéma">
@@ -1325,13 +1330,11 @@
                             </div>
 
                             <div class="passion-visual-stage">
-                                <img src="sticker_patisserie.png" alt="Avatar Pâtisserie" class="passion-avatar"
-                                     onmouseenter="setBubbleVisible('anecdote-1', true)"
-                                     onmouseleave="setBubbleVisible('anecdote-1', false)"
-                                     onclick="pulseAvatar(this)">
                                 <div class="avatar-anecdote-bubble" id="anecdote-1">
-                                    après des années je m'auto proclame reine du brownie,personne le faut aussi bien que moi(en toute modestie)
+                                    <div class="anecdote-label"><i class="fas fa-comment-dots"></i> Anecdote pâtisserie</div>
+                                    Après des années, je m’autoproclame reine du brownie : personne ne le fait aussi bien que moi (en toute modestie).
                                 </div>
+                                <img src="sticker_patisserie.png" alt="Avatar Pâtisserie" class="passion-avatar" onclick="toggleAnecdote('anecdote-1', this)" title="Clique pour faire réagir l'avatar">
                                 <div class="polaroid-grid-5">
                                     <div class="polaroid-frame" style="transform: rotate(-3deg);" onclick="openPhotoLightbox('photopatisserie1.jpeg')">
                                         <img src="photopatisserie1.jpeg" alt="Pâtisserie 1">
@@ -1372,13 +1375,11 @@
                             </div>
 
                             <div class="passion-visual-stage">
-                                <img src="sticker_dessin.png" alt="Avatar Dessin" class="passion-avatar"
-                                     onmouseenter="setBubbleVisible('anecdote-2', true)"
-                                     onmouseleave="setBubbleVisible('anecdote-2', false)"
-                                     onclick="pulseAvatar(this)">
                                 <div class="avatar-anecdote-bubble" id="anecdote-2">
-                                    l'artiste Junji Itō est un artiste que j'adore reproduire son style me captive et m'inspire
+                                    <div class="anecdote-label"><i class="fas fa-comment-dots"></i> Anecdote dessin</div>
+                                    Junji Itō est un artiste que j’adore reproduire : son style me captive et m’inspire.
                                 </div>
+                                <img src="sticker_dessin.png" alt="Avatar Dessin" class="passion-avatar" onclick="toggleAnecdote('anecdote-2', this)" title="Clique pour faire réagir l'avatar">
                                 <div class="polaroid-single">
                                     <div class="polaroid-frame" style="transform: rotate(-2.5deg);" onclick="openPhotoLightbox('photodessin.jpeg')">
                                         <img src="photodessin.jpeg" alt="Dessin">
@@ -1407,13 +1408,11 @@
                             </div>
 
                             <div class="passion-visual-stage">
-                                <img src="sticker_balade.png" alt="Avatar Marche" class="passion-avatar"
-                                     onmouseenter="setBubbleVisible('anecdote-3', true)"
-                                     onmouseleave="setBubbleVisible('anecdote-3', false)"
-                                     onclick="pulseAvatar(this)">
                                 <div class="avatar-anecdote-bubble" id="anecdote-3">
-                                    outre la marche je m'entretiens aussi via la salle et le pilate,au dela de la performance je cherche a faire bouger mon corps
+                                    <div class="anecdote-label"><i class="fas fa-comment-dots"></i> Anecdote bien-être</div>
+                                    Outre la marche, je m’entretiens aussi via la salle et le Pilates : au-delà de la performance, je cherche à faire bouger mon corps.
                                 </div>
+                                <img src="sticker_balade.png" alt="Avatar Marche" class="passion-avatar" onclick="toggleAnecdote('anecdote-3', this)" title="Clique pour faire réagir l'avatar">
                                 <div class="polaroid-grid-2">
                                     <div class="polaroid-frame" style="transform: rotate(-2.5deg);" onclick="openPhotoLightbox('photobalade1.jpeg')">
                                         <img src="photobalade1.jpeg" alt="Balade 1">
@@ -1469,20 +1468,19 @@
         })();
 
         // =========================================================
-        // 00b. BULLE UNIQUEMENT QUAND ON EST SUR L'AVATAR
+        // 00b. INTERACTION AVATARS & ANECDOTES
         // =========================================================
-        function setBubbleVisible(bubbleId, visible) {
+        function toggleAnecdote(bubbleId, avatarEl) {
             const bubble = document.getElementById(bubbleId);
-            if (!bubble) return;
-            bubble.classList.toggle('is-visible', visible);
-        }
-
-        function pulseAvatar(avatarEl) {
-            if (!avatarEl) return;
-            avatarEl.classList.remove('pop-click');
-            void avatarEl.offsetWidth;
-            avatarEl.classList.add('pop-click');
-            setTimeout(() => avatarEl.classList.remove('pop-click'), 600);
+            if (bubble) {
+                bubble.classList.toggle('pinned');
+            }
+            if (avatarEl) {
+                avatarEl.classList.remove('pop-click');
+                void avatarEl.offsetWidth;
+                avatarEl.classList.add('pop-click');
+                setTimeout(() => avatarEl.classList.remove('pop-click'), 600);
+            }
         }
 
         // =========================================================
@@ -1812,4 +1810,4 @@
         });
     </script>
 </body>
-</html>
+</html> 
