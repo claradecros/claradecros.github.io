@@ -811,11 +811,17 @@
             font-size: 0.9rem;
         }
 
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 26px;
+        }
+
         .btn-telecharger {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            margin-top: 26px;
             padding: 11px 22px;
             background: linear-gradient(135deg, var(--rose), var(--rose-soft));
             color: #ffffff;
@@ -978,16 +984,15 @@
             <section class="projects-grid anim-block anim-delay-1" id="projectsGrid">
 
                 <!-- Projet 13 (en premier de ligne) -> BUT 3 -->
-                <div class="project-card" data-but="3" data-domains="rshiny powerbi statsml" data-extra="sae 5.ems.01 ima inter mutuelles assistance gam xgboost previsions series temporelles plateau" onclick="ouvrirModale('modal13')">
-                    <img src="projet13.png" alt="Prévision des dossiers d'assistance routière IMA" class="card-image">
+                <div class="project-card" data-but="3" data-domains="rshiny powerbi statsml" data-extra="sae prevision previsions series temporelles modelisation power bi" onclick="ouvrirModale('modal13')">
+                    <img src="projet13.png" alt="Projet SAÉ Prévision" class="card-image">
                     <div class="card-content">
-                        <h2>Prévision des dossiers d'assistance (IMA)</h2>
-                        <p>Modélisation hybride GAM + XGBoost sous R pour prévoir les volumes journaliers d'assistance et dimensionner les plateaux sur Power BI.</p>
+                        <h2>Prévision d'activité & Pilotage</h2>
+                        <p>Modélisation prédictive et restitution décisionnelle pour l'anticipation des volumes et l'aide au pilotage.</p>
                         <div class="tags">
+                            <span class="tag">Prévision</span>
                             <span class="tag">R</span>
-                            <span class="tag">GAM & XGBoost</span>
                             <span class="tag">Power BI</span>
-                            <span class="tag">Prévisions</span>
                         </div>
                     </div>
                 </div>
@@ -1101,16 +1106,16 @@
                 </div>
 
                 <!-- Projet 9 -> BUT 2 -->
-                <div class="project-card" data-but="2" data-domains="excelvba statsml" data-extra="cuivre lissage exponentiel holt-winters mape rmse saisonnalite" onclick="ouvrirModale('modal9')">
-                    <img src="Projet9.PNG" alt="Modélisation et Prévisions Cours du Cuivre" class="card-image">
+                <div class="project-card" data-but="2" data-domains="excelvba statsml" data-extra="cuivre lissage exponentiel holt-winters mape rmse saisonnalite prevision" onclick="ouvrirModale('modal9')">
+                    <img src="Projet9.PNG" alt="Modélisation et Prévisions Séries Temporelles" class="card-image">
                     <div class="card-content">
                         <h2>Modélisation & Prévision des Séries Temporelles</h2>
-                        <p>Analyse statistique rigoureuse et prédiction mathématique du cours mondial moyen mensuel du cuivre sur 15 ans.</p>
+                        <p>Analyse statistique et prédiction de séries temporelles sur données historiques.</p>
                         <div class="tags">
+                            <span class="tag">Prévision</span>
                             <span class="tag">Excel</span>
                             <span class="tag">Statistiques</span>
                             <span class="tag">Séries Temporelles</span>
-                            <span class="tag">Prévisions</span>
                         </div>
                     </div>
                 </div>
@@ -1173,25 +1178,28 @@
     <div id="modal13" class="modal">
         <div class="modal-content">
             <button class="close-modal" type="button" onclick="fermerModale('modal13')" aria-label="Fermer">&times;</button>
-            <h2 class="modal-title">Prévision des dossiers d'assistance (IMA)</h2>
-            <p>Projet SAÉ 5.EMS.01 réalisé pour Inter Mutuelles Assistance (IMA) sur la période 2015–2025 afin d'anticiper les volumes journaliers d'assistance routière sur le segment DD01 et d'optimiser le dimensionnement des plateaux.</p>
+            <h2 class="modal-title">Prévision d'activité & Pilotage</h2>
+            <p>Projet SAÉ de prévision et d'aide au pilotage visant à anticiper les volumes d'activité et à structurer l'analyse décisionnelle.</p>
             <div class="modal-grid">
                 <div>
-                    <h3 class="modal-section-title">Modélisation & Validation (R)</h3>
+                    <h3 class="modal-section-title">Modélisation & Validation</h3>
                     <ul class="modal-list">
-                        <li><strong>Référentiel calendaire :</strong> Intégration des jours mobiles, ponts, vacances et neutralisation des chocs passés (Covid, grèves, blocages).</li>
-                        <li><strong>Approche hybride GAM + XGBoost :</strong> Modèle additif généralisé (REML) couplé au gradient boosting sur résidus avec correction de Duan ($\text{WAPE}$ journalier de 6,20 % sur le test 2025).</li>
+                        <li><strong>Préparation des données :</strong> Structuration de l'historique, prise en compte des effets calendaires et des événements atypiques.</li>
+                        <li><strong>Approche prédictive :</strong> Développement, validation et évaluation des modèles de prévision.</li>
                     </ul>
                 </div>
                 <div>
-                    <h3 class="modal-section-title">Décisionnel & Pilotage (Power BI)</h3>
+                    <h3 class="modal-section-title">Décisionnel & Restitution</h3>
                     <ul class="modal-list">
-                        <li><strong>Incertitude & prudence :</strong> Intervalles empiriques glissants et scénarios de couverture (P50, P80, P90, P97,5) avec recalage mensuel.</li>
-                        <li><strong>Restitution Power BI :</strong> Tableau de bord dédié au suivi des prévisions, de la précision et du dimensionnement des équipes.</li>
+                        <li><strong>Analyse de l'incertitude :</strong> Prise en compte des marges d'erreur et des scénarios de pilotage.</li>
+                        <li><strong>Tableau de bord :</strong> Restitution synthétique des résultats et indicateurs de suivi.</li>
                     </ul>
                 </div>
             </div>
-            <a href="Projet13_IMA.pdf" download="Projet13_IMA.pdf" class="btn-telecharger"><i class="fas fa-download"></i> Télécharger le projet</a>
+            <div class="modal-actions">
+                <a href="Rapport_IMA.pdf" download="Rapport_IMA.pdf" class="btn-telecharger"><i class="fas fa-download"></i> Télécharger le rapport</a>
+                <a href="Rapport%20IMA%20Final.pbix" download="Rapport IMA Final.pbix" class="btn-telecharger"><i class="fas fa-chart-bar"></i> Télécharger le Power BI (.pbix)</a>
+            </div>
         </div>
     </div>
 
@@ -1241,7 +1249,9 @@
                     </ul>
                 </div>
             </div>
-            <a href="Fleury Michon.pdf" download="Fleury Michon.pdf" class="btn-telecharger"><i class="fas fa-download"></i> Télécharger le projet</a>
+            <div class="modal-actions">
+                <a href="Fleury Michon.pdf" download="Fleury Michon.pdf" class="btn-telecharger"><i class="fas fa-download"></i> Télécharger le projet</a>
+            </div>
         </div>
     </div>
 
@@ -1266,7 +1276,9 @@
                     </ul>
                 </div>
             </div>
-            <a href="Projet Sport One.pdf" download="Projet Sport One.pdf" class="btn-telecharger"><i class="fas fa-download"></i> Télécharger le rapport</a>
+            <div class="modal-actions">
+                <a href="Projet Sport One.pdf" download="Projet Sport One.pdf" class="btn-telecharger"><i class="fas fa-download"></i> Télécharger le rapport</a>
+            </div>
         </div>
     </div>
 
@@ -1314,7 +1326,9 @@
                     </ul>
                 </div>
             </div>
-            <a href="SAE reporting ClaraHelena.xlsm" download="SAE reporting ClaraHelena.xlsm" class="btn-telecharger"><i class="fas fa-download"></i> Télécharger le rapport</a>
+            <div class="modal-actions">
+                <a href="SAE reporting ClaraHelena.xlsm" download="SAE reporting ClaraHelena.xlsm" class="btn-telecharger"><i class="fas fa-download"></i> Télécharger le rapport</a>
+            </div>
         </div>
     </div>
 
@@ -1385,32 +1399,36 @@
                     </ul>
                 </div>
             </div>
-            <a href="Concours Dataviz.pdf" download="Concours Dataviz.pdf" class="btn-telecharger"><i class="fas fa-download"></i> Télécharger le rapport</a>
+            <div class="modal-actions">
+                <a href="Concours Dataviz.pdf" download="Concours Dataviz.pdf" class="btn-telecharger"><i class="fas fa-download"></i> Télécharger le rapport</a>
+            </div>
         </div>
     </div>
 
     <div id="modal9" class="modal">
         <div class="modal-content">
             <button class="close-modal" type="button" onclick="fermerModale('modal9')" aria-label="Fermer">&times;</button>
-            <h2 class="modal-title">Modélisation & Prévision : Le Cours du Cuivre</h2>
-            <p>Étude approfondie de la série chronologique du prix mondial mensuel moyen du cuivre sur 15 ans.</p>
+            <h2 class="modal-title">Modélisation & Prévision des Séries Temporelles</h2>
+            <p>Étude approfondie d'une série chronologique sur 15 ans et mise en œuvre de méthodes de prévision.</p>
             <div class="modal-grid">
                 <div>
                     <h3 class="modal-section-title">Analyse de la Chronologie</h3>
                     <ul class="modal-list">
-                        <li>Décomposition de la série : isolement de la tendance long-terme, identification de la saisonnalité et analyse du résidu.</li>
-                        <li>Calcul d'indices de saisonnalité et étude de la stationnarité de la série sous Microsoft Excel.</li>
+                        <li>Décomposition de la série : tendance, saisonnalité et résidus.</li>
+                        <li>Étude de la stationnarité et calcul des indices saisonniers sous Microsoft Excel.</li>
                     </ul>
                 </div>
                 <div>
                     <h3 class="modal-section-title">Modélisation Prédictive</h3>
                     <ul class="modal-list">
-                        <li>Mise en œuvre de méthodes de lissage exponentiel (simple, double et Holt-Winters).</li>
-                        <li>Projection des tendances futures sur 12 mois et évaluation de la précision des modèles via les indicateurs d'erreur ($\text{MAPE}$, $\text{RMSE}$).</li>
+                        <li>Mise en œuvre de méthodes de lissage exponentiel.</li>
+                        <li>Projection future et évaluation de la précision des modèles ($\text{MAPE}$, $\text{RMSE}$).</li>
                     </ul>
                 </div>
             </div>
-            <a href="Rapport SAE série temporelle Clara Decros et Rose Chauvin.pdf" download="Rapport SAE série temporelle Clara Decros et Rose Chauvin.pdf" class="btn-telecharger"><i class="fas fa-download"></i> Télécharger le rapport d'analyse</a>
+            <div class="modal-actions">
+                <a href="Rapport SAE série temporelle Clara Decros et Rose Chauvin.pdf" download="Rapport SAE série temporelle Clara Decros et Rose Chauvin.pdf" class="btn-telecharger"><i class="fas fa-download"></i> Télécharger le rapport d'analyse</a>
+            </div>
         </div>
     </div>
 
@@ -1435,7 +1453,9 @@
                     </ul>
                 </div>
             </div>
-            <a href="Rapport SAE Prédiction d'une variable quantitative.pdf" download="Rapport SAE Prédiction d'une variable quantitative.pdf" class="btn-telecharger"><i class="fas fa-download"></i> Télécharger le rapport d'analyse</a>
+            <div class="modal-actions">
+                <a href="Rapport SAE Prédiction d'une variable quantitative.pdf" download="Rapport SAE Prédiction d'une variable quantitative.pdf" class="btn-telecharger"><i class="fas fa-download"></i> Télécharger le rapport d'analyse</a>
+            </div>
         </div>
     </div>
 
@@ -1459,7 +1479,9 @@
                     </ul>
                 </div>
             </div>
-            <a href="SAE Economie (3).docx" download="SAE Economie (3).docx" class="btn-telecharger"><i class="fas fa-download"></i> Télécharger le rapport</a>
+            <div class="modal-actions">
+                <a href="SAE Economie (3).docx" download="SAE Economie (3).docx" class="btn-telecharger"><i class="fas fa-download"></i> Télécharger le rapport</a>
+            </div>
         </div>
     </div>
 
@@ -1483,7 +1505,9 @@
                     </ul>
                 </div>
             </div>
-            <a href="Graphiques R BTS-Agricoles.pdf" download="Graphiques R BTS-Agricoles.pdf" class="btn-telecharger"><i class="fas fa-download"></i> Télécharger les graphiques</a>
+            <div class="modal-actions">
+                <a href="Graphiques R BTS-Agricoles.pdf" download="Graphiques R BTS-Agricoles.pdf" class="btn-telecharger"><i class="fas fa-download"></i> Télécharger les graphiques</a>
+            </div>
         </div>
     </div>
 
