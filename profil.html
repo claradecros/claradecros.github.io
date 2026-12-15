@@ -13,39 +13,37 @@
            VARIABLES & THÈMES (MODE JOUR / MODE NUIT)
            ========================================= */
         :root[data-theme="light"] {
-            --bg-primary: #f8f1ec;
-            --bg-secondary: #f2e5de;
-            --glass-bg: rgba(255, 250, 247, 0.78);
-            --glass-card: rgba(255, 252, 249, 0.88);
-            --glass-border: rgba(214, 178, 168, 0.45);
-            --rose-light: #edd5ce;
-            --rose-main: #c9867d;
-            --rose-deep: #9c574f;
-            --text-main: #2a211e;
-            --text-soft: #5e4f4a;
-            --shadow-soft: 0 12px 35px rgba(156, 87, 79, 0.10);
-            --shadow-hover: 0 20px 45px rgba(156, 87, 79, 0.18);
-            --particle-color: rgba(185, 118, 109, 0.48);
-            --line-color: rgba(201, 134, 125, 0.24);
-            --stage-bg: rgba(242, 228, 221, 0.65);
+            --bg-main: #fdf8f6;
+            --bg-alt: #f6ebe6;
+            --surface: rgba(255, 255, 255, 0.85);
+            --surface-strong: #ffffff;
+            --border: rgba(212, 168, 160, 0.35);
+            --accent: #c97b73;
+            --accent-soft: #f2dcd8;
+            --accent-dark: #964e47;
+            --text-primary: #261d1b;
+            --text-secondary: #5c4d49;
+            --shadow: 0 10px 30px rgba(150, 78, 71, 0.08);
+            --shadow-lg: 0 20px 45px rgba(150, 78, 71, 0.14);
+            --star-color: rgba(201, 123, 115, 0.5);
+            --star-line: rgba(201, 123, 115, 0.2);
         }
 
         :root[data-theme="dark"] {
-            --bg-primary: #120f16;
-            --bg-secondary: #1b1622;
-            --glass-bg: rgba(29, 24, 37, 0.78);
-            --glass-card: rgba(34, 28, 43, 0.86);
-            --glass-border: rgba(219, 154, 146, 0.28);
-            --rose-light: #3a2a33;
-            --rose-main: #e39e95;
-            --rose-deep: #f4b8b0;
-            --text-main: #f5ece9;
-            --text-soft: #cbbab5;
-            --shadow-soft: 0 14px 38px rgba(0, 0, 0, 0.45);
-            --shadow-hover: 0 22px 50px rgba(227, 158, 149, 0.16);
-            --particle-color: rgba(244, 184, 176, 0.68);
-            --line-color: rgba(227, 158, 149, 0.24);
-            --stage-bg: rgba(22, 18, 29, 0.72);
+            --bg-main: #110e15;
+            --bg-alt: #191520;
+            --surface: rgba(28, 23, 36, 0.82);
+            --surface-strong: #211b2b;
+            --border: rgba(229, 158, 150, 0.22);
+            --accent: #e59e96;
+            --accent-soft: #362630;
+            --accent-dark: #f5bcb5;
+            --text-primary: #f6eeec;
+            --text-secondary: #c7b6b2;
+            --shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+            --shadow-lg: 0 22px 50px rgba(0, 0, 0, 0.65);
+            --star-color: rgba(245, 188, 181, 0.7);
+            --star-line: rgba(229, 158, 150, 0.22);
         }
 
         * {
@@ -54,18 +52,21 @@
             padding: 0;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background: radial-gradient(circle at top left, var(--bg-secondary), var(--bg-primary) 65%);
-            color: var(--text-main);
-            min-height: 100vh;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
             line-height: 1.65;
             overflow-x: hidden;
-            transition: background 0.45s ease, color 0.45s ease;
+            transition: background-color 0.4s ease, color 0.4s ease;
         }
 
         /* =========================================
-           CANVAS CONSTELLATIONS EN ARRIÈRE-PLAN
+           FOND CONSTELLATIONS INTERACTIF
            ========================================= */
         #constellation-canvas {
             position: fixed;
@@ -76,84 +77,86 @@
             pointer-events: none;
         }
 
-        .page-wrapper {
-            position: relative;
-            z-index: 1;
-            max-width: 1180px;
-            margin: 0 auto;
-            padding: 24px 20px 80px;
-        }
-
         /* =========================================
-           BARRE DE NAVIGATION + BOUTON JOUR / NUIT
+           NAVIGATION FIXE (STYLE INDEX)
            ========================================= */
-        .top-bar {
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--surface);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .scroll-progress {
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent), var(--accent-dark));
+            transition: width 0.1s ease-out;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 14px 24px;
             display: flex;
+            align-items: center;
             justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
             gap: 16px;
-            background: var(--glass-bg);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid var(--glass-border);
-            border-radius: 60px;
-            padding: 10px 20px;
-            margin-bottom: 42px;
-            box-shadow: var(--shadow-soft);
         }
 
-        .brand-mini {
+        .nav-logo {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text-primary);
+            font-family: 'Playfair Display', serif;
             font-weight: 700;
-            font-size: 0.95rem;
-            color: var(--text-main);
-            text-decoration: none;
+            font-size: 1.2rem;
         }
 
-        .brand-mini img {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 2px solid var(--rose-main);
+        .nav-logo span.dot {
+            color: var(--accent);
         }
 
-        .nav-links {
+        .nav-menu {
             display: flex;
+            align-items: center;
             gap: 8px;
-            flex-wrap: wrap;
+            list-style: none;
         }
 
-        .nav-links a {
+        .nav-menu a {
             text-decoration: none;
-            color: var(--text-soft);
-            font-size: 0.9rem;
+            color: var(--text-secondary);
             font-weight: 600;
+            font-size: 0.92rem;
             padding: 8px 16px;
-            border-radius: 40px;
+            border-radius: 50px;
             transition: all 0.25s ease;
         }
 
-        .nav-links a:hover,
-        .nav-links a.active {
-            background: var(--rose-main);
-            color: #181214;
-        }
-
-        :root[data-theme="light"] .nav-links a:hover,
-        :root[data-theme="light"] .nav-links a.active {
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            background: var(--accent);
             color: #ffffff;
         }
 
-        .theme-toggle {
-            background: var(--rose-light);
-            color: var(--text-main);
-            border: 1px solid var(--glass-border);
-            border-radius: 40px;
+        :root[data-theme="dark"] .nav-menu a:hover,
+        :root[data-theme="dark"] .nav-menu a.active {
+            color: #141018;
+        }
+
+        .theme-btn {
+            background: var(--accent-soft);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
             padding: 8px 16px;
+            border-radius: 50px;
             font-family: inherit;
             font-size: 0.85rem;
             font-weight: 700;
@@ -161,213 +164,284 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            transition: all 0.3s ease;
+            transition: transform 0.25s ease, border-color 0.25s ease;
         }
 
-        .theme-toggle:hover {
+        .theme-btn:hover {
             transform: scale(1.04);
-            border-color: var(--rose-main);
+            border-color: var(--accent);
         }
 
         /* =========================================
-           EN-TÊTE HERO
+           CONTENEUR PRINCIPAL
            ========================================= */
-        header.hero {
-            text-align: center;
-            margin-bottom: 44px;
-            animation: fadeUp 0.7s ease both;
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 48px 24px 90px;
         }
 
-        header.hero h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(2.3rem, 4.8vw, 3.5rem);
+        /* =========================================
+           SECTION HERO (PRÉSENTATION STYLE INDEX)
+           ========================================= */
+        .hero-section {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            align-items: center;
+            gap: 40px;
+            background: var(--surface);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--border);
+            border-radius: 32px;
+            padding: 44px;
+            margin-bottom: 54px;
+            box-shadow: var(--shadow);
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent-soft);
+            color: var(--accent-dark);
+            font-size: 0.88rem;
             font-weight: 700;
-            letter-spacing: -0.5px;
-            margin-bottom: 8px;
-        }
-
-        header.hero .subtitle {
-            font-size: 1.12rem;
-            font-weight: 600;
-            color: var(--text-soft);
+            padding: 7px 18px;
+            border-radius: 50px;
             margin-bottom: 18px;
         }
 
-        .status-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background: var(--glass-card);
-            backdrop-filter: blur(10px);
-            border: 1px solid var(--glass-border);
-            padding: 10px 24px;
-            border-radius: 50px;
-            font-size: 0.95rem;
-            font-weight: 600;
-            box-shadow: var(--shadow-soft);
+        .hero-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.2rem, 4vw, 3.2rem);
+            line-height: 1.18;
+            margin-bottom: 12px;
         }
 
-        .status-badge i {
-            color: var(--rose-main);
+        .hero-subtitle {
+            font-size: 1.12rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 22px;
+        }
+
+        .hero-anchors {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: 1.5px solid var(--accent);
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.25s ease;
+        }
+
+        .btn-outline:hover {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        :root[data-theme="dark"] .btn-outline:hover {
+            color: #141018;
+        }
+
+        .hero-photo-frame {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-photo-card {
+            background: var(--surface-strong);
+            padding: 12px 12px 28px 12px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-lg);
+            transform: rotate(2deg);
+            transition: transform 0.35s ease;
+            max-width: 280px;
+        }
+
+        .hero-photo-card:hover {
+            transform: rotate(0deg) scale(1.03);
+        }
+
+        .hero-photo-card img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: 290px;
+            object-fit: contain;
+            border-radius: 10px;
         }
 
         /* =========================================
-           FRISE CHRONOLOGIQUE DYNAMIQUE & INTERACTIVE
+           FRISE CHRONOLOGIQUE COMPLÈTE & DYNAMIQUE
+           (UNIQUEMENT TES INTITULÉS EXACTS)
            ========================================= */
-        .timeline-wrapper {
-            background: var(--glass-card);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid var(--glass-border);
-            border-radius: 28px;
-            padding: 34px 30px;
-            margin-bottom: 52px;
-            box-shadow: var(--shadow-soft);
-            animation: fadeUp 0.85s ease both;
+        .section-block {
+            margin-bottom: 60px;
         }
 
-        .timeline-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 28px;
-        }
-
-        .timeline-header h2 {
+        .section-title {
             font-family: 'Playfair Display', serif;
-            font-size: 1.45rem;
+            font-size: 1.85rem;
+            margin-bottom: 24px;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
         }
 
-        .timeline-header h2 i {
-            color: var(--rose-main);
+        .section-title i {
+            color: var(--accent);
         }
 
-        .timeline-hint {
-            font-size: 0.84rem;
-            color: var(--text-soft);
-            font-style: italic;
-        }
-
-        .timeline-container {
+        .timeline-card {
+            background: var(--surface);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            padding: 38px 32px;
+            box-shadow: var(--shadow);
             position: relative;
-            padding: 10px 0 6px;
         }
 
-        .timeline-line-bg {
+        .timeline-controls {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .tl-nav-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--surface-strong);
+            color: var(--text-primary);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s ease;
+        }
+
+        .tl-nav-btn:hover {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+
+        .timeline-rail-wrap {
+            position: relative;
+            padding-top: 12px;
+        }
+
+        .timeline-rail {
             position: absolute;
-            top: 34px;
-            left: 12%;
-            right: 12%;
+            top: 38px;
+            left: 12.5%;
+            right: 12.5%;
             height: 4px;
-            background: var(--rose-light);
+            background: var(--accent-soft);
             border-radius: 4px;
             z-index: 1;
         }
 
-        .timeline-line-progress {
+        .timeline-fill {
             position: absolute;
-            top: 34px;
-            left: 12%;
+            top: 38px;
+            left: 12.5%;
             width: 0%;
             height: 4px;
-            background: linear-gradient(90deg, var(--rose-main), var(--rose-deep));
+            background: linear-gradient(90deg, var(--accent), var(--accent-dark));
             border-radius: 4px;
             z-index: 2;
             transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-            box-shadow: 0 0 12px var(--rose-main);
+            box-shadow: 0 0 14px var(--accent);
         }
 
-        .timeline-steps {
+        .timeline-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 18px;
+            gap: 20px;
             position: relative;
             z-index: 3;
         }
 
-        .step-item {
+        .tl-node {
+            background: var(--surface-strong);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 22px 16px;
             text-align: center;
             cursor: pointer;
-            padding: 8px 10px 14px;
-            border-radius: 20px;
-            transition: all 0.3s ease;
+            transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+            position: relative;
         }
 
-        .step-item:hover,
-        .step-item.active {
-            background: var(--stage-bg);
-            transform: translateY(-4px);
+        .tl-node:hover,
+        .tl-node.active {
+            transform: translateY(-6px);
+            border-color: var(--accent);
+            box-shadow: var(--shadow-lg);
         }
 
-        .step-node {
-            width: 50px;
-            height: 50px;
-            margin: 0 auto 14px;
+        .tl-badge-num {
+            width: 48px;
+            height: 48px;
+            margin: -42px auto 16px;
             border-radius: 50%;
-            background: var(--bg-primary);
-            border: 3px solid var(--rose-main);
+            background: var(--surface-strong);
+            border: 3px solid var(--accent);
+            color: var(--accent-dark);
+            font-weight: 700;
+            font-size: 1rem;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.05rem;
-            color: var(--rose-deep);
-            box-shadow: 0 6px 16px rgba(201, 134, 125, 0.25);
-            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-
-        .step-item.active .step-node,
-        .step-item:hover .step-node {
-            background: var(--rose-main);
-            color: #ffffff;
-            transform: scale(1.14);
-            box-shadow: 0 0 20px var(--rose-main);
-        }
-
-        :root[data-theme="dark"] .step-item.active .step-node,
-        :root[data-theme="dark"] .step-item:hover .step-node {
-            color: #161118;
-        }
-
-        .step-item h3 {
-            font-size: 1.05rem;
-            font-weight: 700;
-            margin-bottom: 4px;
-        }
-
-        .step-item span {
-            display: block;
-            font-size: 0.88rem;
-            color: var(--text-soft);
-            font-weight: 500;
-        }
-
-        .timeline-detail-box {
-            margin-top: 22px;
-            padding: 16px 22px;
-            border-radius: 18px;
-            background: var(--stage-bg);
-            border-left: 4px solid var(--rose-main);
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            font-size: 0.95rem;
-            color: var(--text-main);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
             transition: all 0.3s ease;
         }
 
-        .timeline-detail-box i {
-            font-size: 1.25rem;
-            color: var(--rose-main);
-            flex-shrink: 0;
+        .tl-node.active .tl-badge-num,
+        .tl-node:hover .tl-badge-num {
+            background: var(--accent);
+            color: #ffffff;
+            transform: scale(1.12);
+        }
+
+        :root[data-theme="dark"] .tl-node.active .tl-badge-num,
+        :root[data-theme="dark"] .tl-node:hover .tl-badge-num {
+            color: #141018;
+        }
+
+        .tl-node h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            margin-bottom: 6px;
+        }
+
+        .tl-node p {
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--text-secondary);
         }
 
         /* =========================================
-           GRILLE DES 4 PASSIONS & SCRAPBOOK DYNAMIQUE
+           GRILLE DES 4 PASSIONS (TEXTES INTACTS)
            ========================================= */
         .passions-grid {
             display: grid;
@@ -376,13 +450,12 @@
         }
 
         .passion-card {
-            background: var(--glass-card);
+            background: var(--surface);
             backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid var(--glass-border);
+            border: 1px solid var(--border);
             border-radius: 30px;
             padding: 28px;
-            box-shadow: var(--shadow-soft);
+            box-shadow: var(--shadow);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -392,46 +465,44 @@
 
         .passion-card:hover {
             transform: translateY(-6px);
-            box-shadow: var(--shadow-hover);
-            border-color: var(--rose-main);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--accent);
         }
 
-        /* Scène interactive : Sticker IA + Polaroids entiers */
         .scrapbook-stage {
             position: relative;
-            background: var(--stage-bg);
+            background: var(--bg-alt);
             border-radius: 22px;
             padding: 24px 18px 28px;
             margin-bottom: 22px;
-            min-height: 285px;
+            min-height: 280px;
             display: flex;
             align-items: center;
             justify-content: flex-end;
-            border: 1px dashed var(--glass-border);
-            transition: background 0.35s ease;
+            border: 1px dashed var(--border);
         }
 
-        /* Sticker IA transparent animé */
+        /* Sticker personnage transparent */
         .character-sticker {
             position: absolute;
             left: -14px;
             bottom: -16px;
-            width: 200px;
+            width: 195px;
             max-width: 45%;
             height: auto;
             z-index: 10;
             filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.22));
             animation: floatSticker 4.5s ease-in-out infinite;
-            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transition: transform 0.35s ease;
             pointer-events: none;
         }
 
         .passion-card:hover .character-sticker {
             animation-play-state: paused;
-            transform: scale(1.08) translateY(-6px) rotate(-2deg);
+            transform: scale(1.07) translateY(-5px) rotate(-2deg);
         }
 
-        /* Polaroid individuel (AUCUNE COUPURE + ZOOM AU CLIC) */
+        /* Polaroids entiers sans aucune coupure */
         .polaroid-wrap {
             width: 63%;
             display: flex;
@@ -444,51 +515,48 @@
             background: #ffffff;
             padding: 9px 9px 24px 9px;
             border-radius: 6px;
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
             border: 1px solid rgba(0, 0, 0, 0.08);
             cursor: zoom-in;
-            transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
             max-width: 100%;
-            position: relative;
         }
 
         .polaroid img {
             display: block;
             width: 100%;
-            max-height: 220px;
+            max-height: 215px;
             height: auto;
-            object-fit: contain; /* Photo 100% entière, jamais coupée */
+            object-fit: contain;
             border-radius: 3px;
             background: #faf6f3;
         }
 
         .polaroid:hover {
-            transform: scale(1.09) rotate(0deg) translateY(-4px) !important;
-            box-shadow: 0 18px 34px rgba(0, 0, 0, 0.26);
+            transform: scale(1.08) rotate(0deg) translateY(-4px) !important;
+            box-shadow: 0 18px 34px rgba(0, 0, 0, 0.25);
             z-index: 25;
         }
 
-        /* Collage dynamique des 5 photos de pâtisserie */
         .patisserie-collage {
             width: 67%;
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 9px;
+            gap: 8px;
             align-items: center;
             z-index: 5;
         }
 
         .patisserie-collage .polaroid {
-            padding: 5px 5px 13px 5px;
+            padding: 5px 5px 12px 5px;
         }
 
         .patisserie-collage .polaroid img {
-            max-height: 94px;
+            max-height: 92px;
             width: 100%;
             object-fit: contain;
         }
 
-        /* Duo dynamique pour la balade */
         .balade-collage {
             width: 65%;
             display: grid;
@@ -508,26 +576,7 @@
             object-fit: contain;
         }
 
-        /* Badge décoratif manuscrit */
-        .deco-badge {
-            position: absolute;
-            top: 12px;
-            right: 14px;
-            background: var(--glass-card);
-            color: var(--rose-deep);
-            font-family: 'Caveat', cursive;
-            font-size: 1.15rem;
-            font-weight: 700;
-            padding: 3px 13px;
-            border-radius: 20px;
-            border: 1px solid var(--glass-border);
-            transform: rotate(3deg);
-            z-index: 6;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
-        }
-
-        /* Textes originaux (strictement inchangés) */
-        .card-content h2 {
+        .card-content h3 {
             font-family: 'Playfair Display', serif;
             font-size: 1.45rem;
             font-weight: 700;
@@ -536,12 +585,12 @@
 
         .card-content p {
             font-size: 0.96rem;
-            color: var(--text-soft);
+            color: var(--text-secondary);
             text-align: justify;
         }
 
         /* =========================================
-           VISIONNEUSE PHOTO PLEIN ÉCRAN (LIGHTBOX)
+           LIGHTBOX ZOOM PHOTO
            ========================================= */
         .lightbox {
             position: fixed;
@@ -566,17 +615,11 @@
         .lightbox-inner {
             position: relative;
             background: #ffffff;
-            padding: 14px 14px 36px 14px;
+            padding: 14px 14px 34px 14px;
             border-radius: 10px;
             max-width: 90vw;
             max-height: 88vh;
             box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
-            transform: scale(0.92);
-            transition: transform 0.3s ease;
-        }
-
-        .lightbox.open .lightbox-inner {
-            transform: scale(1);
         }
 
         .lightbox-inner img {
@@ -597,51 +640,48 @@
             height: 38px;
             border-radius: 50%;
             border: none;
-            background: var(--rose-main);
+            background: var(--accent);
             color: #fff;
             font-size: 1.1rem;
             cursor: pointer;
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
         }
 
-        /* =========================================
-           ANIMATIONS KEYFRAMES
-           ========================================= */
         @keyframes floatSticker {
             0%, 100% { transform: translateY(0px) rotate(0deg); }
             50% { transform: translateY(-6px) rotate(-1.2deg); }
         }
 
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(18px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* =========================================
-           RESPONSIVE
-           ========================================= */
         @media (max-width: 940px) {
+            .hero-section {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 32px 24px;
+            }
+            .hero-anchors {
+                justify-content: center;
+            }
+            .timeline-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 34px 18px;
+            }
+            .timeline-rail,
+            .timeline-fill {
+                display: none;
+            }
             .passions-grid {
                 grid-template-columns: 1fr;
             }
-            .timeline-steps {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 20px;
-            }
-            .timeline-line-bg,
-            .timeline-line-progress {
-                display: none;
-            }
         }
 
-        @media (max-width: 560px) {
-            .top-bar {
-                border-radius: 24px;
-                justify-content: center;
+        @media (max-width: 600px) {
+            .nav-container {
+                flex-direction: column;
+            }
+            .timeline-grid {
+                grid-template-columns: 1fr;
             }
             .scrapbook-stage {
                 flex-direction: column;
-                padding-top: 20px;
                 min-height: auto;
             }
             .character-sticker {
@@ -662,191 +702,205 @@
 </head>
 <body>
 
-    <!-- FOND ANIMÉ CONSTELLATIONS -->
     <canvas id="constellation-canvas"></canvas>
 
-    <div class="page-wrapper">
-        <!-- BARRE DE NAVIGATION + MODE JOUR/NUIT -->
-        <nav class="top-bar">
-            <a href="index.html" class="brand-mini">
-                <img src="photomoi.jpeg" alt="Clara Decros">
-                <span>Clara Decros</span>
+    <!-- NAVIGATION STYLE INDEX -->
+    <nav class="navbar">
+        <div class="scroll-progress" id="scrollProgress"></div>
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <span>Clara Decros<span class="dot">.</span></span>
             </a>
 
-            <div class="nav-links">
-                <a href="index.html">Accueil</a>
-                <a href="profil.html" class="active">Profil &amp; Parcours</a>
-                <a href="projets.html">Projets &amp; SAÉ</a>
-                <a href="bilan.html">Bilan &amp; Compétences</a>
-            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="profil.html" class="active">Profil &amp; Parcours</a></li>
+                <li><a href="projets.html">Projets &amp; SAÉ</a></li>
+                <li><a href="bilan.html">Bilan &amp; Compétences</a></li>
+            </ul>
 
-            <button class="theme-toggle" id="themeToggle" aria-label="Changer de thème">
+            <button class="theme-btn" id="themeToggle" aria-label="Changer de mode">
                 <i class="fas fa-moon" id="themeIcon"></i>
                 <span id="themeText">Mode Nuit</span>
             </button>
-        </nav>
+        </div>
+    </nav>
 
-        <!-- EN-TÊTE -->
-        <header class="hero">
-            <h1>Mon Profil &amp; Mon Parcours</h1>
-            <p class="subtitle">Clara Decros · BUT Science des Données (Poitiers)</p>
-            <div class="status-badge">
-                <i class="fas fa-award"></i>
-                <span>3e année BUT Science des Données · Candidate Master</span>
-            </div>
-        </header>
+    <main class="container">
 
-        <!-- FRISE CHRONOLOGIQUE DYNAMIQUE & INTERACTIVE -->
-        <section class="timeline-wrapper" aria-label="Frise chronologique interactive">
-            <div class="timeline-header">
-                <h2><i class="fas fa-route"></i> Mon Parcours en 4 étapes</h2>
-                <span class="timeline-hint">Clique sur une étape pour explorer son évolution</span>
-            </div>
-
-            <div class="timeline-container">
-                <div class="timeline-line-bg"></div>
-                <div class="timeline-line-progress" id="timelineProgress"></div>
-
-                <div class="timeline-steps">
-                    <div class="step-item active" data-step="0" data-progress="0%" data-icon="fa-feather-alt" data-detail="Origines · Sensibilité littéraire : le goût de l'analyse, de la rédaction structurée et de la compréhension fine des idées.">
-                        <div class="step-node"><i class="fas fa-feather-alt"></i></div>
-                        <h3>Origines</h3>
-                        <span>Sensibilité littéraire</span>
-                    </div>
-
-                    <div class="step-item" data-step="1" data-progress="33%" data-icon="fa-heartbeat" data-detail="Lycée · Défi médecine : l'apprentissage de la rigueur scientifique, d'une méthode de travail exigeante et de la persévérance.">
-                        <div class="step-node"><i class="fas fa-heartbeat"></i></div>
-                        <h3>Lycée</h3>
-                        <span>Défi médecine</span>
-                    </div>
-
-                    <div class="step-item" data-step="2" data-progress="66%" data-icon="fa-chart-pie" data-detail="Parcoursup · Choix Science des données : l'alliance idéale entre raisonnement statistique, programmation et valorisation de l'information.">
-                        <div class="step-node"><i class="fas fa-chart-pie"></i></div>
-                        <h3>Parcoursup</h3>
-                        <span>Choix Science des données</span>
-                    </div>
-
-                    <div class="step-item" data-step="3" data-progress="100%" data-icon="fa-graduation-cap" data-detail="3e année · Ambition Master : consolider mes compétences en data science et poursuivre vers un Master spécialisé.">
-                        <div class="step-node"><i class="fas fa-graduation-cap"></i></div>
-                        <h3>3e année</h3>
-                        <span>Ambition Master</span>
-                    </div>
+        <!-- PRÉSENTATION HERO -->
+        <section class="hero-section">
+            <div class="hero-text">
+                <div class="hero-tag">
+                    <i class="fas fa-award"></i>
+                    <span>3e année BUT Science des Données · Candidate Master</span>
+                </div>
+                <h1>Mon Profil &amp; Mon Parcours</h1>
+                <p class="hero-subtitle">Clara Decros · BUT Science des Données (Poitiers)</p>
+                <div class="hero-anchors">
+                    <a href="#parcours" class="btn-outline"><i class="fas fa-route"></i> Mon Parcours</a>
+                    <a href="#passions" class="btn-outline"><i class="fas fa-heart"></i> Mes Passions</a>
                 </div>
             </div>
 
-            <div class="timeline-detail-box" id="timelineDetail">
-                <i class="fas fa-feather-alt"></i>
-                <p><strong>Origines · Sensibilité littéraire :</strong> le goût de l'analyse, de la rédaction structurée et de la compréhension fine des idées.</p>
+            <div class="hero-photo-frame">
+                <div class="hero-photo-card">
+                    <img src="photomoi.jpeg" alt="Clara Decros">
+                </div>
             </div>
         </section>
 
-        <!-- GRILLE DES 4 PASSIONS (TEXTES STRICTEMENT INCHANGÉS) -->
-        <main class="passions-grid">
+        <!-- FRISE CHRONOLOGIQUE DYNAMIQUE (TEXTES EXACTS CONSERVÉS) -->
+        <section id="parcours" class="section-block">
+            <h2 class="section-title"><i class="fas fa-route"></i> Mon Parcours</h2>
 
-            <!-- 1. CINÉMA & ÉPOUVANTE -->
-            <article class="passion-card">
-                <div class="scrapbook-stage">
-                    <span class="deco-badge"><i class="fas fa-ticket-alt"></i> Séance &amp; Critique</span>
-                    <img src="sticker_cinema.png" alt="Sticker Clara Cinéma" class="character-sticker">
-                    <div class="polaroid-wrap">
-                        <div class="polaroid" style="transform: rotate(2.5deg);" onclick="openLightbox('photocinema.jpeg', 'Le Cinéma & l’univers de l’épouvante')">
-                            <img src="photocinema.jpeg" alt="Photo cinéma">
+            <div class="timeline-card">
+                <div class="timeline-controls">
+                    <button class="tl-nav-btn" id="prevStep" aria-label="Étape précédente"><i class="fas fa-chevron-left"></i></button>
+                    <button class="tl-nav-btn" id="nextStep" aria-label="Étape suivante"><i class="fas fa-chevron-right"></i></button>
+                </div>
+
+                <div class="timeline-rail-wrap">
+                    <div class="timeline-rail"></div>
+                    <div class="timeline-fill" id="timelineFill"></div>
+
+                    <div class="timeline-grid">
+                        <div class="tl-node active" data-idx="0">
+                            <div class="tl-badge-num"><i class="fas fa-feather-alt"></i></div>
+                            <h3>Origines</h3>
+                            <p>Sensibilité littéraire</p>
+                        </div>
+
+                        <div class="tl-node" data-idx="1">
+                            <div class="tl-badge-num"><i class="fas fa-heartbeat"></i></div>
+                            <h3>Lycée</h3>
+                            <p>Défi médecine</p>
+                        </div>
+
+                        <div class="tl-node" data-idx="2">
+                            <div class="tl-badge-num"><i class="fas fa-chart-pie"></i></div>
+                            <h3>Parcoursup</h3>
+                            <p>Choix Science des données</p>
+                        </div>
+
+                        <div class="tl-node" data-idx="3">
+                            <div class="tl-badge-num"><i class="fas fa-graduation-cap"></i></div>
+                            <h3>3e année</h3>
+                            <p>Ambition Master</p>
                         </div>
                     </div>
                 </div>
-                <div class="card-content">
-                    <h2>Le Cinéma &amp; l’univers de l’épouvante</h2>
-                    <p>Issue d'une famille de cinéphiles, j'ai développé une affection particulière pour les films d'horreur. Sur mon blog personnel, je rédige des analyses détaillées et des critiques argumentées de mes visionnages, structurant ma pensée et vulgarisant des idées complexes.</p>
-                </div>
-            </article>
+            </div>
+        </section>
 
-            <!-- 2. CUISINE & PÂTISSERIE -->
-            <article class="passion-card">
-                <div class="scrapbook-stage">
-                    <span class="deco-badge"><i class="fas fa-cookie-bite"></i> Fait Maison</span>
-                    <img src="sticker_patisserie.png" alt="Sticker Clara Pâtisserie" class="character-sticker">
-                    <div class="patisserie-collage">
-                        <div class="polaroid" style="transform: rotate(-3deg);" onclick="openLightbox('photopatisserie1.jpeg', 'La Cuisine & la Pâtisserie')">
-                            <img src="photopatisserie1.jpeg" alt="Pâtisserie 1">
-                        </div>
-                        <div class="polaroid" style="transform: rotate(2.5deg);" onclick="openLightbox('photopatisserie2.jpeg', 'La Cuisine & la Pâtisserie')">
-                            <img src="photopatisserie2.jpeg" alt="Pâtisserie 2">
-                        </div>
-                        <div class="polaroid" style="transform: rotate(-2deg);" onclick="openLightbox('photopatisserie3.jpeg', 'La Cuisine & la Pâtisserie')">
-                            <img src="photopatisserie3.jpeg" alt="Pâtisserie 3">
-                        </div>
-                        <div class="polaroid" style="transform: rotate(3deg);" onclick="openLightbox('photopatisserie4.jpeg', 'La Cuisine & la Pâtisserie')">
-                            <img src="photopatisserie4.jpeg" alt="Pâtisserie 4">
-                        </div>
-                        <div class="polaroid" style="transform: rotate(-1.5deg); grid-column: span 2;" onclick="openLightbox('photopatisserie5.jpeg', 'La Cuisine & la Pâtisserie')">
-                            <img src="photopatisserie5.jpeg" alt="Pâtisserie 5">
+        <!-- MES PASSIONS (TEXTES STRICTEMENT INCHANGÉS) -->
+        <section id="passions" class="section-block">
+            <h2 class="section-title"><i class="fas fa-sparkles"></i> Mes Passions</h2>
+
+            <div class="passions-grid">
+
+                <!-- 1. CINÉMA & ÉPOUVANTE -->
+                <article class="passion-card">
+                    <div class="scrapbook-stage">
+                        <img src="sticker_cinema.png" alt="Sticker Clara Cinéma" class="character-sticker">
+                        <div class="polaroid-wrap">
+                            <div class="polaroid" style="transform: rotate(2.5deg);" onclick="openLightbox('photocinema.jpeg', 'Le Cinéma & l’univers de l’épouvante')">
+                                <img src="photocinema.jpeg" alt="Photo cinéma">
+                            </div>
                         </div>
                     </div>
-                </div>
-                <div class="card-content">
-                    <h2>La Cuisine &amp; la Pâtisserie</h2>
-                    <p>Transmise par mon père, cette passion est pour moi une école de précision où chaque gramme compte. J'aime expérimenter, ajuster les dosages, et progresser à chaque essai tout en partageant mes créations.</p>
-                </div>
-            </article>
+                    <div class="card-content">
+                        <h3>Le Cinéma &amp; l’univers de l’épouvante</h3>
+                        <p>Issue d'une famille de cinéphiles, j'ai développé une affection particulière pour les films d'horreur. Sur mon blog personnel, je rédige des analyses détaillées et des critiques argumentées de mes visionnages, structurant ma pensée et vulgarisant des idées complexes.</p>
+                    </div>
+                </article>
 
-            <!-- 3. DESSIN -->
-            <article class="passion-card">
-                <div class="scrapbook-stage">
-                    <span class="deco-badge"><i class="fas fa-pencil-alt"></i> Croquis &amp; Observation</span>
-                    <img src="sticker_dessin.png" alt="Sticker Clara Dessin" class="character-sticker">
-                    <div class="polaroid-wrap">
-                        <div class="polaroid" style="transform: rotate(-2.5deg);" onclick="openLightbox('photodessin.jpeg', 'Le Dessin')">
-                            <img src="photodessin.jpeg" alt="Photo dessin">
+                <!-- 2. CUISINE & PÂTISSERIE -->
+                <article class="passion-card">
+                    <div class="scrapbook-stage">
+                        <img src="sticker_patisserie.png" alt="Sticker Clara Pâtisserie" class="character-sticker">
+                        <div class="patisserie-collage">
+                            <div class="polaroid" style="transform: rotate(-3deg);" onclick="openLightbox('photopatisserie1.jpeg', 'La Cuisine & la Pâtisserie')">
+                                <img src="photopatisserie1.jpeg" alt="Pâtisserie 1">
+                            </div>
+                            <div class="polaroid" style="transform: rotate(2.5deg);" onclick="openLightbox('photopatisserie2.jpeg', 'La Cuisine & la Pâtisserie')">
+                                <img src="photopatisserie2.jpeg" alt="Pâtisserie 2">
+                            </div>
+                            <div class="polaroid" style="transform: rotate(-2deg);" onclick="openLightbox('photopatisserie3.jpeg', 'La Cuisine & la Pâtisserie')">
+                                <img src="photopatisserie3.jpeg" alt="Pâtisserie 3">
+                            </div>
+                            <div class="polaroid" style="transform: rotate(3deg);" onclick="openLightbox('photopatisserie4.jpeg', 'La Cuisine & la Pâtisserie')">
+                                <img src="photopatisserie4.jpeg" alt="Pâtisserie 4">
+                            </div>
+                            <div class="polaroid" style="transform: rotate(-1.5deg); grid-column: span 2;" onclick="openLightbox('photopatisserie5.jpeg', 'La Cuisine & la Pâtisserie')">
+                                <img src="photopatisserie5.jpeg" alt="Pâtisserie 5">
+                            </div>
                         </div>
                     </div>
-                </div>
-                <div class="card-content">
-                    <h2>Le Dessin</h2>
-                    <p>Un terrain de progression personnelle par le travail, l'observation et la régularité. Elle m'entraîne à réagir avec calme aux imprévus, à garder ma lucidité et à prendre le recul nécessaire pour recommencer avec méthode.</p>
-                </div>
-            </article>
+                    <div class="card-content">
+                        <h3>La Cuisine &amp; la Pâtisserie</h3>
+                        <p>Transmise par mon père, cette passion est pour moi une école de précision où chaque gramme compte. J'aime expérimenter, ajuster les dosages, et progresser à chaque essai tout en partageant mes créations.</p>
+                    </div>
+                </article>
 
-            <!-- 4. MARCHE & BIEN-ÊTRE -->
-            <article class="passion-card">
-                <div class="scrapbook-stage">
-                    <span class="deco-badge"><i class="fas fa-leaf"></i> Grand Air</span>
-                    <img src="sticker_balade.png" alt="Sticker Clara Marche" class="character-sticker">
-                    <div class="balade-collage">
-                        <div class="polaroid" style="transform: rotate(-2.5deg);" onclick="openLightbox('photobalade1.jpeg', 'La Marche & le Bien-être')">
-                            <img src="photobalade1.jpeg" alt="Photo balade 1">
-                        </div>
-                        <div class="polaroid" style="transform: rotate(2.5deg);" onclick="openLightbox('photobalade2.jpeg', 'La Marche & le Bien-être')">
-                            <img src="photobalade2.jpeg" alt="Photo balade 2">
+                <!-- 3. DESSIN -->
+                <article class="passion-card">
+                    <div class="scrapbook-stage">
+                        <img src="sticker_dessin.png" alt="Sticker Clara Dessin" class="character-sticker">
+                        <div class="polaroid-wrap">
+                            <div class="polaroid" style="transform: rotate(-2.5deg);" onclick="openLightbox('photodessin.jpeg', 'Le Dessin')">
+                                <img src="photodessin.jpeg" alt="Photo dessin">
+                            </div>
                         </div>
                     </div>
-                </div>
-                <div class="card-content">
-                    <h2>La Marche &amp; le Bien-être</h2>
-                    <p>Une pause essentielle dans mon quotidien pour m'entretenir, m'éloigner des écrans, me recentrer et revenir sur mes analyses avec un regard neuf et apaisé.</p>
-                </div>
-            </article>
+                    <div class="card-content">
+                        <h3>Le Dessin</h3>
+                        <p>Un terrain de progression personnelle par le travail, l'observation et la régularité. Elle m'entraîne à réagir avec calme aux imprévus, à garder ma lucidité et à prendre le recul nécessaire pour recommencer avec méthode.</p>
+                    </div>
+                </article>
 
-        </main>
-    </div>
+                <!-- 4. MARCHE & BIEN-ÊTRE -->
+                <article class="passion-card">
+                    <div class="scrapbook-stage">
+                        <img src="sticker_balade.png" alt="Sticker Clara Marche" class="character-sticker">
+                        <div class="balade-collage">
+                            <div class="polaroid" style="transform: rotate(-2.5deg);" onclick="openLightbox('photobalade1.jpeg', 'La Marche & le Bien-être')">
+                                <img src="photobalade1.jpeg" alt="Photo balade 1">
+                            </div>
+                            <div class="polaroid" style="transform: rotate(2.5deg);" onclick="openLightbox('photobalade2.jpeg', 'La Marche & le Bien-être')">
+                                <img src="photobalade2.jpeg" alt="Photo balade 2">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3>La Marche &amp; le Bien-être</h3>
+                        <p>Une pause essentielle dans mon quotidien pour m'entretenir, m'éloigner des écrans, me recentrer et revenir sur mes analyses avec un regard neuf et apaisé.</p>
+                    </div>
+                </article>
 
-    <!-- VISIONNEUSE PHOTO AU CLIC -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- VISIONNEUSE PHOTO -->
     <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
         <div class="lightbox-inner">
             <button class="lightbox-close" onclick="closeLightbox(event)" aria-label="Fermer"><i class="fas fa-times"></i></button>
-            <img id="lightboxImg" src="" alt="Agrandissement photo">
+            <img id="lightboxImg" src="" alt="">
         </div>
     </div>
 
     <script>
         /* =========================================
-           1. MODE JOUR / MODE NUIT (SAUVEGARDÉ)
+           1. MODE JOUR / MODE NUIT
            ========================================= */
         const htmlEl = document.documentElement;
         const themeToggle = document.getElementById('themeToggle');
         const themeIcon = document.getElementById('themeIcon');
         const themeText = document.getElementById('themeText');
 
-        function applyTheme(theme) {
+        function setTheme(theme) {
             htmlEl.setAttribute('data-theme', theme);
             localStorage.setItem('clara-portfolio-theme', theme);
             if (theme === 'dark') {
@@ -858,70 +912,61 @@
             }
         }
 
-        const savedTheme = localStorage.getItem('clara-portfolio-theme') || 'light';
-        applyTheme(savedTheme);
+        setTheme(localStorage.getItem('clara-portfolio-theme') || 'light');
 
         themeToggle.addEventListener('click', () => {
-            const nextTheme = htmlEl.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-            applyTheme(nextTheme);
+            setTheme(htmlEl.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
         });
 
         /* =========================================
-           2. FRISE CHRONOLOGIQUE DYNAMIQUE
+           2. BARRE DE PROGRESSION DE LECTURE
            ========================================= */
-        const stepItems = document.querySelectorAll('.step-item');
-        const progressLine = document.getElementById('timelineProgress');
-        const detailBox = document.getElementById('timelineDetail');
+        const scrollProgress = document.getElementById('scrollProgress');
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+            scrollProgress.style.width = progress + '%';
+        });
 
-        const stepContents = [
-            {
-                icon: 'fa-feather-alt',
-                title: 'Origines · Sensibilité littéraire :',
-                desc: "le goût de l'analyse, de la rédaction structurée et de la compréhension fine des idées."
-            },
-            {
-                icon: 'fa-heartbeat',
-                title: 'Lycée · Défi médecine :',
-                desc: "l'apprentissage de la rigueur scientifique, d'une méthode de travail exigeante et de la persévérance."
-            },
-            {
-                icon: 'fa-chart-pie',
-                title: 'Parcoursup · Choix Science des données :',
-                desc: "l'alliance idéale entre raisonnement statistique, programmation et valorisation de l'information."
-            },
-            {
-                icon: 'fa-graduation-cap',
-                title: '3e année · Ambition Master :',
-                desc: "consolider mes compétences en data science et poursuivre vers un Master spécialisé."
-            }
-        ];
+        /* =========================================
+           3. FRISE CHRONOLOGIQUE DYNAMIQUE
+           ========================================= */
+        const nodes = document.querySelectorAll('.tl-node');
+        const fill = document.getElementById('timelineFill');
+        let currentStep = 0;
 
-        function activateStep(index) {
-            stepItems.forEach((item, idx) => {
-                item.classList.toggle('active', idx <= index);
+        function updateTimeline(index) {
+            currentStep = index;
+            nodes.forEach((node, i) => {
+                node.classList.toggle('active', i <= index);
             });
-            const percent = (index / (stepItems.length - 1)) * 76; // 76% correspond à l'écart 12% -> 88%
-            progressLine.style.width = percent + '%';
-
-            const current = stepContents[index];
-            detailBox.innerHTML = `<i class="fas ${current.icon}"></i><p><strong>${current.title}</strong> ${current.desc}</p>`;
+            const widthPercent = (index / (nodes.length - 1)) * 75;
+            fill.style.width = widthPercent + '%';
         }
 
-        stepItems.forEach((item, index) => {
-            item.addEventListener('click', () => activateStep(index));
-            item.addEventListener('mouseenter', () => activateStep(index));
+        nodes.forEach((node, idx) => {
+            node.addEventListener('click', () => updateTimeline(idx));
+            node.addEventListener('mouseenter', () => updateTimeline(idx));
         });
 
-        // Animation initiale jusqu'à la 3e année (étape 4)
-        setTimeout(() => activateStep(3), 450);
+        document.getElementById('prevStep').addEventListener('click', () => {
+            updateTimeline(currentStep > 0 ? currentStep - 1 : nodes.length - 1);
+        });
+
+        document.getElementById('nextStep').addEventListener('click', () => {
+            updateTimeline(currentStep < nodes.length - 1 ? currentStep + 1 : 0);
+        });
+
+        setTimeout(() => updateTimeline(3), 400);
 
         /* =========================================
-           3. CONSTELLATIONS INTERACTIVES EN ARRIÈRE-PLAN
+           4. CONSTELLATIONS INTERACTIVES
            ========================================= */
         const canvas = document.getElementById('constellation-canvas');
         const ctx = canvas.getContext('2d');
-        let particles = [];
-        let mouse = { x: null, y: null, radius: 140 };
+        let stars = [];
+        let pointer = { x: null, y: null, radius: 140 };
 
         function resizeCanvas() {
             canvas.width = window.innerWidth;
@@ -931,24 +976,24 @@
         resizeCanvas();
 
         window.addEventListener('mousemove', (e) => {
-            mouse.x = e.clientX;
-            mouse.y = e.clientY;
+            pointer.x = e.clientX;
+            pointer.y = e.clientY;
         });
 
         window.addEventListener('mouseout', () => {
-            mouse.x = null;
-            mouse.y = null;
+            pointer.x = null;
+            pointer.y = null;
         });
 
-        class StarParticle {
+        class Star {
             constructor() {
                 this.x = Math.random() * canvas.width;
                 this.y = Math.random() * canvas.height;
-                this.vx = (Math.random() - 0.5) * 0.45;
-                this.vy = (Math.random() - 0.5) * 0.45;
-                this.size = Math.random() * 2.2 + 1.1;
+                this.vx = (Math.random() - 0.5) * 0.42;
+                this.vy = (Math.random() - 0.5) * 0.42;
+                this.r = Math.random() * 2.1 + 1;
             }
-            update() {
+            move() {
                 this.x += this.vx;
                 this.y += this.vy;
                 if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
@@ -956,68 +1001,60 @@
             }
             draw(color) {
                 ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
                 ctx.fillStyle = color;
                 ctx.fill();
             }
         }
 
-        function initConstellation() {
-            particles = [];
+        function createStars() {
+            stars = [];
             const count = Math.min(75, Math.floor((canvas.width * canvas.height) / 16000));
-            for (let i = 0; i < count; i++) {
-                particles.push(new StarParticle());
-            }
+            for (let i = 0; i < count; i++) stars.push(new Star());
         }
 
-        function animateConstellation() {
+        function drawConstellations() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             const styles = getComputedStyle(document.documentElement);
-            const pColor = styles.getPropertyValue('--particle-color').trim();
-            const lColor = styles.getPropertyValue('--line-color').trim();
+            const starColor = styles.getPropertyValue('--star-color').trim();
+            const lineColor = styles.getPropertyValue('--star-line').trim();
 
-            for (let i = 0; i < particles.length; i++) {
-                particles[i].update();
-                particles[i].draw(pColor);
+            for (let i = 0; i < stars.length; i++) {
+                stars[i].move();
+                stars[i].draw(starColor);
 
-                // Relier les étoiles proches entre elles
-                for (let j = i + 1; j < particles.length; j++) {
-                    const dx = particles[i].x - particles[j].x;
-                    const dy = particles[i].y - particles[j].y;
-                    const dist = Math.hypot(dx, dy);
+                for (let j = i + 1; j < stars.length; j++) {
+                    const dist = Math.hypot(stars[i].x - stars[j].x, stars[i].y - stars[j].y);
                     if (dist < 130) {
                         ctx.beginPath();
-                        ctx.strokeStyle = lColor;
+                        ctx.strokeStyle = lineColor;
                         ctx.lineWidth = 1 - dist / 130;
-                        ctx.moveTo(particles[i].x, particles[i].y);
-                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.moveTo(stars[i].x, stars[i].y);
+                        ctx.lineTo(stars[j].x, stars[j].y);
                         ctx.stroke();
                     }
                 }
 
-                // Relier les étoiles au curseur de la souris
-                if (mouse.x !== null && mouse.y !== null) {
-                    const dxm = particles[i].x - mouse.x;
-                    const dym = particles[i].y - mouse.y;
-                    const distM = Math.hypot(dxm, dym);
-                    if (distM < mouse.radius) {
+                if (pointer.x !== null && pointer.y !== null) {
+                    const dMouse = Math.hypot(stars[i].x - pointer.x, stars[i].y - pointer.y);
+                    if (dMouse < pointer.radius) {
                         ctx.beginPath();
-                        ctx.strokeStyle = pColor;
-                        ctx.lineWidth = 1.1 * (1 - distM / mouse.radius);
-                        ctx.moveTo(particles[i].x, particles[i].y);
-                        ctx.lineTo(mouse.x, mouse.y);
+                        ctx.strokeStyle = starColor;
+                        ctx.lineWidth = 1.1 * (1 - dMouse / pointer.radius);
+                        ctx.moveTo(stars[i].x, stars[i].y);
+                        ctx.lineTo(pointer.x, pointer.y);
                         ctx.stroke();
                     }
                 }
             }
-            requestAnimationFrame(animateConstellation);
+            requestAnimationFrame(drawConstellations);
         }
 
-        initConstellation();
-        animateConstellation();
+        createStars();
+        drawConstellations();
 
         /* =========================================
-           4. VISIONNEUSE PHOTO (LIGHTBOX)
+           5. LIGHTBOX ZOOM PHOTO
            ========================================= */
         const lightbox = document.getElementById('lightbox');
         const lightboxImg = document.getElementById('lightboxImg');
