@@ -199,7 +199,7 @@
             left: 50%;
             transform: translateX(-50%);
             z-index: 100;
-            width: min(92%, 820px);
+            width: min(92%, 940px);
         }
 
         .nav {
@@ -222,7 +222,7 @@
             align-items: center;
             justify-content: space-between;
             width: 100%;
-            gap: 8px;
+            gap: 6px;
         }
 
         .nav-pill {
@@ -248,21 +248,21 @@
             background: transparent;
             color: var(--text);
             font-family: 'Poppins', sans-serif;
-            font-size: 15.5px;
+            font-size: 15px;
             font-weight: 500;
-            padding: 13px 18px;
+            padding: 13px 14px;
             border-radius: 999px;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
-            gap: 10px;
+            gap: 9px;
             white-space: nowrap;
             transition: transform 0.25s ease;
         }
 
         .nav-item i {
             color: var(--rose);
-            font-size: 15px;
+            font-size: 14.5px;
             transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
@@ -523,9 +523,12 @@
             to { transform: rotate(360deg); }
         }
 
-        @media (max-width: 900px) {
+        @media (max-width: 1020px) {
             .nav-header { left: 14px; transform: none; width: calc(100% - 108px); }
             .theme-switch-wrapper { top: 15px; right: 14px; }
+        }
+
+        @media (max-width: 900px) {
             .editorial-stage { flex-direction: column-reverse; }
             .photo-wrapper { margin-left: 0; margin-bottom: -36px; }
             .photo { width: 225px; height: 275px; }
@@ -534,7 +537,7 @@
             .line { margin: 14px auto 18px; }
         }
 
-        @media (max-width: 620px) {
+        @media (max-width: 720px) {
             .nav-item span { display: none; }
             .nav-item { padding: 10px 6px; font-size: 15px; }
         }
@@ -567,6 +570,9 @@
                 </button>
                 <button class="nav-item" onclick="smoothNavigate('projets.html', 'right', this)">
                     <i class="fas fa-chart-bar"></i><span>Projets</span>
+                </button>
+                <button class="nav-item" onclick="smoothNavigate('alternance.html', 'right', this)">
+                    <i class="fas fa-briefcase"></i><span>Alternance</span>
                 </button>
                 <button class="nav-item" onclick="smoothNavigate('bilan.html', 'right', this)">
                     <i class="fas fa-book"></i><span>Bilan</span>
