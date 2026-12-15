@@ -1,865 +1,1498 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mes Projets | Clara Decros</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clara Decros | Projets</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+    <style>
+        /* =========================================================
+           TRANSITION NATIVE ENTRE PAGES (CHROME / EDGE / SAFARI)
+           ========================================================= */
+        @view-transition {
+            navigation: auto;
+        }
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght=300;400;600&family=Playfair+Display:wght=600;700&display=swap" rel="stylesheet">
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+        ::view-transition-old(root),
+        ::view-transition-new(root) {
+            animation-duration: 0.65s;
+            animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+        }
 
-<style>
-:root {
-    --bg: #f8f6f4;
-    --rose: #d4a3a3;
-    --rose-soft: #e7c8c8;
-    --text: #2f2f2f;
-    --card-bg: rgba(255,255,255,0.6);
-}
+        .nav-header,
+        .theme-switch-wrapper {
+            view-transition-name: persistent-ui;
+        }
 
-body {
-    margin: 0;
-    font-family: 'Poppins', sans-serif;
-    background: linear-gradient(120deg, #f8f6f4, #f1ebe5);
-    color: var(--text);
-    min-height: 100vh;
-}
+        ::view-transition-old(persistent-ui),
+        ::view-transition-new(persistent-ui) {
+            animation: none;
+        }
 
-/* Background animé */
-body::before {
-    content: "";
-    position: fixed;
-    width: 200%; height: 200%;
-    background: radial-gradient(circle at 30% 30%, #e7c8c8 0%, transparent 40%),
-                radial-gradient(circle at 70% 60%, #d4a3a3 0%, transparent 40%);
-    animation: moveBg 12s infinite alternate ease-in-out;
-    z-index: -1;
-}
+        :root {
+            --bg: #f8f6f4;
+            --bg-end: #f1ebe5;
+            --beige: #e8dfd8;
+            --rose: #d4a3a3;
+            --rose-soft: #e7c8c8;
+            --text: #2f2f2f;
+            --white: #ffffff;
+            --nav-bg: rgba(255, 255, 255, 0.82);
+            --nav-border: rgba(255, 255, 255, 0.95);
+            --card-bg: rgba(255, 255, 255, 0.72);
+            --card-strong: rgba(255, 255, 255, 0.88);
+            --card-border: rgba(255, 255, 255, 0.94);
+            --pill-bg: linear-gradient(135deg, var(--rose-soft), rgba(232, 223, 216, 0.85));
+            --pill-border: rgba(212, 163, 163, 0.45);
+            --shadow-color: rgba(47, 47, 47, 0.08);
+            --glow-color: rgba(212, 163, 163, 0.24);
+            --radial-1: #e7c8c8;
+            --radial-2: #d4a3a3;
+            --radial-3: #e8dfd8;
+        }
 
-@keyframes moveBg {
-    0% {transform: translate(0,0);}
-    100% {transform: translate(-10%, -10%);}
-}
+        body.dark-mode {
+            --bg: #14101d;
+            --bg-end: #1c1629;
+            --beige: #2c233f;
+            --rose: #a882dd;
+            --rose-soft: #6c4d9c;
+            --text: #f3effa;
+            --white: #241d35;
+            --nav-bg: rgba(29, 23, 44, 0.78);
+            --nav-border: rgba(168, 130, 221, 0.28);
+            --card-bg: rgba(28, 22, 42, 0.74);
+            --card-strong: rgba(36, 28, 54, 0.92);
+            --card-border: rgba(168, 130, 221, 0.26);
+            --pill-bg: linear-gradient(135deg, rgba(168, 130, 221, 0.34), rgba(108, 77, 156, 0.42));
+            --pill-border: rgba(196, 167, 240, 0.42);
+            --shadow-color: rgba(6, 4, 12, 0.45);
+            --glow-color: rgba(142, 98, 209, 0.28);
+            --radial-1: rgba(114, 72, 179, 0.42);
+            --radial-2: rgba(154, 108, 219, 0.32);
+            --radial-3: rgba(74, 48, 122, 0.45);
+        }
 
-/* NAVBAR */
-.nav {
-    position: fixed;
-    top: 0;
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    padding: 15px 0;
-    backdrop-filter: blur(8px);
-    background: rgba(255,255,255,0.7);
-    z-index: 100;
-}
+        * { box-sizing: border-box; }
 
-.nav-links {
-    display: flex;
-    gap: 30px;
-}
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(120deg, var(--bg), var(--bg-end));
+            color: var(--text);
+            overflow-x: hidden;
+            transition: background 0.55s ease, color 0.45s ease;
+        }
 
-.nav-item {
-    border: none;
-    background: none;
-    color: var(--text);
-    font-size: 14px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    position: relative;
-}
+        /* Barre de progression de lecture en haut */
+        .reading-progress-track {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            z-index: 200;
+            background: transparent;
+            pointer-events: none;
+        }
 
-.nav-item i {
-    color: var(--rose);
-}
+        .reading-progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--rose), var(--rose-soft), var(--rose));
+            box-shadow: 0 0 12px var(--glow-color);
+            transition: width 0.08s linear;
+        }
 
-.nav-item.active::after {
-    content: "";
-    position: absolute;
-    width: 100%;
-    height: 2px;
-    bottom: -5px;
-    left: 0;
-    background: var(--rose);
-}
+        body::before {
+            content: "";
+            position: fixed;
+            inset: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 30%, var(--radial-1) 0%, transparent 40%),
+                        radial-gradient(circle at 70% 60%, var(--radial-2) 0%, transparent 40%),
+                        radial-gradient(circle at 50% 80%, var(--radial-3) 0%, transparent 40%);
+            animation: moveBg 12s infinite alternate ease-in-out;
+            z-index: 0;
+            pointer-events: none;
+            transition: background 0.6s ease;
+        }
 
-/* CONTAINER */
-.container {
-    max-width: 1100px;
-    margin: 140px auto 60px;
-    padding: 0 20px;
-    position: relative;
-    z-index: 10;
-}
+        @keyframes moveBg {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-10%, -10%); }
+        }
 
-h1 {
-    text-align: left;
-    font-family: 'Playfair Display', serif;
-    font-size: 2.8rem;
-    margin-bottom: 10px;
-}
+        #constellation-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
 
-h1 span {
-    color: var(--rose);
-}
+        .page-transition-veil {
+            position: fixed;
+            inset: 0;
+            z-index: 90;
+            pointer-events: none;
+            opacity: 0;
+            background: radial-gradient(circle at center, transparent 30%, var(--bg) 100%);
+            transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
 
-.line-left {
-    width: 60px;
-    height: 4px;
-    background: var(--rose);
-    margin: 10px 0 30px 0;
-    border-radius: 2px;
-}
+        body.is-leaving .page-transition-veil {
+            opacity: 0.65;
+        }
 
-/* FILTRES BUT */
-.filter-container {
-    display: flex !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    gap: 15px;
-    margin: 30px 0 40px 0;
-    position: relative;
-    z-index: 20;
-    flex-wrap: wrap;
-}
+        /* Curseur Soleil / Lune */
+        .theme-switch-wrapper {
+            position: fixed;
+            top: 26px;
+            right: 28px;
+            z-index: 120;
+        }
 
-.btn-filter {
-    padding: 10px 25px;
-    font-family: 'Poppins', sans-serif;
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--text);
-    background-color: #ffffff;
-    border: 2px solid var(--rose-soft);
-    border-radius: 30px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.03);
-}
+        .theme-switch {
+            position: relative;
+            width: 82px;
+            height: 42px;
+            border-radius: 999px;
+            border: 1px solid var(--nav-border);
+            background: var(--nav-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 12px 28px -8px var(--shadow-color), 0 4px 14px var(--glow-color);
+            cursor: pointer;
+            padding: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: transform 0.25s ease;
+        }
 
-.btn-filter:hover {
-    background-color: var(--rose-soft);
-    transform: translateY(-2px);
-}
+        .theme-switch:hover { transform: translateY(-2px); }
 
-.btn-filter.active {
-    background-color: var(--rose) !important;
-    border-color: var(--rose) !important;
-    color: white !important;
-    box-shadow: 0 5px 15px rgba(212, 163, 163, 0.4);
-}
+        .theme-switch .icon-sun,
+        .theme-switch .icon-moon {
+            position: relative;
+            z-index: 2;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            transition: all 0.35s ease;
+        }
 
-/* GRID */
-.projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 30px;
-}
+        .theme-switch .icon-sun { color: #ffffff; }
+        .theme-switch .icon-moon { color: var(--rose); opacity: 0.72; }
+        body.dark-mode .theme-switch .icon-sun { color: var(--rose); opacity: 0.7; }
+        body.dark-mode .theme-switch .icon-moon { color: #ffffff; opacity: 1; }
 
-/* CARTES STYLE */
-.project-card {
-    background: var(--card-bg);
-    backdrop-filter: blur(15px);
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
-    border: 1px solid rgba(255,255,255,0.3);
-    transition: all 0.4s ease;
-    display: flex;
-    flex-direction: column;
-    text-decoration: none;
-    color: inherit;
-    cursor: pointer;
-}
+        .theme-thumb {
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--rose), var(--rose-soft));
+            transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 1;
+        }
 
-.project-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
-}
+        body.dark-mode .theme-thumb {
+            transform: translateX(40px);
+            background: linear-gradient(135deg, #9d72dc, #6c48a8);
+        }
 
-/* Classe pour griser les cartes */
-.project-card.muted {
-    opacity: 0.2;
-    filter: grayscale(90%);
-    transform: scale(0.96);
-    pointer-events: none;
-}
+        /* Bandeau de navigation */
+        .nav-header {
+            position: fixed;
+            top: 22px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            width: min(92%, 940px);
+        }
 
-.card-image {
-    width: 100%;
-    height: 180px;
-    background: #e0e0e0;
-    object-fit: cover;
-}
+        .nav {
+            position: relative;
+            display: flex;
+            align-items: center;
+            width: 100%;
+            padding: 12px 18px;
+            border-radius: 999px;
+            background: var(--nav-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--nav-border);
+            box-shadow: 0 18px 40px -12px var(--shadow-color), 0 4px 16px var(--glow-color);
+        }
 
-.card-content {
-    padding: 25px;
-    display: flex;
-    flex-direction: column;
-    flex-grow: 1;
-}
+        .nav-links {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            gap: 6px;
+        }
 
-.project-card h2 {
-    font-size: 1.3rem;
-    margin: 0 0 12px 0;
-    font-family: 'Poppins', sans-serif;
-    font-weight: 600;
-}
+        .nav-pill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            border-radius: 999px;
+            background: var(--pill-bg);
+            border: 1px solid var(--pill-border);
+            box-shadow: 0 6px 16px var(--glow-color);
+            transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1), width 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
+            z-index: 0;
+        }
 
-.project-card p {
-    font-size: 0.95rem;
-    line-height: 1.5;
-    color: #555;
-    margin-bottom: 25px;
-    flex-grow: 1;
-}
+        .nav-item {
+            position: relative;
+            z-index: 1;
+            flex: 1;
+            justify-content: center;
+            border: none;
+            background: transparent;
+            color: var(--text);
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            font-weight: 500;
+            padding: 13px 14px;
+            border-radius: 999px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            white-space: nowrap;
+            transition: transform 0.25s ease;
+        }
 
-/* TAGS */
-.tags {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-}
+        .nav-item i {
+            color: var(--rose);
+            font-size: 14.5px;
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
 
-.tag {
-    background: var(--rose-soft);
-    color: var(--text);
-    padding: 6px 14px;
-    border-radius: 20px;
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-transform: uppercase;
-}
+        .nav-item:hover i {
+            transform: scale(1.16) rotate(-5deg);
+        }
 
-/* MODALES */
-.modal {
-    display: none;
-    position: fixed;
-    z-index: 1000;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(47, 47, 47, 0.4);
-    backdrop-filter: blur(8px);
-    justify-content: center;
-    align-items: center;
-}
+        .nav-item.active { font-weight: 600; }
 
-.modal-content {
-    background-color: #fffaf8;
-    color: var(--text);
-    padding: 40px;
-    border-radius: 25px;
-    max-width: 900px;
-    width: 90%;
-    max-height: 85vh;
-    overflow-y: auto;
-    position: relative;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
-    border: 1px solid var(--rose-soft);
-}
+        /* =========================================================
+           CONTENU PROJETS & TRANSITIONS EN CASCADE
+           ========================================================= */
+        .projets-main {
+            position: relative;
+            z-index: 2;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 128px 6vw 72px;
+            will-change: transform, opacity, filter;
+        }
 
-.close-modal {
-    position: absolute;
-    top: 20px;
-    right: 30px;
-    font-size: 35px;
-    cursor: pointer;
-    color: var(--rose);
-}
+        .projets-wrapper {
+            width: 100%;
+            max-width: 1120px;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
 
-.modal-title {
-    color: var(--rose);
-    font-family: 'Playfair Display', serif;
-    font-size: 2.2rem;
-    margin-bottom: 20px;
-}
+        /* Transitions de page */
+        body.enter-from-right .anim-block {
+            animation: slideInRight 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+        body.enter-from-left .anim-block {
+            animation: slideInLeft 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+        body.enter-default .anim-block {
+            animation: softFadeUp 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+        .anim-delay-1 { animation-delay: 0.06s !important; }
+        .anim-delay-2 { animation-delay: 0.12s !important; }
 
-.modal-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 30px;
-    margin-top: 30px;
-}
+        body.leave-to-left .anim-block {
+            animation: slideOutRight 0.46s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        body.leave-to-right .anim-block {
+            animation: slideOutLeft 0.46s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
 
-.modal-section-title {
-    color: var(--text);
-    border-bottom: 2px solid var(--rose-soft);
-    padding-bottom: 10px;
-    margin-bottom: 15px;
-    font-weight: 600;
-}
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(95px) scale(0.98); filter: blur(5px); }
+            to { opacity: 1; transform: translateX(0) scale(1); filter: blur(0); }
+        }
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-95px) scale(0.98); filter: blur(5px); }
+            to { opacity: 1; transform: translateX(0) scale(1); filter: blur(0); }
+        }
+        @keyframes slideOutRight {
+            to { opacity: 0; transform: translateX(100px) scale(0.97); filter: blur(5px); }
+        }
+        @keyframes slideOutLeft {
+            to { opacity: 0; transform: translateX(-100px) scale(0.97); filter: blur(5px); }
+        }
+        @keyframes softFadeUp {
+            from { opacity: 0; transform: translateY(20px) scale(0.98); filter: blur(4px); }
+            to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+        }
 
-.modal-list {
-    list-style: disc;
-    padding-left: 20px;
-    line-height: 1.8;
-}
+        /* =========================================================
+           EN-TÊTE & FILTRES
+           ========================================================= */
+        .projets-header-card {
+            position: relative;
+            padding: 32px 40px;
+            border-radius: 30px;
+            background: var(--card-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--card-border);
+            box-shadow: 0 22px 48px -18px var(--shadow-color), 0 6px 20px var(--glow-color);
+        }
 
-.defis-section {
-    margin-top: 30px;
-    border-top: 2px solid var(--rose-soft);
-    padding-top: 20px;
-}
+        .projets-header-card::before {
+            content: "";
+            position: absolute;
+            top: 28px;
+            bottom: 28px;
+            left: 0;
+            width: 4px;
+            border-radius: 0 4px 4px 0;
+            background: linear-gradient(180deg, var(--rose), var(--rose-soft), var(--beige));
+        }
 
-.btn-telecharger {
-    display: inline-block;
-    margin-top: 30px;
-    padding: 12px 25px;
-    background: var(--text);
-    color: white;
-    text-decoration: none;
-    border-radius: 10px;
-    font-weight: 600;
-    transition: 0.3s;
-}
+        .header-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
 
-.btn-telecharger:hover { background: var(--rose); }
+        .projets-header-card h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.9rem, 3vw, 2.45rem);
+            font-weight: 700;
+            margin: 0;
+            line-height: 1.15;
+        }
 
-@media(max-width:768px){
-    .nav-item span { display:none; }
-    h1 { text-align: center; }
-    .line-left { margin: 10px auto 30px auto; }
-    .filter-container { justify-content: center; }
-    .modal-grid { grid-template-columns: 1fr; }
-}
-</style>
+        .projets-header-card h1 span {
+            color: var(--rose);
+            font-style: italic;
+            font-weight: 600;
+        }
+
+        .badge-but {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            border-radius: 999px;
+            background: var(--pill-bg);
+            border: 1px solid var(--pill-border);
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .badge-but i {
+            color: var(--rose);
+        }
+
+        .projets-header-card p {
+            margin: 0 0 22px;
+            font-size: 0.94rem;
+            line-height: 1.7;
+            opacity: 0.9;
+        }
+
+        .filter-container {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-filter {
+            padding: 10px 22px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--text);
+            background: var(--card-strong);
+            border: 1px solid var(--pill-border);
+            border-radius: 999px;
+            cursor: pointer;
+            transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+            box-shadow: 0 6px 16px -6px var(--shadow-color);
+        }
+
+        .btn-filter:hover {
+            transform: translateY(-2px);
+            border-color: var(--rose);
+        }
+
+        .btn-filter.active {
+            background: linear-gradient(135deg, var(--rose), var(--rose-soft));
+            border-color: var(--rose);
+            color: #ffffff;
+            box-shadow: 0 8px 20px -4px var(--glow-color);
+        }
+
+        /* =========================================================
+           GRILLE DE PROJETS
+           ========================================================= */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-radius: 26px;
+            overflow: hidden;
+            box-shadow: 0 20px 44px -18px var(--shadow-color), 0 6px 18px var(--glow-color);
+            border: 1px solid var(--card-border);
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease, opacity 0.35s ease, filter 0.35s ease;
+            display: flex;
+            flex-direction: column;
+            color: inherit;
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--rose);
+            box-shadow: 0 26px 52px -18px var(--shadow-color), 0 8px 24px var(--glow-color);
+        }
+
+        .project-card.muted {
+            opacity: 0.22;
+            filter: grayscale(85%);
+            transform: scale(0.97);
+            pointer-events: none;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 185px;
+            background: var(--card-strong);
+            object-fit: cover;
+            display: block;
+            border-bottom: 1px solid var(--pill-border);
+        }
+
+        .card-content {
+            padding: 24px 26px 26px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .project-card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.28rem;
+            margin: 0 0 10px;
+            line-height: 1.25;
+        }
+
+        .project-card p {
+            font-size: 0.89rem;
+            line-height: 1.62;
+            opacity: 0.88;
+            margin: 0 0 20px;
+            flex-grow: 1;
+        }
+
+        .tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: var(--pill-bg);
+            border: 1px solid var(--pill-border);
+            color: var(--text);
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        /* =========================================================
+           MODALES
+           ========================================================= */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            inset: 0;
+            background-color: rgba(20, 16, 29, 0.58);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: var(--card-strong);
+            color: var(--text);
+            padding: 36px 40px;
+            border-radius: 28px;
+            max-width: 880px;
+            width: 100%;
+            max-height: 86vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
+            border: 1px solid var(--card-border);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 18px;
+            right: 24px;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid var(--pill-border);
+            background: var(--pill-bg);
+            font-size: 24px;
+            line-height: 1;
+            cursor: pointer;
+            color: var(--rose);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.25s ease;
+        }
+
+        .close-modal:hover {
+            transform: rotate(90deg);
+        }
+
+        .modal-title {
+            color: var(--rose);
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.6rem, 2.6vw, 2.15rem);
+            margin: 0 36px 14px 0;
+        }
+
+        .modal-content > p {
+            margin: 0;
+            font-size: 0.94rem;
+            line-height: 1.7;
+            opacity: 0.92;
+        }
+
+        .modal-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            margin-top: 26px;
+        }
+
+        .modal-section-title {
+            color: var(--text);
+            border-bottom: 2px solid var(--pill-border);
+            padding-bottom: 8px;
+            margin: 0 0 14px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .modal-list {
+            list-style: disc;
+            padding-left: 20px;
+            margin: 0;
+            line-height: 1.75;
+            font-size: 0.9rem;
+        }
+
+        .btn-telecharger {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 26px;
+            padding: 11px 22px;
+            background: linear-gradient(135deg, var(--rose), var(--rose-soft));
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 999px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            box-shadow: 0 8px 20px -4px var(--glow-color);
+            transition: transform 0.25s ease;
+        }
+
+        .btn-telecharger:hover {
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 1020px) {
+            .nav-header { left: 14px; transform: none; width: calc(100% - 108px); }
+            .theme-switch-wrapper { top: 15px; right: 14px; }
+        }
+
+        @media (max-width: 900px) {
+            .projets-main { padding: 105px 18px 50px; }
+            .projets-header-card { padding: 26px 22px; }
+            .modal-content { padding: 28px 22px; }
+            .modal-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 720px) {
+            .nav-item span { display: none; }
+            .nav-item { padding: 10px 6px; font-size: 15px; }
+        }
+    </style>
 </head>
-
 <body>
 
-<nav class="nav">
-    <div class="nav-links">
-        <button class="nav-item" onclick="location.href='index.html'"><i class="fas fa-home"></i><span>Accueil</span></button>
-        <button class="nav-item" onclick="location.href='infos.html'"><i class="fas fa-user"></i><span>Profil</span></button>
-        <button class="nav-item active" onclick="location.href='projets.html'"><i class="fas fa-chart-bar"></i><span>Projets</span></button>
-        <button class="nav-item" onclick="location.href='bilan.html'"><i class="fas fa-book"></i><span>Bilan</span></button>
-        <button class="nav-item" onclick="location.href='contact.html'"><i class="fas fa-phone"></i><span>Contact</span></button>
-    </div>
-</nav>
-
-<div class="container">
-    <h1>Mes <span>Projets</span></h1>
-    <div class="line-left"></div>
-
-    <!-- ZONE DES BOUTONS DE FILTRE -->
-    <div class="filter-container">
-        <button class="btn-filter active" onclick="filtrerProjets('tous', this)">Tous les projets</button>
-        <button class="btn-filter" onclick="filtrerProjets(1, this)">BUT 1</button>
-        <button class="btn-filter" onclick="filtrerProjets(2, this)">BUT 2</button>
+    <!-- Barre de progression de lecture -->
+    <div class="reading-progress-track" aria-hidden="true">
+        <div class="reading-progress-bar" id="readingProgressBar"></div>
     </div>
 
-    <div class="projects-grid">
+    <canvas id="constellation-canvas" aria-hidden="true"></canvas>
+    <div class="page-transition-veil" aria-hidden="true"></div>
 
-        <!-- Projet 1 -> BUT 2 -->
-        <div class="project-card" data-but="2" onclick="ouvrirModale('modal1')">
-            <img src="Projet1.PNG" alt="Site Web Portfolio" class="card-image">
-            <div class="card-content">
-                <h2>Site Web Portfolio</h2>
-                <p>Développement d'un portfolio personnel avec HTML, CSS et JS.</p>
-                <div class="tags">
-                    <span class="tag">Programmation WEB</span>
+    <!-- Curseur Soleil / Lune -->
+    <div class="theme-switch-wrapper">
+        <button class="theme-switch" id="themeSwitch" type="button" title="Mode clair / Mode sombre">
+            <span class="theme-thumb"></span>
+            <span class="icon-sun"><i class="fas fa-sun"></i></span>
+            <span class="icon-moon"><i class="fas fa-moon"></i></span>
+        </button>
+    </div>
+
+    <!-- Bandeau de navigation -->
+    <header class="nav-header">
+        <nav class="nav">
+            <div class="nav-links" id="navLinks">
+                <div class="nav-pill" id="navPill"></div>
+                <button class="nav-item" onclick="smoothNavigate('index.html', 'left', this)">
+                    <i class="fas fa-home"></i><span>Accueil</span>
+                </button>
+                <button class="nav-item" onclick="smoothNavigate('profil.html', 'left', this)">
+                    <i class="fas fa-user"></i><span>Profil</span>
+                </button>
+                <button class="nav-item active" data-active="true" onclick="smoothNavigate('projets.html', 'stay', this)">
+                    <i class="fas fa-chart-bar"></i><span>Projets</span>
+                </button>
+                <button class="nav-item" onclick="smoothNavigate('alternance.html', 'right', this)">
+                    <i class="fas fa-briefcase"></i><span>Alternance</span>
+                </button>
+                <button class="nav-item" onclick="smoothNavigate('bilan.html', 'right', this)">
+                    <i class="fas fa-book"></i><span>Bilan</span>
+                </button>
+                <button class="nav-item" onclick="smoothNavigate('contact.html', 'right', this)">
+                    <i class="fas fa-phone"></i><span>Contact</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Contenu principal -->
+    <main class="projets-main">
+        <div class="projets-wrapper">
+
+            <section class="projets-header-card anim-block">
+                <div class="header-top-row">
+                    <h1>Mes <span>Projets</span></h1>
+                    <span class="badge-but"><i class="fas fa-database"></i> BUT Science des données · Université de Poitiers</span>
+                </div>
+                <p>
+                    Retrouvez ici mes projets réalisés en BUT Science des données : analyse de données, modélisation statistique, décisionnel, dataviz et programmation. Cliquez sur une carte pour consulter le détail technique ou télécharger les livrables.
+                </p>
+
+                <!-- ZONE DES BOUTONS DE FILTRE -->
+                <div class="filter-container">
+                    <button class="btn-filter active" onclick="filtrerProjets('tous', this)">Tous les projets</button>
+                    <button class="btn-filter" onclick="filtrerProjets(1, this)">BUT 1</button>
+                    <button class="btn-filter" onclick="filtrerProjets(2, this)">BUT 2</button>
+                </div>
+            </section>
+
+            <section class="projects-grid anim-block anim-delay-1">
+
+                <!-- Projet 1 -> BUT 2 -->
+                <div class="project-card" data-but="2" onclick="ouvrirModale('modal1')">
+                    <img src="Projet1.PNG" alt="Site Web Portfolio" class="card-image">
+                    <div class="card-content">
+                        <h2>Site Web Portfolio</h2>
+                        <p>Développement d'un portfolio personnel avec HTML, CSS et JS.</p>
+                        <div class="tags">
+                            <span class="tag">Programmation WEB</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projet 2 -> BUT 1 -->
+                <div class="project-card" data-but="1" onclick="ouvrirModale('modal2')">
+                    <img src="Projet2.PNG" alt="Indicateurs de performance" class="card-image">
+                    <div class="card-content">
+                        <h2>Indicateurs de performance</h2>
+                        <p>Créer un tableau de bord de graphiques et d'indicateurs pour "Fleury Michon".</p>
+                        <div class="tags">
+                            <span class="tag">Analyse</span>
+                            <span class="tag">Graphiques</span>
+                            <span class="tag">Excel</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projet 3 -> BUT 2 -->
+                <div class="project-card" data-but="2" onclick="ouvrirModale('modal3')">
+                    <img src="Projet3.PNG" alt="Reporting Power BI" class="card-image">
+                    <div class="card-content">
+                        <h2>Reporting Décisionnel Power BI</h2>
+                        <p>Traitement de données brutes et création de 20 indicateurs de pilotage stratégiques.</p>
+                        <div class="tags">
+                            <span class="tag">Programmation</span>
+                            <span class="tag">Tableaux de bord</span>
+                            <span class="tag">Talend</span>
+                            <span class="tag">Power BI</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projet 4 -> BUT 2 -->
+                <div class="project-card" data-but="2" onclick="ouvrirModale('modal4')">
+                    <img src="Projet4.PNG" alt="SAE 4.02 Pauvreté" class="card-image">
+                    <div class="card-content">
+                        <h2>Reporting d'analyse multivariée</h2>
+                        <p>Outil visuel pour le suivi de la pauvreté en France (INSEE), incluant des analyses ACP et du Clustering.</p>
+                        <div class="tags">
+                            <span class="tag">R Shiny</span>
+                            <span class="tag">Statistiques</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projet 5 -> BUT 1 -->
+                <div class="project-card" data-but="1" onclick="ouvrirModale('modal5')">
+                    <img src="Projet5.png" alt="Application Excel VBA de suivi scolaire" class="card-image">
+                    <div class="card-content">
+                        <h2>Application interactive Excel VBA</h2>
+                        <p>Création d'une application de saisie de notes, suivi des moyennes de SD et analyse comparative des semestres.</p>
+                        <div class="tags">
+                            <span class="tag">Excel</span>
+                            <span class="tag">VBA</span>
+                            <span class="tag">Automatisation</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projet 6 -> BUT 2 -->
+                <div class="project-card" data-but="2" onclick="ouvrirModale('modal6')">
+                    <img src="Projet6.PNG" alt="Projet 6" class="card-image">
+                    <div class="card-content">
+                        <h2>Analyse géographique des Mcdo en France</h2>
+                        <p>Cartographie thématique et analyse décisionnelle des points de vente McDonald’s : vers une compréhension spatiale du maillage territorial français.</p>
+                        <div class="tags">
+                            <span class="tag">QGIS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projet 7 -> BUT 1 -->
+                <div class="project-card" data-but="1" onclick="ouvrirModale('modal7')">
+                    <img src="Projet7.png" alt="Traitement de flux de données décisionnelles" class="card-image">
+                    <div class="card-content">
+                        <h2>Intégration et traitement de flux de données</h2>
+                        <p>Conception d'un programme de migration et transformation de flux de données pour répondre à des fins décisionnelles.</p>
+                        <div class="tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">Spyder</span>
+                            <span class="tag">Programmation</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projet 8 -> BUT 1 -->
+                <div class="project-card" data-but="1" onclick="ouvrirModale('modal8')">
+                    <img src="Projet8.PNG" alt="Concours Dataviz Écoles" class="card-image">
+                    <div class="card-content">
+                        <h2>Tableau de bord - Concours Dataviz</h2>
+                        <p>Étude de l'impact macro-géographique du lieu de vie sur le parcours d'insertion éducatif et professionnel des 15-29 ans.</p>
+                        <div class="tags">
+                            <span class="tag">Power BI</span>
+                            <span class="tag">Dataviz</span>
+                            <span class="tag">Insee</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projet 9 -> BUT 2 -->
+                <div class="project-card" data-but="2" onclick="ouvrirModale('modal9')">
+                    <img src="Projet9.PNG" alt="Modélisation et Prévisions Cours du Cuivre" class="card-image">
+                    <div class="card-content">
+                        <h2>Modélisation & Prévision des Séries Temporelles</h2>
+                        <p>Analyse statistique rigoureuse et prédiction mathématique du cours mondial moyen mensuel du cuivre sur 15 ans.</p>
+                        <div class="tags">
+                            <span class="tag">Excel</span>
+                            <span class="tag">Statistiques</span>
+                            <span class="tag">Séries Temporelles</span>
+                            <span class="tag">Prévisions</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projet 10 -> BUT 2 -->
+                <div class="project-card" data-but="2" onclick="ouvrirModale('modal10')">
+                    <img src="Projet10.PNG" alt="Prédiction d'une variable quantitative" class="card-image">
+                    <div class="card-content">
+                        <h2>Prédiction d'une variable quantitative</h2>
+                        <p>Modélisation et comparaison d'algorithmes de Machine Learning pour la prédiction de performance statistique.</p>
+                        <div class="tags">
+                            <span class="tag">Machine Learning</span>
+                            <span class="tag">R</span>
+                            <span class="tag">Statistiques</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projet 11 -> BUT 1 -->
+                <div class="project-card" data-but="1" onclick="ouvrirModale('modal11')">
+                    <img src="Photo11.PNG" alt="Analyse des dynamiques politiques" class="card-image">
+                    <div class="card-content">
+                        <h2>Analyse des déterminants sociopolitiques</h2>
+                        <p>Étude des corrélations entre le profil socio-économique d'une population régionale et ses comportements électoraux.</p>
+                        <div class="tags">
+                            <span class="tag">Excel</span>
+                            <span class="tag">Statistiques</span>
+                            <span class="tag">Analyse Politique</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projet 12 -> BUT 1 -->
+                <div class="project-card" data-but="1" onclick="ouvrirModale('modal12')">
+                    <img src="Photo12.PNG" alt="Étude des profils BTS agricoles" class="card-image">
+                    <div class="card-content">
+                        <h2>Profils et Insertion en BTS Agricole</h2>
+                        <p>Exploration statistique et dataviz des trajectoires étudiantes spécifiques aux filières agricoles en France.</p>
+                        <div class="tags">
+                            <span class="tag">R</span>
+                            <span class="tag">Dataviz</span>
+                            <span class="tag">Graphiques</span>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    <!-- SECTION MODALES ENTIÈREMENT RESTAURÉES -->
+    <div id="modal1" class="modal">
+        <div class="modal-content">
+            <button class="close-modal" type="button" onclick="fermerModale('modal1')" aria-label="Fermer">&times;</button>
+            <h2 class="modal-title">Site Web Portfolio</h2>
+            <p>Conception, architecture et développement d'un portfolio web responsive et moderne. Cet outil sert d'ancrage numérique pour valoriser mes compétences en science des données et centraliser l'ensemble de mes travaux universitaires.</p>
+            <div class="modal-grid">
+                <div>
+                    <h3 class="modal-section-title">Environnement Technique</h3>
+                    <ul class="modal-list">
+                        <li><strong>Structure :</strong> HTML5 sémantique pour l'accessibilité.</li>
+                        <li><strong>Mise en forme :</strong> CSS3 avancé avec variables globales, flexbox et grid layouts.</li>
+                        <li><strong>Dynamisme :</strong> JavaScript natif pour la gestion des événements et des modales.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="modal-section-title">Ingénierie et Ergonomie</h3>
+                    <ul class="modal-list">
+                        <li><strong>Responsive Design :</strong> Adaptabilité complète aux smartphones, tablettes et ordinateurs via media queries.</li>
+                        <li><strong>UI/UX Design :</strong> Arrière-plan dynamique calculé en temps réel, flous algorithmiques (backdrop-filter) et transitions fluides.</li>
+                    </ul>
                 </div>
             </div>
         </div>
+    </div>
 
-        <!-- Projet 2 -> BUT 1 -->
-        <div class="project-card" data-but="1" onclick="ouvrirModale('modal2')">
-            <img src="Projet2.PNG" alt="Indicateurs de performance" class="card-image">
-            <div class="card-content">
-                <h2>Indicateurs de performance</h2>
-                <p>Créer un tableau de bord de graphiques et d'indicateurs pour "Fleury Michon".</p>
-                <div class="tags">
-                    <span class="tag">Analyse</span>
-                    <span class="tag">Graphiques</span>
-                    <span class="tag">Excel</span>
+    <div id="modal2" class="modal">
+        <div class="modal-content">
+            <button class="close-modal" type="button" onclick="fermerModale('modal2')" aria-label="Fermer">&times;</button>
+            <h2 class="modal-title">Indicateurs de performance</h2>
+            <p>Analyse de la performance commerciale et opérationnelle pour le groupe agroalimentaire "Fleury Michon". Ce projet a consisté à restructurer des bases de données volumineuses pour en extraire des insights stratégiques exploitables.</p>
+            <div class="modal-grid">
+                <div>
+                    <h3 class="modal-section-title">Architecture des Données</h3>
+                    <ul class="modal-list">
+                        <li><strong>Nettoyage :</strong> Traitement des valeurs manquantes, dédoublonnage et harmonisation des données sous Microsoft Excel.</li>
+                        <li><strong>Modélisation :</strong> Mise en place de Tableaux Croisés Dynamiques (TCD) complexes reliant les lignes de produits, les marges et les secteurs géographiques.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="modal-section-title">Visualisation de Données</h3>
+                    <ul class="modal-list">
+                        <li><strong>Dashboarding :</strong> Création d'un tableau de bord décisionnel interactif intégrant des segments de filtrage par période et par gamme de produits.</li>
+                        <li><strong>Indicateurs clés (KPI) :</strong> Chiffre d'affaires consolidé, taux d'évolution des ventes, et taux de pénétration sectoriel.</li>
+                    </ul>
+                </div>
+            </div>
+            <a href="Fleury Michon.pdf" download="Fleury Michon.pdf" class="btn-telecharger"><i class="fas fa-download"></i> Télécharger le projet</a>
+        </div>
+    </div>
+
+    <div id="modal3" class="modal">
+        <div class="modal-content">
+            <button class="close-modal" type="button" onclick="fermerModale('modal3')" aria-label="Fermer">&times;</button>
+            <h2 class="modal-title">Reporting Décisionnel Power BI</h2>
+            <p>Mise en place d'une infrastructure décisionnelle de bout en bout pour le projet "Sport One". L'objectif était de collecter, transformer et modéliser des bases de données de ventes mondiales massives afin de fournir un outil d'aide à la décision pour la direction générale.</p>
+            <div class="modal-grid">
+                <div>
+                    <h3 class="modal-section-title">Ingénierie ETL (Talend)</h3>
+                    <ul class="modal-list">
+                        <li><strong>Pipeline ETL :</strong> Utilisation de Talend Open Studio pour orchestrer l'extraction, la transformation et le chargement des données.</li>
+                        <li><strong>Qualité des données :</strong> Filtrage des anomalies, traitement des types de variables et jointures entre tables transactionnelles et référentielles.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="modal-section-title">Modélisation & Analytics (Power BI)</h3>
+                    <ul class="modal-list">
+                        <li><strong>Schéma en étoile :</strong> Conception du modèle de données (Tables de faits connectées aux dimensions clients, temps, géographie et produits).</li>
+                        <li><strong>Indicateurs DAX :</strong> Programmation de mesures temporelles avancées (Year-to-Date, calculs de variations de stocks et marges cumulées).</li>
+                    </ul>
+                </div>
+            </div>
+            <a href="Projet Sport One.pdf" download="Projet Sport One.pdf" class="btn-telecharger"><i class="fas fa-download"></i> Télécharger le rapport</a>
+        </div>
+    </div>
+
+    <div id="modal4" class="modal">
+        <div class="modal-content">
+            <button class="close-modal" type="button" onclick="fermerModale('modal4')" aria-label="Fermer">&times;</button>
+            <h2 class="modal-title">Reporting d’analyse multivariée</h2>
+            <p>Expertise menée pour l'État visant à créer un outil automatisé de suivi de la pauvreté en France, basé sur l'exploitation des données open-data de l'INSEE (période 1970-2021).</p>
+            <div class="modal-grid">
+                <div>
+                    <h3 class="modal-section-title">Analyse Statistique Globale</h3>
+                    <ul class="modal-list">
+                        <li><strong>Analyse en Composantes Principales (ACP) :</strong> Réduction de la dimensionnalité pour identifier les corrélations structurelles sous-jacentes entre précarité, niveau d'éducation et typologie d'emploi.</li>
+                        <li><strong>Clustering (CAH) :</strong> Classification Ascendante Hiérarchique pour segmenter les départements français en groupes homogènes de vulnérabilité.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="modal-section-title">Développement R Shiny</h3>
+                    <ul class="modal-list">
+                        <li><strong>Interface réactive :</strong> Programmation réactive d'une application web permettant de filtrer dynamiquement les analyses multivariées par région.</li>
+                        <li><strong>Cartographie interactive :</strong> Intégration de packages Leaflet/Plotly pour visualiser les grappes de pauvreté à l'échelle départementale.</li>
+                    </ul>
                 </div>
             </div>
         </div>
+    </div>
 
-        <!-- Projet 3 -> BUT 2 -->
-        <div class="project-card" data-but="2" onclick="ouvrirModale('modal3')">
-            <img src="Projet3.PNG" alt="Reporting Power BI" class="card-image">
-            <div class="card-content">
-                <h2>Reporting Décisionnel Power BI</h2>
-                <p>Traitement de données brutes et création de 20 indicateurs de pilotage stratégiques.</p>
-                <div class="tags">
-                    <span class="tag">Programmation</span>
-                    <span class="tag">Tableaux de bord</span>
-                    <span class="tag">Talend</span>
-                    <span class="tag">Power BI</span>
+    <div id="modal5" class="modal">
+        <div class="modal-content">
+            <button class="close-modal" type="button" onclick="fermerModale('modal5')" aria-label="Fermer">&times;</button>
+            <h2 class="modal-title">Application interactive Excel VBA</h2>
+            <p>Développement d'un outil d'automatisation et de pilotage pédagogique pour la saisie et le suivi des résultats scolaires.</p>
+            <div class="modal-grid">
+                <div>
+                    <h3 class="modal-section-title">Automatisation VBA</h3>
+                    <ul class="modal-list">
+                        <li>Création de macros pour automatiser l'intégration des notes et le calcul des moyennes pondérées.</li>
+                        <li>Conception d'une interface utilisateur fluide sécurisant la saisie des données.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="modal-section-title">Analyse Comparative</h3>
+                    <ul class="modal-list">
+                        <li>Génération de rapports visuels automatisés pour analyser les performances par matière et comparer l'évolution inter-semestrielle.</li>
+                    </ul>
+                </div>
+            </div>
+            <a href="SAE reporting ClaraHelena.xlsm" download="SAE reporting ClaraHelena.xlsm" class="btn-telecharger"><i class="fas fa-download"></i> Télécharger le rapport</a>
+        </div>
+    </div>
+
+    <div id="modal6" class="modal">
+        <div class="modal-content">
+            <button class="close-modal" type="button" onclick="fermerModale('modal6')" aria-label="Fermer">&times;</button>
+            <h2 class="modal-title">Analyse géographique des Mcdo en France</h2>
+            <p>Étude spatiale approfondie visant à analyser et comprendre la distribution territoriale et les facteurs d'implantation du géant de la restauration rapide.</p>
+            <div class="modal-grid">
+                <div>
+                    <h3 class="modal-section-title">Système d'Information Géographique</h3>
+                    <ul class="modal-list">
+                        <li>Collecte et géocodage des adresses des restaurants McDonald’s en France métropolitaine.</li>
+                        <li>Modélisation des zones de chalandise et croisement avec les données de densité de population.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="modal-section-title">Cartographie Décisionnelle</h3>
+                    <ul class="modal-list">
+                        <li>Création de cartes de chaleur (heatmap) sous QGIS pour mettre en évidence les zones de forte concentration et les opportunités de maillage territorial.</li>
+                    </ul>
                 </div>
             </div>
         </div>
+    </div>
 
-        <!-- Projet 4 -> BUT 2 -->
-        <div class="project-card" data-but="2" onclick="ouvrirModale('modal4')">
-            <img src="Projet4.PNG" alt="SAE 4.02 Pauvreté" class="card-image">
-            <div class="card-content">
-                <h2>Reporting d'analyse multivariée</h2>
-                <p>Outil visuel pour le suivi de la pauvreté en France (INSEE), incluant des analyses ACP et du Clustering.</p>
-                <div class="tags">
-                    <span class="tag">R Shiny</span>
-                    <span class="tag">Statistiques</span>
+    <div id="modal7" class="modal">
+        <div class="modal-content">
+            <button class="close-modal" type="button" onclick="fermerModale('modal7')" aria-label="Fermer">&times;</button>
+            <h2 class="modal-title">Intégration et traitement de flux de données</h2>
+            <p>Mise en situation professionnelle en tant que consultante intégration de données pour concevoir un programme de traitement et de migration de flux.</p>
+            <div class="modal-grid">
+                <div>
+                    <h3 class="modal-section-title">Programmation Python</h3>
+                    <ul class="modal-list">
+                        <li>Utilisation de l'environnement Spyder pour structurer des scripts de manipulation de fichiers volumineux.</li>
+                        <li>Établissement de règles de gestion pour valider l'intégrité logique et technique des données en entrée.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="modal-section-title">Ingénierie ETL Native</h3>
+                    <ul class="modal-list">
+                        <li>Développement complet de fonctions d'extraction, de nettoyage (gestion des formats de date, encodages et doublons) et de chargement dans des structures décisionnelles cibles.</li>
+                    </ul>
                 </div>
             </div>
         </div>
+    </div>
 
-        <!-- Projet 5 -> BUT 1 -->
-        <div class="project-card" data-but="1" onclick="ouvrirModale('modal5')">
-            <img src="Projet5.png" alt="Application Excel VBA de suivi scolaire" class="card-image">
-            <div class="card-content">
-                <h2>Application interactive Excel VBA</h2>
-                <p>Création d'une application de saisie de notes, suivi des moyennes de SD et analyse comparative des semestres.</p>
-                <div class="tags">
-                    <span class="tag">Excel</span>
-                    <span class="tag">VBA</span>
-                    <span class="tag">Automatisation</span>
+    <div id="modal8" class="modal">
+        <div class="modal-content">
+            <button class="close-modal" type="button" onclick="fermerModale('modal8')" aria-label="Fermer">&times;</button>
+            <h2 class="modal-title">Concours Dataviz : Étudiants en France</h2>
+            <p>Projet réalisé dans le cadre d'un concours académique de Dataviz mettant en compétition l'ensemble des groupes de la classe.</p>
+            <div class="modal-grid">
+                <div>
+                    <h3 class="modal-section-title">Analyse Thématique</h3>
+                    <ul class="modal-list">
+                        <li>Étude de l'impact macro-géographique du lieu de vie sur le parcours d'insertion éducatif et professionnel des 15-29 ans (Bases INSEE).</li>
+                        <li>Mise en lumière des disparités d'accès à l'enseignement supérieur selon l'enclavement des territoires.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="modal-section-title">Savoir-Faire Dataviz</h3>
+                    <ul class="modal-list">
+                        <li>Conception d'une identité graphique rigoureuse, épurée et professionnelle sous Power BI.</li>
+                        <li>Utilisation d'éléments interactifs (filtres croisés, infobulles enrichies) pour rendre la navigation fluide pour le jury.</li>
+                    </ul>
                 </div>
             </div>
+            <a href="Concours Dataviz.pdf" download="Concours Dataviz.pdf" class="btn-telecharger"><i class="fas fa-download"></i> Télécharger le rapport</a>
         </div>
+    </div>
 
-        <!-- Projet 6 -> BUT 2 -->
-        <div class="project-card" data-but="2" onclick="ouvrirModale('modal6')">
-            <img src="Projet6.PNG" alt="Projet 6" class="card-image">
-            <div class="card-content">
-                <h2>Analyse géographique des Mcdo en France</h2>
-                <p>Cartographie thématique et analyse décisionnelle des points de vente McDonald’s : vers une compréhension spatiale du maillage territorial français. </p>
-                <div class="tags">
-                    <span class="tag">QGIS</span>
+    <div id="modal9" class="modal">
+        <div class="modal-content">
+            <button class="close-modal" type="button" onclick="fermerModale('modal9')" aria-label="Fermer">&times;</button>
+            <h2 class="modal-title">Modélisation & Prévision : Le Cours du Cuivre</h2>
+            <p>Étude approfondie de la série chronologique du prix mondial mensuel moyen du cuivre sur 15 ans.</p>
+            <div class="modal-grid">
+                <div>
+                    <h3 class="modal-section-title">Analyse de la Chronologie</h3>
+                    <ul class="modal-list">
+                        <li>Décomposition de la série : isolement de la tendance long-terme, identification de la saisonnalité et analyse du résidu.</li>
+                        <li>Calcul d'indices de saisonnalité et étude de la stationnarité de la série sous Microsoft Excel.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="modal-section-title">Modélisation Prédictive</h3>
+                    <ul class="modal-list">
+                        <li>Mise en œuvre de méthodes de lissage exponentiel (simple, double et Holt-Winters).</li>
+                        <li>Projection des tendances futures sur 12 mois et évaluation de la précision des modèles via les indicateurs d'erreur ($\text{MAPE}$, $\text{RMSE}$).</li>
+                    </ul>
                 </div>
             </div>
+            <a href="Rapport SAE série temporelle Clara Decros et Rose Chauvin.pdf" download="Rapport SAE série temporelle Clara Decros et Rose Chauvin.pdf" class="btn-telecharger"><i class="fas fa-download"></i> Télécharger le rapport d'analyse</a>
         </div>
+    </div>
 
-        <!-- Projet 7 -> BUT 1 -->
-        <div class="project-card" data-but="1" onclick="ouvrirModale('modal7')">
-            <img src="Projet7.png" alt="Traitement de flux de données décisionnelles" class="card-image">
-            <div class="card-content">
-                <h2>Intégration et traitement de flux de données</h2>
-                <p>Conception d'un programme de migration et transformation de flux de données pour répondre à des fins décisionnelles.</p>
-                <div class="tags">
-                    <span class="tag">Python</span>
-                    <span class="tag">Spyder</span>
-                    <span class="tag">Programmation</span>
+    <div id="modal10" class="modal">
+        <div class="modal-content">
+            <button class="close-modal" type="button" onclick="fermerModale('modal10')" aria-label="Fermer">&times;</button>
+            <h2 class="modal-title">Prédiction d'une variable quantitative</h2>
+            <p>Application concrète des concepts fondamentaux de Machine Learning pour modéliser, ajuster et analyser les dépendances.</p>
+            <div class="modal-grid">
+                <div>
+                    <h3 class="modal-section-title">Modélisation et Machine Learning</h3>
+                    <ul class="modal-list">
+                        <li>Préparation des variables explicatives (encodage, normalisation) et découpage de la base en échantillons d'apprentissage et de test.</li>
+                        <li>Implémentation sous R de modèles de régression linéaire multiple et d'arbres de décision.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="modal-section-title">Analyse Métier des Résultats</h3>
+                    <ul class="modal-list">
+                        <li>Analyse de la performance des modèles (étude des résidus, calcul du $R^2$ ajusté, $\text{MAE}$ et $\text{MSE}$).</li>
+                        <li>Comparaison critique de la robustesse des deux algorithmes pour retenir le modèle optimal.</li>
+                    </ul>
                 </div>
             </div>
+            <a href="Rapport SAE Prédiction d'une variable quantitative.pdf" download="Rapport SAE Prédiction d'une variable quantitative.pdf" class="btn-telecharger"><i class="fas fa-download"></i> Télécharger le rapport d'analyse</a>
         </div>
+    </div>
 
-        <!-- Projet 8 -> BUT 1 -->
-        <div class="project-card" data-but="1" onclick="ouvrirModale('modal8')">
-            <img src="Projet8.PNG" alt="Concours Dataviz Écoles" class="card-image">
-            <div class="card-content">
-                <h2>Tableau de bord - Concours Dataviz</h2>
-                <p>Étude de l'impact macro-géographique du lieu de vie sur le parcours d'insertion éducatif et professionnel des 15-29 ans.</p>
-                <div class="tags">
-                    <span class="tag">Power BI</span>
-                    <span class="tag">Dataviz</span>
-                    <span class="tag">Insee</span>
+    <div id="modal11" class="modal">
+        <div class="modal-content">
+            <button class="close-modal" type="button" onclick="fermerModale('modal11')" aria-label="Fermer">&times;</button>
+            <h2 class="modal-title">Analyse des déterminants sociopolitiques</h2>
+            <p>Modélisation et étude de l'influence des caractéristiques socio-économiques d'une région choisie sur ses comportements électoraux.</p>
+            <div class="modal-grid">
+                <div>
+                    <h3 class="modal-section-title">Statistiques Descriptives</h3>
+                    <ul class="modal-list">
+                        <li>Agrégation de bases de données sociodémographiques (taux de chômage, niveau de diplôme, CSP) à l'échelle locale.</li>
+                        <li>Modélisation de matrices de corrélation pour mettre en évidence les liens linéaires majeurs.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="modal-section-title">Interprétation Analytique</h3>
+                    <ul class="modal-list">
+                        <li>Analyse critique de l'impact des facteurs de précarité ou d'urbanisation sur l'orientation des votes et le taux d'abstention.</li>
+                    </ul>
                 </div>
             </div>
+            <a href="SAE Economie (3).docx" download="SAE Economie (3).docx" class="btn-telecharger"><i class="fas fa-download"></i> Télécharger le rapport</a>
         </div>
+    </div>
 
-        <!-- Projet 9 -> BUT 2 -->
-        <div class="project-card" data-but="2" onclick="ouvrirModale('modal9')">
-            <img src="Projet9.PNG" alt="Modélisation et Prévisions Cours du Cuivre" class="card-image">
-            <div class="card-content">
-                <h2>Modélisation & Prévision des Séries Temporelles</h2>
-                <p>Analyse statistique rigoureuse et prédiction mathématique du cours mondial moyen mensuel du cuivre sur 15 ans.</p>
-                <div class="tags">
-                    <span class="tag">Excel</span>
-                    <span class="tag">Statistiques</span>
-                    <span class="tag">Séries Temporelles</span>
-                    <span class="tag">Prévisions</span>
+    <div id="modal12" class="modal">
+        <div class="modal-content">
+            <button class="close-modal" type="button" onclick="fermerModale('modal12')" aria-label="Fermer">&times;</button>
+            <h2 class="modal-title">Profils et Insertion en BTS Agricole</h2>
+            <p>Exploration statistique multidimensionnelle et conception d'un écosystème de graphiques analytiques dédiés à la compréhension des profils étudiants.</p>
+            <div class="modal-grid">
+                <div>
+                    <h3 class="modal-section-title">Data Visualisation</h3>
+                    <ul class="modal-list">
+                        <li>Génération automatisée de graphiques avancés avec R (Graphes de distribution, pyramides des âges, mosaïques croisées).</li>
+                        <li>Mise en relief de la répartition hommes/femmes par filière et des origines géographiques des bacheliers.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="modal-section-title">Analyse de Données</h3>
+                    <ul class="modal-list">
+                        <li>Étude approfondie de l'insertion post-diplôme (poursuite d'études vs entrée sur le marché du travail) selon la spécialité du BTS.</li>
+                    </ul>
                 </div>
             </div>
-        </div>
-
-        <!-- Projet 10 -> BUT 2 -->
-        <div class="project-card" data-but="2" onclick="ouvrirModale('modal10')">
-            <img src="Projet10.PNG" alt="Prédiction d'une variable quantitative" class="card-image">
-            <div class="card-content">
-                <h2>Prédiction d'une variable quantitative</h2>
-                <p>Modélisation et comparaison d'algorithmes de Machine Learning pour la prédiction de performance statistique.</p>
-                <div class="tags">
-                    <span class="tag">Machine Learning</span>
-                    <span class="tag">R</span>
-                    <span class="tag">Statistiques</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- Projet 11 -> BUT 1 -->
-        <div class="project-card" data-but="1" onclick="ouvrirModale('modal11')">
-            <img src="Photo11.PNG" alt="Analyse des dynamiques politiques" class="card-image">
-            <div class="card-content">
-                <h2>Analyse des déterminants sociopolitiques</h2>
-                <p>Étude des corrélations entre le profil socio-économique d'une population régionale et ses comportements électoraux.</p>
-                <div class="tags">
-                    <span class="tag">Excel</span>
-                    <span class="tag">Statistiques</span>
-                    <span class="tag">Analyse Politique</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- Projet 12 -> BUT 1 -->
-        <div class="project-card" data-but="1" onclick="ouvrirModale('modal12')">
-            <img src="Photo12.PNG" alt="Étude des profils BTS agricoles" class="card-image">
-            <div class="card-content">
-                <h2>Profils et Insertion en BTS Agricole</h2>
-                <p>Exploration statistique et dataviz des trajectoires étudiantes spécifiques aux filières agricoles en France.</p>
-                <div class="tags">
-                    <span class="tag">R</span>
-                    <span class="tag">Dataviz</span>
-                    <span class="tag">Graphiques</span>
-                </div>
-            </div>
-        </div>
-
-    </div>
-</div>
-
-<!-- SECTION MODALES ENTIÈREMENT RESTAURÉES -->
-<div id="modal1" class="modal">
-    <div class="modal-content">
-        <span class="close-modal" onclick="fermerModale('modal1')">&times;</span>
-        <h2 class="modal-title">Site Web Portfolio</h2>
-        <p>Conception, architecture et développement d'un portfolio web responsive et moderne. Cet outil sert d'ancrage numérique pour valoriser mes compétences en science des données et centraliser l'ensemble de mes travaux universitaires.</p>
-        <div class="modal-grid">
-            <div>
-                <h3 class="modal-section-title">Environnement Technique</h3>
-                <ul class="modal-list">
-                    <li><strong>Structure :</strong> HTML5 sémantique pour l'accessibilité.</li>
-                    <li><strong>Mise en forme :</strong> CSS3 avancé avec variables globales, flexbox et grid layouts.</li>
-                    <li><strong>Dynamisme :</strong> JavaScript natif pour la gestion des événements et des modales.</li>
-                </ul>
-            </div>
-            <div>
-                <h3 class="modal-section-title">Ingénierie et Ergonomie</h3>
-                <ul class="modal-list">
-                    <li><strong>Responsive Design :</strong> Adaptabilité complète aux smartphones, tablettes et ordinateurs via media queries.</li>
-                    <li><strong>UI/UX Design :</strong> Arrière-plan dynamique calculé en temps réel, flous algorithmiques (backdrop-filter) et transitions fluides.</li>
-                </ul>
-            </div>
+            <a href="Graphiques R BTS-Agricoles.pdf" download="Graphiques R BTS-Agricoles.pdf" class="btn-telecharger"><i class="fas fa-download"></i> Télécharger les graphiques</a>
         </div>
     </div>
-</div>
 
-<div id="modal2" class="modal">
-    <div class="modal-content">
-        <span class="close-modal" onclick="fermerModale('modal2')">&times;</span>
-        <h2 class="modal-title">Indicateurs de performance</h2>
-        <p>Analyse de la performance commerciale et opérationnelle pour le groupe agroalimentaire "Fleury Michon". Ce projet a consisté à restructurer des bases de données volumineuses pour en extraire des insights stratégiques exploitables.</p>
-        <div class="modal-grid">
-            <div>
-                <h3 class="modal-section-title">Architecture des Données</h3>
-                <ul class="modal-list">
-                    <li><strong>Nettoyage :</strong> Traitement des valeurs manquantes, dédoublonnage et harmonisation des données sous Microsoft Excel.</li>
-                    <li><strong>Modélisation :</strong> Mise en place de Tableaux Croisés Dynamiques (TCD) complexes reliant les lignes de produits, les marges et les secteurs géographiques.</li>
-                </ul>
-            </div>
-            <div>
-                <h3 class="modal-section-title">Visualisation de Données</h3>
-                <ul class="modal-list">
-                    <li><strong>Dashboarding :</strong> Création d'un tableau de bord décisionnel interactif intégrant des segments de filtrage par période et par gamme de produits.</li>
-                    <li><strong>Indicateurs clés (KPI) :</strong> Chiffre d'affaires consolidé, taux d'évolution des ventes, et taux de pénétration sectoriel.</li>
-                </ul>
-            </div>
-        </div>
-        <a href="Fleury Michon.pdf" download="Fleury Michon.pdf" class="btn-telecharger"><i class="fas fa-download"></i> Télécharger le projet</a>
-    </div>
-</div>
+    <script>
+        // =========================================================
+        // 00. BARRE DE PROGRESSION DE LECTURE
+        // =========================================================
+        (function initReadingProgress() {
+            const bar = document.getElementById('readingProgressBar');
+            function updateProgress() {
+                const scrollTop = window.scrollY || document.documentElement.scrollTop;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+                bar.style.width = pct + '%';
+            }
+            window.addEventListener('scroll', updateProgress, { passive: true });
+            window.addEventListener('resize', updateProgress);
+            updateProgress();
+        })();
 
-<div id="modal3" class="modal">
-    <div class="modal-content">
-        <span class="close-modal" onclick="fermerModale('modal3')">&times;</span>
-        <h2 class="modal-title">Reporting Décisionnel Power BI</h2>
-        <p>Mise en place d'une infrastructure décisionnelle de bout en bout pour le projet "Sport One". L'objectif était de collecter, transformer et modéliser des bases de données de ventes mondiales massives afin de fournir un outil d'aide à la décision pour la direction générale.</p>
-        <div class="modal-grid">
-            <div>
-                <h3 class="modal-section-title">Ingénierie ETL (Talend)</h3>
-                <ul class="modal-list">
-                    <li><strong>Pipeline ETL :</strong> Utilisation de Talend Open Studio pour orchestrer l'extraction, la transformation et le chargement des données.</li>
-                    <li><strong>Qualité des données :</strong> Filtrage des anomalies, traitement des types de variables et jointures entre tables transactionnelles et référentielles.</li>
-                </ul>
-            </div>
-            <div>
-                <h3 class="modal-section-title">Modélisation & Analytics (Power BI)</h3>
-                <ul class="modal-list">
-                    <li><strong>Schéma en étoile :</strong> Conception du modèle de données (Tables de faits connectées aux dimensions clients, temps, géographie et produits).</li>
-                    <li><strong>Indicateurs DAX :</strong> Programmation de mesures temporelles avancées (Year-to-Date, calculs de variations de stocks et marges cumulées).</li>
-                </ul>
-            </div>
-        </div>
-        <a href="Projet Sport One.pdf" download="Projet Sport One.pdf" class="btn-telecharger"><i class="fas fa-download"></i> Télécharger le rapport</a>
-    </div>
-</div>
+        // =========================================================
+        // 0. TRANSITIONS DE PAGE ULTRA-FLUIDES (AVEC RESET CACHE)
+        // =========================================================
+        let isNavigating = false;
 
-<div id="modal4" class="modal">
-    <div class="modal-content">
-        <span class="close-modal" onclick="fermerModale('modal4')">&times;</span>
-        <h2 class="modal-title">Reporting d’analyse multivariée</h2>
-        <p>Expertise menée pour l'État visant à créer un outil automatisé de suivi de la pauvreté en France, basé sur l'exploitation des données open-data de l'INSEE (période 1970-2021).</p>
-        <div class="modal-grid">
-            <div>
-                <h3 class="modal-section-title">Analyse Statistique Globale</h3>
-                <ul class="modal-list">
-                    <li><strong>Analyse en Composantes Principales (ACP) :</strong> Réduction de la dimensionnalité pour identifier les corrélations structurelles sous-jacentes entre précarité, niveau d'éducation et typologie d'emploi.</li>
-                    <li><strong>Clustering (CAH) :</strong> Classification Ascendante Hiérarchique pour segmenter les départements français en groupes homogènes de vulnérabilité.</li>
-                </ul>
-            </div>
-            <div>
-                <h3 class="modal-section-title">Développement R Shiny</h3>
-                <ul class="modal-list">
-                    <li><strong>Interface réactive :</strong> Programmation réactive d'une application web permettant de filtrer dynamiquement les analyses multivariées par région.</li>
-                    <li><strong>Cartographie interactive :</strong> Intégration de packages Leaflet/Plotly pour visualiser les grappes de pauvreté à l'échelle départementale.</li>
-                </ul>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div id="modal5" class="modal">
-    <div class="modal-content">
-        <span class="close-modal" onclick="fermerModale('modal5')">&times;</span>
-        <h2 class="modal-title">Application interactive Excel VBA</h2>
-        <p>Développement d'un outil d'automatisation et de pilotage pédagogique pour la saisie et le suivi des résultats scolaires.</p>
-        <div class="modal-grid">
-            <div>
-                <h3 class="modal-section-title">Automatisation VBA</h3>
-                <ul class="modal-list">
-                    <li>Création de macros pour automatiser l'intégration des notes et le calcul des moyennes pondérées.</li>
-                    <li>Conception d'une interface utilisateur fluide sécurisant la saisie des données.</li>
-                </ul>
-            </div>
-            <div>
-                <h3 class="modal-section-title">Analyse Comparative</h3>
-                <ul class="modal-list">
-                    <li>Génération de rapports visuels automatisés pour analyser les performances par matière et comparer l'évolution inter-semestrielle.</li>
-                </ul>
-            </div>
-        </div>
-        <a href="SAE reporting ClaraHelena.xlsm" download="SAE reporting ClaraHelena.xlsm" class="btn-telecharger"><i class="fas fa-download"></i> Télécharger le rapport</a>
-    </div>
-</div>
-
-<div id="modal6" class="modal">
-    <div class="modal-content">
-        <span class="close-modal" onclick="fermerModale('modal6')">&times;</span>
-        <h2 class="modal-title">Analyse géographique des Mcdo en France</h2>
-        <p>Étude spatiale approfondie visant à analyser et comprendre la distribution territoriale et les facteurs d'implantation du géant de la restauration rapide.</p>
-        <div class="modal-grid">
-            <div>
-                <h3 class="modal-section-title">Système d'Information Géographique</h3>
-                <ul class="modal-list">
-                    <li>Collecte et géocodage des adresses des restaurants McDonald’s en France métropolitaine.</li>
-                    <li>Modélisation des zones de chalandise et croisement avec les données de densité de population.</li>
-                </ul>
-            </div>
-            <div>
-                <h3 class="modal-section-title">Cartographie Décisionnelle</h3>
-                <ul class="modal-list">
-                    <li>Création de cartes de chaleur (heatmap) sous QGIS pour mettre en évidence les zones de forte concentration et les opportunités de maillage territorial.</li>
-                </ul>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div id="modal7" class="modal">
-    <div class="modal-content">
-        <span class="close-modal" onclick="fermerModale('modal7')">&times;</span>
-        <h2 class="modal-title">Intégration et traitement de flux de données</h2>
-        <p>Mise en situation professionnelle en tant que consultante intégration de données pour concevoir un programme de traitement et de migration de flux.</p>
-        <div class="modal-grid">
-            <div>
-                <h3 class="modal-section-title">Programmation Python</h3>
-                <ul class="modal-list">
-                    <li>Utilisation de l'environnement Spyder pour structurer des scripts de manipulation de fichiers volumineux.</li>
-                    <li>Établissement de règles de gestion pour valider l'intégrité logique et technique des données en entrée.</li>
-                </ul>
-            </div>
-            <div>
-                <h3 class="modal-section-title">Ingénierie ETL Native</h3>
-                <ul class="modal-list">
-                    <li>Développement complet de fonctions d'extraction, de nettoyage (gestion des formats de date, encodages et doublons) et de chargement dans des structures décisionnelles cibles.</li>
-                </ul>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div id="modal8" class="modal">
-    <div class="modal-content">
-        <span class="close-modal" onclick="fermerModale('modal8')">&times;</span>
-        <h2 class="modal-title">Concours Dataviz : Étudiants en France</h2>
-        <p>Projet réalisé dans le cadre d'un concours académique de Dataviz mettant en compétition l'ensemble des groupes de la classe.</p>
-        <div class="modal-grid">
-            <div>
-                <h3 class="modal-section-title">Analyse Thématique</h3>
-                <ul class="modal-list">
-                    <li>Étude de l'impact macro-géographique du lieu de vie sur le parcours d'insertion éducatif et professionnel des 15-29 ans (Bases INSEE).</li>
-                    <li>Mise en lumière des disparités d'accès à l'enseignement supérieur selon l'enclavement des territoires.</li>
-                </ul>
-            </div>
-            <div>
-                <h3 class="modal-section-title">Savoir-Faire Dataviz</h3>
-                <ul class="modal-list">
-                    <li>Conception d'une identité graphique rigoureuse, épurée et professionnelle sous Power BI.</li>
-                    <li>Utilisation d'éléments interactifs (filtres croisés, infobulles enrichies) pour rendre la navigation fluide pour le jury.</li>
-                </ul>
-            </div>
-        </div>
-        <a href="Concours Dataviz.pdf" download="Concours Dataviz.pdf" class="btn-telecharger"><i class="fas fa-download"></i> Télécharger le rapport</a>
-    </div>
-</div>
-
-<div id="modal9" class="modal">
-    <div class="modal-content">
-        <span class="close-modal" onclick="fermerModale('modal9')">&times;</span>
-        <h2 class="modal-title">Modélisation & Prévision : Le Cours du Cuivre</h2>
-        <p>Étude approfondie de la série chronologique du prix mondial mensuel moyen du cuivre sur 15 ans.</p>
-        <div class="modal-grid">
-            <div>
-                <h3 class="modal-section-title">Analyse de la Chronologie</h3>
-                <ul class="modal-list">
-                    <li>Dcomposition de la série : isolement de la tendance long-terme, identification de la saisonnalité et analyse du résidu.</li>
-                    <li>Calcul d'indices de saisonnalité et étude de la stationnarité de la série sous Microsoft Excel.</li>
-                </ul>
-            </div>
-            <div>
-                <h3 class="modal-section-title">Modélisation Prédictive</h3>
-                <ul class="modal-list">
-                    <li>Mise en œuvre de méthodes de lissage exponentiel (simple, double et Holt-Winters).</li>
-                    <li>Projection des tendances futures sur 12 mois et évaluation de la précision des modèles via les indicateurs d'erreur (MAPE, RMSE).</li>
-                </ul>
-            </div>
-        </div>
-        <a href="Rapport SAE série temporelle Clara Decros et Rose Chauvin.pdf" download="Rapport SAE série temporelle Clara Decros et Rose Chauvin.pdf" class="btn-telecharger"><i class="fas fa-download"></i> Télécharger le rapport d'analyse</a>
-    </div>
-</div>
-
-<div id="modal10" class="modal">
-    <div class="modal-content">
-        <span class="close-modal" onclick="fermerModale('modal10')">&times;</span>
-        <h2 class="modal-title">Prédiction d'une variable quantitative</h2>
-        <p>Application concrète des concepts fondamentaux de Machine Learning pour modéliser, ajuster et analyser les dépendances.</p>
-        <div class="modal-grid">
-            <div>
-                <h3 class="modal-section-title">Modélisation et Machine Learning</h3>
-                <ul class="modal-list">
-                    <li>Préparation des variables explicatives (encodage, normalisation) et découpage de la base en échantillons d'apprentissage et de test.</li>
-                    <li>Implémentation sous R de modèles de régression linéaire multiple et d'arbres de décision.</li>
-                </ul>
-            </div>
-            <div>
-                <h3 class="modal-section-title">Analyse Métier des Résultats</h3>
-                <ul class="modal-list">
-                    <li>Analyse de la performance des modèles (étude des résidus, calcul du $R^2$ ajusté, MAE et MSE).</li>
-                    <li>Comparaison critique de la robustesse des deux algorithmes pour retenir le modèle optimal.</li>
-                </ul>
-            </div>
-        </div>
-        <a href="Rapport SAE Prédiction d'une variable quantitative.pdf" download="Rapport SAE Prédiction d'une variable quantitative.pdf" class="btn-telecharger"><i class="fas fa-download"></i> Télécharger le rapport d'analyse</a>
-    </div>
-</div>
-
-<div id="modal11" class="modal">
-    <div class="modal-content">
-        <span class="close-modal" onclick="fermerModale('modal11')">&times;</span>
-        <h2 class="modal-title">Analyse des déterminants sociopolitiques</h2>
-        <p>Modélisation et étude de l'influence des caractéristiques socio-économiques d'une région choisie sur ses comportements électoraux.</p>
-        <div class="modal-grid">
-            <div>
-                <h3 class="modal-section-title">Statistiques Descriptives</h3>
-                <ul class="modal-list">
-                    <li>Agrégation de bases de données sociodémographiques (taux de chômage, niveau de diplôme, CSP) à l'échelle locale.</li>
-                    <li>Modélisation de matrices de corrélation pour mettre en évidence les liens linéaires majeurs.</li>
-                </ul>
-            </div>
-            <div>
-                <h3 class="modal-section-title">Interprétation Analytique</h3>
-                <ul class="modal-list">
-                    <li>Analyse critique de l'impact des facteurs de précarité ou d'urbanisation sur l'orientation des votes et le taux d'abstention.</li>
-                </ul>
-            </div>
-        </div>
-        <a href="SAE Economie (3).docx" download="SAE Economie (3).docx" class="btn-telecharger"><i class="fas fa-download"></i> Télécharger le rapport</a>
-    </div>
-</div>
-
-<div id="modal12" class="modal">
-    <div class="modal-content">
-        <span class="close-modal" onclick="fermerModale('modal12')">&times;</span>
-        <h2 class="modal-title">Profils et Insertion en BTS Agricole</h2>
-        <p>Exploration statistique multidimensionnelle et conception d'un écosystème de graphiques analytiques dédiés à la compréhension des profils étudiants.</p>
-        <div class="modal-grid">
-            <div>
-                <h3 class="modal-section-title">Data Visualisation</h3>
-                <ul class="modal-list">
-                    <li>Génération automatisée de graphiques avancés avec R (Graphes de distribution, pyramides des âges, mosaïques croisées).</li>
-                    <li>Mise en relief de la répartition hommes/femmes par filière et des origines géographiques des bacheliers.</li>
-                </ul>
-            </div>
-            <div>
-                <h3 class="modal-section-title">Analyse de Données</h3>
-                <ul class="modal-list">
-                    <li>Étude approfondie de l'insertion post-diplôme (poursuite d'études vs entrée sur le marché du travail) selon la spécialité du BTS.</li>
-                </ul>
-            </div>
-        </div>
-        <a href="Graphiques R BTS-Agricoles.pdf" download="Graphiques R BTS-Agricoles.pdf" class="btn-telecharger"><i class="fas fa-download"></i> Télécharger les graphiques</a>
-    </div>
-</div>
-
-<script>
-// SCRIPT DE FILTRAGE AVEC TOUS LES PROJETS
-function filtrerProjets(annee, boutonPresse) {
-    const cartes = document.querySelectorAll('.project-card');
-    const boutons = document.querySelectorAll('.btn-filter');
-    
-    // Si on clique sur "Tous les projets" ou si on reclique sur un bouton déjà actif
-    if (annee === 'tous' || boutonPresse.classList.contains('active')) {
-        boutons.forEach(btn => btn.classList.remove('active'));
-        document.querySelector('.btn-filter[onclick*="tous"]').classList.add('active');
-        cartes.forEach(carte => carte.classList.remove('muted'));
-        return;
-    }
-    
-    // Gestion visuelle des boutons
-    boutons.forEach(btn => btn.classList.remove('active'));
-    boutonPresse.classList.add('active');
-    
-    // Filtrage des cartes
-    cartes.forEach(carte => {
-        const butCarte = parseInt(carte.getAttribute('data-but'));
-        if (butCarte === annee) {
-            carte.classList.remove('muted');
-        } else {
-            carte.classList.add('muted');
+        function resetTransitionState() {
+            isNavigating = false;
+            document.body.classList.remove('is-leaving', 'leave-to-right', 'leave-to-left');
+            if (window.resetNavPill) window.resetNavPill();
         }
-    });
-}
 
-// LOGIQUE DES MODALES
-function ouvrirModale(id) {
-    document.getElementById(id).style.display = "flex";
-    document.body.style.overflow = "hidden";
-}
-function fermerModale(id) {
-    document.getElementById(id).style.display = "none";
-    document.body.style.overflow = "auto";
-}
-window.onclick = function(event) {
-    if (event.target.className === 'modal') {
-        event.target.style.display = "none";
-        document.body.style.overflow = "auto";
-    }
-}
-</script>
+        (function initPageEntrance() {
+            const incoming = sessionStorage.getItem('portfolioNavDir');
+            if (incoming === 'from-left') {
+                document.body.classList.add('enter-from-right');
+            } else if (incoming === 'from-right') {
+                document.body.classList.add('enter-from-left');
+            } else {
+                document.body.classList.add('enter-default');
+            }
+            sessionStorage.removeItem('portfolioNavDir');
+        })();
 
+        window.addEventListener('pageshow', resetTransitionState);
+
+        function smoothNavigate(url, direction, btnEl) {
+            if (direction === 'stay' || isNavigating) return;
+            isNavigating = true;
+
+            if (btnEl && window.moveNavPillTo) {
+                window.moveNavPillTo(btnEl);
+            }
+
+            document.body.classList.remove('enter-from-right', 'enter-from-left', 'enter-default');
+            document.body.classList.add('is-leaving');
+
+            if (direction === 'right') {
+                sessionStorage.setItem('portfolioNavDir', 'from-left');
+                document.body.classList.add('leave-to-right');
+            } else {
+                sessionStorage.setItem('portfolioNavDir', 'from-right');
+                document.body.classList.add('leave-to-left');
+            }
+
+            setTimeout(() => {
+                window.location.href = url;
+            }, 360);
+        }
+
+        // =========================================================
+        // 1. FILTRAGE DES PROJETS BUT 1 / BUT 2
+        // =========================================================
+        function filtrerProjets(annee, boutonPresse) {
+            const cartes = document.querySelectorAll('.project-card');
+            const boutons = document.querySelectorAll('.btn-filter');
+
+            if (annee === 'tous' || boutonPresse.classList.contains('active')) {
+                boutons.forEach(btn => btn.classList.remove('active'));
+                document.querySelector('.btn-filter[onclick*="tous"]').classList.add('active');
+                cartes.forEach(carte => carte.classList.remove('muted'));
+                return;
+            }
+
+            boutons.forEach(btn => btn.classList.remove('active'));
+            boutonPresse.classList.add('active');
+
+            cartes.forEach(carte => {
+                const butCarte = parseInt(carte.getAttribute('data-but'));
+                if (butCarte === annee) {
+                    carte.classList.remove('muted');
+                } else {
+                    carte.classList.add('muted');
+                }
+            });
+        }
+
+        // =========================================================
+        // 2. LOGIQUE DES MODALES
+        // =========================================================
+        function ouvrirModale(id) {
+            document.getElementById(id).style.display = "flex";
+            document.body.style.overflow = "hidden";
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                window.MathJax.typesetPromise([document.getElementById(id)]);
+            }
+        }
+
+        function fermerModale(id) {
+            document.getElementById(id).style.display = "none";
+            document.body.style.overflow = "auto";
+        }
+
+        window.addEventListener('click', function (event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = "none";
+                document.body.style.overflow = "auto";
+            }
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal').forEach(m => m.style.display = 'none');
+                document.body.style.overflow = "auto";
+            }
+        });
+
+        // =========================================================
+        // 3. MODE CLAIR / SOMBRE VIOLACÉ SYNCHRONISÉ
+        // =========================================================
+        let isDarkMode = false;
+        const themeSwitch = document.getElementById('themeSwitch');
+
+        function applyTheme(dark) {
+            isDarkMode = dark;
+            document.body.classList.toggle('dark-mode', dark);
+            try { localStorage.setItem('clara_portfolio_theme', dark ? 'dark' : 'light'); } catch (e) {}
+            if (window.updateConstellationTheme) window.updateConstellationTheme(dark);
+        }
+
+        try {
+            if (localStorage.getItem('clara_portfolio_theme') === 'dark') applyTheme(true);
+        } catch (e) {}
+
+        themeSwitch.addEventListener('click', () => applyTheme(!isDarkMode));
+
+        // =========================================================
+        // 4. PILULE GLISSANTE DU BANDEAU (ACTIVE SUR PROJETS)
+        // =========================================================
+        (function () {
+            const navLinks = document.getElementById('navLinks');
+            const navPill = document.getElementById('navPill');
+            const items = Array.from(navLinks.querySelectorAll('.nav-item'));
+            const activeItem = navLinks.querySelector('.nav-item[data-active="true"]') || items[2];
+
+            function movePillTo(el) {
+                if (!el) return;
+                const parentRect = navLinks.getBoundingClientRect();
+                const rect = el.getBoundingClientRect();
+                navPill.style.width = rect.width + 'px';
+                navPill.style.height = rect.height + 'px';
+                navPill.style.transform = `translate(${rect.left - parentRect.left}px, ${rect.top - parentRect.top}px)`;
+            }
+
+            window.moveNavPillTo = movePillTo;
+            window.resetNavPill = () => movePillTo(activeItem);
+
+            items.forEach(item => item.addEventListener('mouseenter', () => {
+                if (!isNavigating) movePillTo(item);
+            }));
+            navLinks.addEventListener('mouseleave', () => {
+                if (!isNavigating) movePillTo(activeItem);
+            });
+            window.addEventListener('resize', () => movePillTo(activeItem));
+            requestAnimationFrame(() => movePillTo(activeItem));
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(() => movePillTo(activeItem));
+            }
+        })();
+
+        // =========================================================
+        // 5. CONSTELLATION DE PARTICULES
+        // =========================================================
+        (function () {
+            const canvas = document.getElementById('constellation-canvas');
+            const ctx = canvas.getContext('2d');
+            let width, height, particles = [], ripples = [];
+            const mouse = { x: -1000, y: -1000, radius: 175 };
+
+            const lightPalette = ['rgba(166, 112, 112, 0.92)', 'rgba(148, 96, 96, 0.85)', 'rgba(184, 126, 126, 0.88)', 'rgba(47, 47, 47, 0.45)'];
+            const darkPalette = ['rgba(188, 152, 245, 0.95)', 'rgba(156, 116, 224, 0.88)', 'rgba(218, 194, 255, 0.9)', 'rgba(130, 92, 198, 0.78)'];
+
+            window.updateConstellationTheme = function (dark) {
+                const pal = dark ? darkPalette : lightPalette;
+                particles.forEach((p, idx) => p.color = pal[idx % pal.length]);
+            };
+
+            function resize() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = width * dpr;
+                canvas.height = height * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                const count = Math.min(88, Math.max(44, Math.floor((width * height) / 14000)));
+                const pal = isDarkMode ? darkPalette : lightPalette;
+                particles = Array.from({ length: count }, (_, i) => ({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    vx: (Math.random() - 0.5) * 0.52,
+                    vy: (Math.random() - 0.5) * 0.52,
+                    r: Math.random() * 2.5 + 1.7,
+                    color: pal[i % pal.length],
+                    pulse: Math.random() * Math.PI * 2
+                }));
+            }
+
+            window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+            window.addEventListener('mouseout', () => { mouse.x = -1000; mouse.y = -1000; });
+            window.addEventListener('click', e => {
+                ripples.push({ x: e.clientX, y: e.clientY, r: 0, alpha: 0.65 });
+                particles.forEach(p => {
+                    const dx = p.x - e.clientX, dy = p.y - e.clientY, dist = Math.hypot(dx, dy);
+                    if (dist < 220 && dist > 0) {
+                        const force = (220 - dist) / 220;
+                        p.vx += (dx / dist) * force * 2.6;
+                        p.vy += (dy / dist) * force * 2.6;
+                    }
+                });
+            });
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                const lineRgb = isDarkMode ? '176, 138, 238' : '166, 112, 112';
+                const mouseRgb = isDarkMode ? '212, 184, 255' : '148, 96, 96';
+
+                for (let i = ripples.length - 1; i >= 0; i--) {
+                    const rp = ripples[i];
+                    rp.r += 4; rp.alpha *= 0.955;
+                    ctx.beginPath(); ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+                    ctx.strokeStyle = `rgba(${lineRgb}, ${rp.alpha})`; ctx.lineWidth = 1.7; ctx.stroke();
+                    if (rp.alpha < 0.015) ripples.splice(i, 1);
+                }
+
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    p.pulse += 0.025;
+                    const dxm = p.x - mouse.x, dym = p.y - mouse.y, distMouse = Math.hypot(dxm, dym);
+                    if (distMouse < mouse.radius && distMouse > 0) {
+                        const force = (mouse.radius - distMouse) / mouse.radius;
+                        p.vx += (dxm / distMouse) * force * 0.14;
+                        p.vy += (dym / distMouse) * force * 0.14;
+                    }
+                    p.vx *= 0.986; p.vy *= 0.986;
+                    if (Math.abs(p.vx) < 0.14) p.vx += (Math.random() - 0.5) * 0.04;
+                    if (Math.abs(p.vy) < 0.14) p.vy += (Math.random() - 0.5) * 0.04;
+                    p.x += p.vx; p.y += p.vy;
+                    if (p.x < -15) p.x = width + 15; if (p.x > width + 15) p.x = -15;
+                    if (p.y < -15) p.y = height + 15; if (p.y > height + 15) p.y = -15;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r + Math.sin(p.pulse) * 0.5, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color; ctx.fill();
+
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const p2 = particles[j], dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+                        if (dist < 148) {
+                            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p2.x, p2.y);
+                            ctx.strokeStyle = `rgba(${lineRgb}, ${(1 - dist / 148) * (isDarkMode ? 0.55 : 0.52)})`;
+                            ctx.lineWidth = 1.15; ctx.stroke();
+                        }
+                    }
+
+                    if (distMouse < mouse.radius) {
+                        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y);
+                        ctx.strokeStyle = `rgba(${mouseRgb}, ${(1 - distMouse / mouse.radius) * 0.68})`;
+                        ctx.lineWidth = 1.35; ctx.stroke();
+                    }
+                }
+                requestAnimationFrame(animate);
+            }
+
+            window.addEventListener('resize', resize);
+            resize();
+            animate();
+        })();
+    </script>
 </body>
 </html>
