@@ -50,6 +50,7 @@
             --radial-1: #e7c8c8;
             --radial-2: #d4a3a3;
             --radial-3: #e8dfd8;
+            --sticker-bg: #ffffff;
         }
 
         body.dark-mode {
@@ -72,6 +73,7 @@
             --radial-1: rgba(114, 72, 179, 0.42);
             --radial-2: rgba(154, 108, 219, 0.32);
             --radial-3: rgba(74, 48, 122, 0.45);
+            --sticker-bg: #2a213d;
         }
 
         * { box-sizing: border-box; }
@@ -283,16 +285,16 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 128px 6vw 72px;
+            padding: 128px 6vw 80px;
             will-change: transform, opacity, filter;
         }
 
         .profil-wrapper {
             width: 100%;
-            max-width: 1020px;
+            max-width: 1040px;
             display: flex;
             flex-direction: column;
-            gap: 28px;
+            gap: 30px;
         }
 
         /* Transitions de page */
@@ -693,16 +695,16 @@
         }
 
         /* =========================================================
-           3. SECTION PASSIONS (4 CARTES BIEN SÉPARÉES)
+           3. SECTION PASSIONS (DÉTAILLÉES + AFFICHES & STICKERS)
            ========================================================= */
         .passions-section {
             display: flex;
             flex-direction: column;
-            gap: 20px;
+            gap: 24px;
         }
 
         .passions-header-card {
-            padding: 26px 36px;
+            padding: 28px 38px;
             border-radius: 28px;
             background: var(--card-bg);
             backdrop-filter: blur(18px);
@@ -718,7 +720,7 @@
 
         .passions-header-card h2 {
             font-family: 'Playfair Display', serif;
-            font-size: 1.55rem;
+            font-size: 1.6rem;
             margin: 0;
         }
 
@@ -729,87 +731,94 @@
 
         .passions-header-card p {
             margin: 6px 0 0;
-            font-size: 0.9rem;
-            opacity: 0.88;
+            font-size: 0.92rem;
+            line-height: 1.65;
+            opacity: 0.9;
         }
 
-        /* Grille 2x2 de cartes distinctes et aérées */
-        .passions-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 22px;
+        /* Cartes larges et détaillées en colonne unique ou 2 colonnes riches */
+        .passions-list {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
         }
 
-        .passion-card {
+        .passion-showcase {
             position: relative;
-            padding: 30px 32px;
-            border-radius: 28px;
+            padding: 32px 36px;
+            border-radius: 30px;
             background: var(--card-bg);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
             border: 1px solid var(--card-border);
-            box-shadow: 0 20px 44px -18px var(--shadow-color), 0 6px 18px var(--glow-color);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 18px;
-            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+            box-shadow: 0 22px 48px -18px var(--shadow-color), 0 6px 20px var(--glow-color);
+            display: grid;
+            grid-template-columns: 1.35fr 0.85fr;
+            gap: 30px;
+            align-items: center;
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
         }
 
-        .passion-card:hover {
-            transform: translateY(-5px);
+        .passion-showcase:hover {
+            transform: translateY(-4px);
             border-color: var(--rose);
-            box-shadow: 0 26px 52px -18px var(--shadow-color), 0 8px 24px var(--glow-color);
+            box-shadow: 0 28px 54px -18px var(--shadow-color), 0 8px 26px var(--glow-color);
         }
 
-        .passion-top {
+        .passion-showcase.reverse {
+            grid-template-columns: 0.85fr 1.35fr;
+        }
+
+        .passion-showcase.reverse .passion-visual-board {
+            order: -1;
+        }
+
+        .passion-meta {
             display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 14px;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 12px;
         }
 
-        .passion-icon-wrap {
-            width: 52px;
-            height: 52px;
-            border-radius: 16px;
+        .passion-badge-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
             background: var(--pill-bg);
             border: 1px solid var(--pill-border);
             display: flex;
             align-items: center;
             justify-content: center;
             color: var(--rose);
-            font-size: 21px;
-            flex-shrink: 0;
-            transition: transform 0.35s ease;
-        }
-
-        .passion-card:hover .passion-icon-wrap {
-            transform: scale(1.08) rotate(-4deg);
+            font-size: 18px;
         }
 
         .passion-origin {
-            font-size: 0.76rem;
+            font-size: 0.78rem;
             font-weight: 600;
-            padding: 5px 12px;
+            padding: 6px 13px;
             border-radius: 999px;
             background: var(--pill-bg);
             border: 1px solid var(--pill-border);
             color: var(--rose);
-            white-space: nowrap;
         }
 
-        .passion-card h3 {
+        .passion-content h3 {
             font-family: 'Playfair Display', serif;
-            font-size: 1.32rem;
-            margin: 14px 0 10px;
+            font-size: 1.45rem;
+            margin: 0 0 12px;
         }
 
-        .passion-card p {
-            margin: 0;
-            font-size: 0.9rem;
-            line-height: 1.7;
-            opacity: 0.92;
+        .passion-content p {
+            margin: 0 0 12px;
+            font-size: 0.91rem;
+            line-height: 1.74;
+            opacity: 0.93;
+        }
+
+        .passion-content p:last-of-type {
+            margin-bottom: 18px;
         }
 
         .passion-takeaways {
@@ -821,9 +830,9 @@
         }
 
         .takeaway-tag {
-            font-size: 0.78rem;
+            font-size: 0.79rem;
             font-weight: 500;
-            padding: 5px 12px;
+            padding: 6px 13px;
             border-radius: 999px;
             background: var(--card-strong);
             border: 1px solid var(--pill-border);
@@ -835,17 +844,217 @@
 
         .takeaway-tag i {
             color: var(--rose);
-            font-size: 0.72rem;
+            font-size: 0.74rem;
+        }
+
+        /* =========================================================
+           TABLEAUX VISUELS : AFFICHES & STICKERS AUTOCOLLANTS
+           ========================================================= */
+        .passion-visual-board {
+            position: relative;
+            min-height: 270px;
+            border-radius: 24px;
+            background: linear-gradient(135deg, var(--pill-bg), var(--card-strong));
+            border: 1px solid var(--pill-border);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* Sticker style autocollant avec bordure blanche */
+        .sticker {
+            position: absolute;
+            background: var(--sticker-bg);
+            border: 3px solid #ffffff;
+            border-radius: 18px;
+            padding: 8px 11px;
+            box-shadow: 0 10px 22px -6px rgba(0, 0, 0, 0.22);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: var(--text);
+            z-index: 4;
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            user-select: none;
+        }
+
+        .passion-showcase:hover .sticker {
+            transform: scale(1.08) rotate(0deg) !important;
+        }
+
+        .sticker svg {
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+        /* --- 1. AFFICHES DE FILMS D'HORREUR & STICKERS CINÉMA --- */
+        .posters-fan {
+            position: relative;
+            width: 100%;
+            height: 230px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .movie-poster {
+            position: absolute;
+            width: 112px;
+            height: 164px;
+            border-radius: 12px;
+            border: 3px solid #ffffff;
+            box-shadow: 0 14px 28px -8px rgba(0, 0, 0, 0.38);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 10px 8px;
+            color: #ffffff;
+            text-align: center;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            overflow: hidden;
+        }
+
+        .poster-left {
+            background: linear-gradient(160deg, #1b1726 0%, #4b1d2f 65%, #8c2638 100%);
+            transform: translateX(-68px) rotate(-11deg) translateY(8px);
+            z-index: 1;
+        }
+
+        .poster-center {
+            background: linear-gradient(165deg, #0f0d15 0%, #2c1e38 55%, #6e2b45 100%);
+            width: 122px;
+            height: 178px;
+            transform: translateY(-4px);
+            z-index: 3;
+        }
+
+        .poster-right {
+            background: linear-gradient(160deg, #181a24 0%, #2a3342 60%, #5c2535 100%);
+            transform: translateX(68px) rotate(11deg) translateY(8px);
+            z-index: 2;
+        }
+
+        .passion-showcase:hover .poster-left {
+            transform: translateX(-82px) rotate(-14deg) translateY(4px);
+        }
+        .passion-showcase:hover .poster-center {
+            transform: translateY(-10px) scale(1.04);
+        }
+        .passion-showcase:hover .poster-right {
+            transform: translateX(82px) rotate(14deg) translateY(4px);
+        }
+
+        .poster-tag {
+            font-size: 0.54rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            opacity: 0.8;
+            border-bottom: 1px solid rgba(255,255,255,0.22);
+            padding-bottom: 3px;
+        }
+
+        .poster-art {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: auto 0;
+        }
+
+        .poster-art svg {
+            width: 48px;
+            height: 48px;
+            filter: drop-shadow(0 4px 10px rgba(0,0,0,0.45));
+        }
+
+        .poster-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            line-height: 1.15;
+        }
+
+        .poster-sub {
+            font-size: 0.52rem;
+            opacity: 0.75;
+            margin-top: 2px;
+        }
+
+        /* --- 2. CARTE VISUELLE PÂTISSERIE --- */
+        .visual-card-center {
+            position: relative;
+            width: 185px;
+            height: 195px;
+            border-radius: 22px;
+            border: 3px solid #ffffff;
+            box-shadow: 0 16px 32px -10px rgba(0, 0, 0, 0.22);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            text-align: center;
+            z-index: 2;
+            transition: transform 0.35s ease;
+        }
+
+        .passion-showcase:hover .visual-card-center {
+            transform: scale(1.04);
+        }
+
+        .pastry-theme {
+            background: linear-gradient(155deg, #fff5f2 0%, #f5dfd8 55%, #e8c7be 100%);
+            color: #4a2e2b;
+        }
+
+        .sketch-theme {
+            background: linear-gradient(155deg, #fdfbf7 0%, #ede6dc 60%, #dcd0c0 100%);
+            color: #2f2a24;
+        }
+
+        .walk-theme {
+            background: linear-gradient(155deg, #eef6f0 0%, #d5e8da 55%, #b8d6c1 100%);
+            color: #233b2b;
+        }
+
+        .visual-card-center svg.hero-svg {
+            width: 96px;
+            height: 96px;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 6px 12px rgba(0,0,0,0.12));
+        }
+
+        .visual-card-caption {
+            font-family: 'Playfair Display', serif;
+            font-size: 0.86rem;
+            font-weight: 700;
+        }
+
+        .visual-card-sub {
+            font-size: 0.68rem;
+            opacity: 0.78;
+            margin-top: 2px;
         }
 
         @media (max-width: 900px) {
             .nav-header { left: 14px; transform: none; width: calc(100% - 108px); }
             .theme-switch-wrapper { top: 15px; right: 14px; }
             .profil-main { padding: 105px 18px 50px; }
-            .intro-card, .timeline-section { padding: 26px 22px; }
+            .intro-card, .timeline-section, .passion-showcase { padding: 26px 22px; }
             .chrono-nodes { grid-template-columns: repeat(2, 1fr); gap: 18px; }
             .chrono-line-bg, .chrono-line-fill { display: none; }
-            .passions-grid { grid-template-columns: 1fr; }
+            .passion-showcase, .passion-showcase.reverse {
+                grid-template-columns: 1fr;
+            }
+            .passion-showcase.reverse .passion-visual-board {
+                order: 0;
+            }
         }
 
         @media (max-width: 620px) {
@@ -974,91 +1183,315 @@
                 </div>
             </section>
 
-            <!-- 3. Mes Passions (4 cartes bien séparées) -->
+            <!-- 3. Mes Passions (Détaillées avec affiches et stickers illustrés) -->
             <section class="passions-section anim-block anim-delay-2">
                 <div class="passions-header-card">
                     <div>
                         <h2>Les <span>passions</span> qui m’animent</h2>
-                        <p>Ancrées dans mon environnement familial et mes expériences personnelles, elles reflètent mes qualités humaines et ma méthode de travail.</p>
+                        <p>
+                            Mes passions occupent une place centrale dans mon équilibre personnel. Enracinées dans mon histoire familiale et mes défis personnels, elles ont façonné ma curiosité intellectuelle, ma rigueur et ma capacité à prendre du recul — des qualités essentielles pour réussir en Master.
+                        </p>
                     </div>
                 </div>
 
-                <div class="passions-grid">
-                    <!-- Passion 1 : Cinéma -->
-                    <article class="passion-card">
-                        <div>
-                            <div class="passion-top">
-                                <div class="passion-icon-wrap"><i class="fas fa-film"></i></div>
-                                <span class="passion-origin"><i class="fas fa-heart"></i> Transmise en famille</span>
+                <div class="passions-list">
+
+                    <!-- =========================================================
+                         PASSION 1 : CINÉMA & ÉPOUVANTE + AFFICHES & STICKERS
+                         ========================================================= -->
+                    <article class="passion-showcase">
+                        <div class="passion-content">
+                            <div class="passion-meta">
+                                <div class="passion-badge-icon"><i class="fas fa-film"></i></div>
+                                <span class="passion-origin"><i class="fas fa-heart"></i> Héritage familial · Père & Frère</span>
                             </div>
                             <h3>Le Cinéma & l’univers de l’épouvante</h3>
                             <p>
-                                Issue d’une famille de cinéphiles, j’ai très tôt plongé dans le cinéma grâce à mon père et mon frère, avec un goût marqué pour les films d’horreur et d’épouvante. La création d’un <strong>blog</strong> sur lequel je rédige des analyses et des avis sur mes visionnages a renforcé ma capacité à structurer ma pensée et à argumenter avec clarté.
+                                Le cinéma a été ma première véritable ouverture culturelle. Issue d’une famille de cinéphiles, j’ai très tôt été plongée dans cet univers grâce à mon père et mon frère, qui m’ont transmis le goût des œuvres marquantes, de la mise en scène et du décryptage narratif. Au fil du temps, j’ai développé une affection toute particulière pour les <strong>films d’horreur et d’épouvante</strong>, un genre riche en symboles, en tension psychologique et en atmosphères travaillées.
                             </p>
+                            <p>
+                                Pour prolonger cette passion, j’ai créé un <strong>blog personnel</strong> sur lequel je rédige des analyses détaillées et des critiques argumentées de mes visionnages. Cet exercice régulier m’a appris à structurer ma pensée, à défendre un point de vue avec nuance et à vulgariser des idées complexes — un atout précieux dans la restitution d’études statistiques.
+                            </p>
+                            <div class="passion-takeaways">
+                                <span class="takeaway-tag"><i class="fas fa-pen-nib"></i> Rédaction d'un blog critique</span>
+                                <span class="takeaway-tag"><i class="fas fa-brain"></i> Esprit d'analyse & synthèse</span>
+                                <span class="takeaway-tag"><i class="fas fa-comments"></i> Argumentation structurée</span>
+                            </div>
                         </div>
-                        <div class="passion-takeaways">
-                            <span class="takeaway-tag"><i class="fas fa-check"></i> Esprit critique</span>
-                            <span class="takeaway-tag"><i class="fas fa-check"></i> Structuration & argumentation</span>
-                            <span class="takeaway-tag"><i class="fas fa-check"></i> Sens de l'analyse</span>
+
+                        <!-- Tableau visuel : 3 affiches de films d'horreur + stickers cinéma -->
+                        <div class="passion-visual-board">
+                            <!-- Sticker Clap cinéma -->
+                            <div class="sticker" style="top: 14px; left: 16px; transform: rotate(-7deg);">
+                                <svg viewBox="0 0 36 36" fill="none">
+                                    <rect x="4" y="13" width="28" height="19" rx="3" fill="#2f2f2f"/>
+                                    <path d="M4 13L32 7L30 2L3 8L4 13Z" fill="#d4a3a3"/>
+                                    <path d="M9 12L12 7M17 10L20 5M25 8L28 3" stroke="#ffffff" stroke-width="2"/>
+                                    <circle cx="18" cy="22" r="4" stroke="#e7c8c8" stroke-width="2"/>
+                                </svg>
+                                <span>Critique & Blog</span>
+                            </div>
+
+                            <!-- Sticker Ticket Cinéma -->
+                            <div class="sticker" style="bottom: 14px; right: 16px; transform: rotate(6deg);">
+                                <svg viewBox="0 0 36 36" fill="none">
+                                    <rect x="3" y="9" width="30" height="18" rx="4" fill="#d4a3a3"/>
+                                    <line x1="23" y1="9" x2="23" y2="27" stroke="#ffffff" stroke-width="2" stroke-dasharray="3 2"/>
+                                    <polygon points="13,14 14.5,17 18,17.5 15.5,19.8 16,23 13,21.5 10,23 10.5,19.8 8,17.5 11.5,17" fill="#ffffff"/>
+                                </svg>
+                                <span>Séance Minuit</span>
+                            </div>
+
+                            <!-- Éventail de 3 affiches de films d'horreur -->
+                            <div class="posters-fan">
+                                <!-- Affiche Gauche : Scream / Slasher -->
+                                <div class="movie-poster poster-left">
+                                    <span class="poster-tag">CULT SLASHER</span>
+                                    <div class="poster-art">
+                                        <svg viewBox="0 0 48 48" fill="none">
+                                            <path d="M24 6C15 6 10 13 10 22C10 31 16 42 24 42C32 42 38 31 38 22C38 13 33 6 24 6Z" fill="#f5f0f2"/>
+                                            <ellipse cx="18" cy="20" rx="3.2" ry="5" transform="rotate(-12 18 20)" fill="#18121e"/>
+                                            <ellipse cx="30" cy="20" rx="3.2" ry="5" transform="rotate(12 30 20)" fill="#18121e"/>
+                                            <ellipse cx="24" cy="32" rx="3.5" ry="6.5" fill="#18121e"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <div class="poster-title">SCREAM</div>
+                                        <div class="poster-sub">1996 · Wes Craven</div>
+                                    </div>
+                                </div>
+
+                                <!-- Affiche Centre : The Shining -->
+                                <div class="movie-poster poster-center">
+                                    <span class="poster-tag">PSYCHOLOGICAL HORROR</span>
+                                    <div class="poster-art">
+                                        <svg viewBox="0 0 48 48" fill="none">
+                                            <rect x="8" y="6" width="32" height="36" rx="3" stroke="#e7c8c8" stroke-width="2" fill="rgba(255,255,255,0.06)"/>
+                                            <path d="M16 42V24L24 18L32 24V42" stroke="#d4a3a3" stroke-width="2.2"/>
+                                            <circle cx="24" cy="13" r="3" fill="#e7c8c8"/>
+                                            <path d="M12 34H36" stroke="#8c2638" stroke-width="2"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <div class="poster-title">THE SHINING</div>
+                                        <div class="poster-sub">1980 · S. Kubrick</div>
+                                    </div>
+                                </div>
+
+                                <!-- Affiche Droite : The Conjuring / Maison hantée -->
+                                <div class="movie-poster poster-right">
+                                    <span class="poster-tag">SUPERNATURAL</span>
+                                    <div class="poster-art">
+                                        <svg viewBox="0 0 48 48" fill="none">
+                                            <circle cx="24" cy="24" r="15" stroke="#e7c8c8" stroke-width="1.8" stroke-dasharray="3 2"/>
+                                            <path d="M24 11L27 20H36L29 25L32 34L24 29L16 34L19 25L12 20H21L24 11Z" fill="#d4a3a3"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <div class="poster-title">CONJURING</div>
+                                        <div class="poster-sub">2013 · James Wan</div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </article>
 
-                    <!-- Passion 2 : Cuisine & Pâtisserie -->
-                    <article class="passion-card">
-                        <div>
-                            <div class="passion-top">
-                                <div class="passion-icon-wrap"><i class="fas fa-birthday-cake"></i></div>
+                    <!-- =========================================================
+                         PASSION 2 : CUISINE & PÂTISSERIE + STICKERS
+                         ========================================================= -->
+                    <article class="passion-showcase reverse">
+                        <div class="passion-content">
+                            <div class="passion-meta">
+                                <div class="passion-badge-icon"><i class="fas fa-birthday-cake"></i></div>
                                 <span class="passion-origin"><i class="fas fa-heart"></i> Transmise par mon père</span>
                             </div>
                             <h3>La Cuisine & la Pâtisserie</h3>
                             <p>
-                                Transmise par mon père, la pâtisserie occupe une place essentielle dans mon quotidien. Elle m’a appris la rigueur, la précision et la patience. J’aime expérimenter de nouvelles recettes, progresser à chaque essai, partager mes créations et m’appuyer sur les retours de mes proches pour toujours m’améliorer.
+                                La cuisine, et plus particulièrement la <strong>pâtisserie</strong>, occupe une place essentielle dans mon quotidien. Transmise par mon père, cette passion est pour moi une véritable école de précision où chaque gramme, chaque température et chaque étape compte pour obtenir le résultat attendu.
                             </p>
+                            <p>
+                                J’aime expérimenter de nouvelles recettes, ajuster les dosages et progresser à chaque essai. Le partage de mes créations avec mes proches tient une place toute particulière : j’accorde beaucoup d’importance à leurs retours constructifs, qui me permettent d’affiner ma technique et de viser l’amélioration continue — une démarche identique à l’itération sur un modèle de données.
+                            </p>
+                            <div class="passion-takeaways">
+                                <span class="takeaway-tag"><i class="fas fa-balance-scale"></i> Rigueur & précision</span>
+                                <span class="takeaway-tag"><i class="fas fa-hourglass-half"></i> Patience & méthode</span>
+                                <span class="takeaway-tag"><i class="fas fa-sync-alt"></i> Amélioration par le feedback</span>
+                            </div>
                         </div>
-                        <div class="passion-takeaways">
-                            <span class="takeaway-tag"><i class="fas fa-check"></i> Rigueur & précision</span>
-                            <span class="takeaway-tag"><i class="fas fa-check"></i> Patience & méthode</span>
-                            <span class="takeaway-tag"><i class="fas fa-check"></i> Amélioration continue</span>
+
+                        <!-- Tableau visuel Pâtisserie + Stickers -->
+                        <div class="passion-visual-board">
+                            <!-- Sticker Macaron -->
+                            <div class="sticker" style="top: 16px; right: 16px; transform: rotate(7deg);">
+                                <svg viewBox="0 0 36 36" fill="none">
+                                    <rect x="6" y="10" width="24" height="6" rx="3" fill="#d4a3a3"/>
+                                    <rect x="5" y="16" width="26" height="4" rx="2" fill="#f7e8e4"/>
+                                    <rect x="6" y="20" width="24" height="6" rx="3" fill="#d4a3a3"/>
+                                </svg>
+                                <span>Fait Maison</span>
+                            </div>
+
+                            <!-- Sticker Fouet de cuisine -->
+                            <div class="sticker" style="bottom: 16px; left: 16px; transform: rotate(-6deg);">
+                                <svg viewBox="0 0 36 36" fill="none">
+                                    <path d="M10 26L16 20" stroke="#6d5652" stroke-width="3" stroke-linecap="round"/>
+                                    <ellipse cx="22" cy="14" rx="5" ry="9" transform="rotate(45 22 14)" stroke="#d4a3a3" stroke-width="2"/>
+                                    <ellipse cx="22" cy="14" rx="2.5" ry="9" transform="rotate(45 22 14)" stroke="#9e6b6b" stroke-width="1.5"/>
+                                </svg>
+                                <span>Précision au gramme</span>
+                            </div>
+
+                            <!-- Carte centrale illustrée -->
+                            <div class="visual-card-center pastry-theme">
+                                <svg class="hero-svg" viewBox="0 0 96 96" fill="none">
+                                    <!-- Assiette -->
+                                    <ellipse cx="48" cy="76" rx="34" ry="7" fill="#ffffff" opacity="0.85"/>
+                                    <!-- Base gâteau -->
+                                    <rect x="24" y="46" width="48" height="26" rx="6" fill="#d4a3a3"/>
+                                    <rect x="24" y="56" width="48" height="5" fill="#fff5f2"/>
+                                    <!-- Glaçage -->
+                                    <path d="M22 48C22 43 26 40 31 40H65C70 40 74 43 74 48C74 51 71 53 68 51C65 49 62 54 58 51C54 48 51 54 48 51C45 48 41 54 37 51C33 48 30 53 27 51C24 49 22 51 22 48Z" fill="#ffffff"/>
+                                    <!-- Fraise / Cerise au sommet -->
+                                    <circle cx="48" cy="33" r="7" fill="#b84a58"/>
+                                    <path d="M48 26C48 22 52 20 55 21" stroke="#4d7c58" stroke-width="2.5" stroke-linecap="round"/>
+                                </svg>
+                                <div class="visual-card-caption">Atelier Pâtisserie</div>
+                                <div class="visual-card-sub">Créativité & Exigence</div>
+                            </div>
                         </div>
                     </article>
 
-                    <!-- Passion 3 : Dessin -->
-                    <article class="passion-card">
-                        <div>
-                            <div class="passion-top">
-                                <div class="passion-icon-wrap"><i class="fas fa-palette"></i></div>
-                                <span class="passion-origin"><i class="fas fa-seedling"></i> Défi personnel</span>
+                    <!-- =========================================================
+                         PASSION 3 : DESSIN + STICKERS CARNET & PALETTE
+                         ========================================================= -->
+                    <article class="passion-showcase">
+                        <div class="passion-content">
+                            <div class="passion-meta">
+                                <div class="passion-badge-icon"><i class="fas fa-palette"></i></div>
+                                <span class="passion-origin"><i class="fas fa-seedling"></i> Défi personnel & régularité</span>
                             </div>
                             <h3>Le Dessin</h3>
                             <p>
-                                Passion plus récente mais très significative : sans facilité naturelle au départ, j’ai développé mon niveau par le travail et la régularité. C’est l’activité qui me met le plus au défi et m’entraîne à garder mon calme face aux imprévus, prendre du recul avec lucidité et recommencer si nécessaire.
+                                Le dessin est une passion plus récente dans mon parcours, mais tout aussi structurante. N’ayant aucune facilité naturelle dans ce domaine au départ, j’ai choisi d’en faire un véritable terrain de progression personnelle en développant mon niveau par le travail, l’observation des proportions et la régularité.
                             </p>
+                            <p>
+                                C’est sans doute la passion qui me confronte le plus à la frustration, mais c’est aussi celle qui m’apporte le plus : elle m’entraîne à <strong>réagir avec calme aux imprévus</strong>, à garder ma lucidité lorsque le trait ne rend pas comme prévu, et à prendre le recul nécessaire pour effacer et recommencer avec méthode. Une résilience indispensable face aux problèmes complexes en programmation et en analyse de données.
+                            </p>
+                            <div class="passion-takeaways">
+                                <span class="takeaway-tag"><i class="fas fa-mountain"></i> Persévérance long terme</span>
+                                <span class="takeaway-tag"><i class="fas fa-shield-alt"></i> Sang-froid face aux imprévus</span>
+                                <span class="takeaway-tag"><i class="fas fa-eye"></i> Lucidité & prise de recul</span>
+                            </div>
                         </div>
-                        <div class="passion-takeaways">
-                            <span class="takeaway-tag"><i class="fas fa-check"></i> Persévérance</span>
-                            <span class="takeaway-tag"><i class="fas fa-check"></i> Sang-froid face aux imprévus</span>
-                            <span class="takeaway-tag"><i class="fas fa-check"></i> Lucidité & recul</span>
+
+                        <!-- Tableau visuel Dessin + Stickers -->
+                        <div class="passion-visual-board">
+                            <!-- Sticker Palette -->
+                            <div class="sticker" style="top: 16px; left: 16px; transform: rotate(-6deg);">
+                                <svg viewBox="0 0 36 36" fill="none">
+                                    <path d="M18 6C10.5 6 5 11.5 5 18.5C5 25 10 29 15.5 29C17.5 29 18.5 27.5 18.5 26C18.5 24.5 19.5 23.5 21 23.5H24C28.5 23.5 31 20.5 31 16.5C31 10.5 25 6 18 6Z" fill="#f2dfd3" stroke="#d4a3a3" stroke-width="1.8"/>
+                                    <circle cx="12" cy="15" r="2.2" fill="#d4a3a3"/>
+                                    <circle cx="18" cy="12" r="2.2" fill="#a882dd"/>
+                                    <circle cx="24" cy="15" r="2.2" fill="#7da88b"/>
+                                </svg>
+                                <span>Progression continue</span>
+                            </div>
+
+                            <!-- Sticker Crayon Graphite -->
+                            <div class="sticker" style="bottom: 16px; right: 16px; transform: rotate(7deg);">
+                                <svg viewBox="0 0 36 36" fill="none">
+                                    <path d="M8 28L10 21L24 7L29 12L15 26L8 28Z" fill="#e7c8c8" stroke="#6d5652" stroke-width="1.8"/>
+                                    <path d="M22 9L27 14" stroke="#6d5652" stroke-width="1.8"/>
+                                </svg>
+                                <span>Patience & Trait</span>
+                            </div>
+
+                            <!-- Carte centrale Carnet de croquis -->
+                            <div class="visual-card-center sketch-theme">
+                                <svg class="hero-svg" viewBox="0 0 96 96" fill="none">
+                                    <!-- Carnet -->
+                                    <rect x="22" y="16" width="52" height="64" rx="6" fill="#ffffff" stroke="#c9b8a6" stroke-width="2.5"/>
+                                    <!-- Spirales -->
+                                    <line x1="19" y1="26" x2="25" y2="26" stroke="#8c7a6b" stroke-width="2.5" stroke-linecap="round"/>
+                                    <line x1="19" y1="38" x2="25" y2="38" stroke="#8c7a6b" stroke-width="2.5" stroke-linecap="round"/>
+                                    <line x1="19" y1="50" x2="25" y2="50" stroke="#8c7a6b" stroke-width="2.5" stroke-linecap="round"/>
+                                    <line x1="19" y1="62" x2="25" y2="62" stroke="#8c7a6b" stroke-width="2.5" stroke-linecap="round"/>
+                                    <!-- Esquisse géométrique & courbe -->
+                                    <circle cx="49" cy="44" r="14" stroke="#d4a3a3" stroke-width="2" stroke-dasharray="4 3"/>
+                                    <path d="M35 62C41 50 55 50 63 62" stroke="#5c5046" stroke-width="2.2" stroke-linecap="round"/>
+                                    <!-- Crayon posé -->
+                                    <path d="M58 24L74 40" stroke="#a882dd" stroke-width="4" stroke-linecap="round"/>
+                                </svg>
+                                <div class="visual-card-caption">Carnet de Croquis</div>
+                                <div class="visual-card-sub">Calme & Persévérance</div>
+                            </div>
                         </div>
                     </article>
 
-                    <!-- Passion 4 : Marche & Bien-être -->
-                    <article class="passion-card">
-                        <div>
-                            <div class="passion-top">
-                                <div class="passion-icon-wrap"><i class="fas fa-walking"></i></div>
-                                <span class="passion-origin"><i class="fas fa-leaf"></i> Équilibre quotidien</span>
+                    <!-- =========================================================
+                         PASSION 4 : MARCHE & BIEN-ÊTRE + STICKERS NATURE
+                         ========================================================= -->
+                    <article class="passion-showcase reverse">
+                        <div class="passion-content">
+                            <div class="passion-meta">
+                                <div class="passion-badge-icon"><i class="fas fa-walking"></i></div>
+                                <span class="passion-origin"><i class="fas fa-leaf"></i> Hygiène de vie & sérénité</span>
                             </div>
                             <h3>La Marche & le Bien-être</h3>
                             <p>
-                                Consciente de l’importance de l’équilibre physique et mental, je mets un point d’honneur à m’entretenir régulièrement. Quel que soit mon emploi du temps, je garde toujours un moment pour marcher, me balader et prendre l’air afin de me recentrer et aborder mes projets avec sérénité.
+                                En dehors de mes passions artistiques et manuelles, le sport de compétition n’a jamais été un domaine dans lequel je me suis particulièrement illustrée. Cependant, pleinement consciente de l’importance de l’équilibre physique et mental, je mets un point d’honneur à m’entretenir régulièrement.
                             </p>
+                            <p>
+                                Quel que soit mon emploi du temps — même en période intense de projets ou d’examens — je garde toujours un moment pour <strong>marcher, me balader et prendre l’air</strong>. Ces instants de respiration jouent un rôle clé dans mon équilibre quotidien : ils me permettent de m’éloigner des écrans, de me recentrer et de revenir sur mes analyses avec un regard neuf et apaisé.
+                            </p>
+                            <div class="passion-takeaways">
+                                <span class="takeaway-tag"><i class="fas fa-spa"></i> Équilibre physique & mental</span>
+                                <span class="takeaway-tag"><i class="fas fa-battery-full"></i> Gestion durable de l'énergie</span>
+                                <span class="takeaway-tag"><i class="fas fa-compass"></i> Recentrage & clarté d'esprit</span>
+                            </div>
                         </div>
-                        <div class="passion-takeaways">
-                            <span class="takeaway-tag"><i class="fas fa-check"></i> Équilibre personnel</span>
-                            <span class="takeaway-tag"><i class="fas fa-check"></i> Gestion de la charge</span>
-                            <span class="takeaway-tag"><i class="fas fa-check"></i> Recentrage</span>
+
+                        <!-- Tableau visuel Nature & Marche + Stickers -->
+                        <div class="passion-visual-board">
+                            <!-- Sticker Boussole / Plein air -->
+                            <div class="sticker" style="top: 16px; right: 16px; transform: rotate(6deg);">
+                                <svg viewBox="0 0 36 36" fill="none">
+                                    <circle cx="18" cy="18" r="12" fill="#e6f2ea" stroke="#5b8c6b" stroke-width="2"/>
+                                    <polygon points="18,10 21,18 18,26 15,18" fill="#d4a3a3"/>
+                                    <circle cx="18" cy="18" r="2" fill="#ffffff"/>
+                                </svg>
+                                <span>Grand Air</span>
+                            </div>
+
+                            <!-- Sticker Feuilles -->
+                            <div class="sticker" style="bottom: 16px; left: 16px; transform: rotate(-6deg);">
+                                <svg viewBox="0 0 36 36" fill="none">
+                                    <path d="M10 26C10 15 18 9 27 9C27 18 21 26 10 26Z" fill="#7da88b"/>
+                                    <path d="M10 26L22 14" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+                                </svg>
+                                <span>Équilibre Mental</span>
+                            </div>
+
+                            <!-- Carte centrale Sentier & Soleil -->
+                            <div class="visual-card-center walk-theme">
+                                <svg class="hero-svg" viewBox="0 0 96 96" fill="none">
+                                    <!-- Soleil doux -->
+                                    <circle cx="64" cy="28" r="10" fill="#f2c57c"/>
+                                    <!-- Collines -->
+                                    <path d="M14 66C24 48 42 48 54 66H14Z" fill="#7da88b"/>
+                                    <path d="M38 66C50 44 70 44 82 66H38Z" fill="#5b8c6b"/>
+                                    <!-- Sentier sinueux -->
+                                    <path d="M44 66C44 60 52 58 50 52" stroke="#f8f6f4" stroke-width="3.5" stroke-linecap="round"/>
+                                    <!-- Arbre stylisé -->
+                                    <rect x="27" y="54" width="3" height="12" fill="#5c4738"/>
+                                    <circle cx="28.5" cy="49" r="7" fill="#4d7c58"/>
+                                </svg>
+                                <div class="visual-card-caption">Balade & Respiration</div>
+                                <div class="visual-card-sub">Sérénité au quotidien</div>
+                            </div>
                         </div>
                     </article>
+
                 </div>
             </section>
 
