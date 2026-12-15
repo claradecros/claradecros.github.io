@@ -40,12 +40,13 @@
             --white: #ffffff;
             --nav-bg: rgba(255, 255, 255, 0.82);
             --nav-border: rgba(255, 255, 255, 0.95);
-            --card-bg: rgba(255, 255, 255, 0.68);
-            --card-border: rgba(255, 255, 255, 0.92);
+            --card-bg: rgba(255, 255, 255, 0.72);
+            --card-strong: rgba(255, 255, 255, 0.86);
+            --card-border: rgba(255, 255, 255, 0.94);
             --pill-bg: linear-gradient(135deg, var(--rose-soft), rgba(232, 223, 216, 0.85));
             --pill-border: rgba(212, 163, 163, 0.45);
             --shadow-color: rgba(47, 47, 47, 0.08);
-            --glow-color: rgba(212, 163, 163, 0.22);
+            --glow-color: rgba(212, 163, 163, 0.24);
             --radial-1: #e7c8c8;
             --radial-2: #d4a3a3;
             --radial-3: #e8dfd8;
@@ -61,8 +62,9 @@
             --white: #241d35;
             --nav-bg: rgba(29, 23, 44, 0.78);
             --nav-border: rgba(168, 130, 221, 0.28);
-            --card-bg: rgba(28, 22, 42, 0.72);
-            --card-border: rgba(168, 130, 221, 0.25);
+            --card-bg: rgba(28, 22, 42, 0.74);
+            --card-strong: rgba(36, 28, 54, 0.88);
+            --card-border: rgba(168, 130, 221, 0.26);
             --pill-bg: linear-gradient(135deg, rgba(168, 130, 221, 0.34), rgba(108, 77, 156, 0.42));
             --pill-border: rgba(196, 167, 240, 0.42);
             --shadow-color: rgba(6, 4, 12, 0.45);
@@ -114,7 +116,6 @@
             pointer-events: none;
         }
 
-        /* Voile lumineux subtil lors du changement de page */
         .page-transition-veil {
             position: fixed;
             inset: 0;
@@ -280,329 +281,551 @@
             z-index: 2;
             min-height: 100vh;
             display: flex;
+            flex-direction: column;
             align-items: center;
-            justify-content: center;
-            padding: 128px 6vw 60px;
+            padding: 128px 6vw 72px;
             will-change: transform, opacity, filter;
         }
 
         .profil-wrapper {
             width: 100%;
-            max-width: 980px;
+            max-width: 1020px;
             display: flex;
             flex-direction: column;
-            gap: 20px;
+            gap: 28px;
         }
 
-        /* Entrée chorégraphiée en cascade depuis la droite */
-        body.enter-from-right .profil-hero-card {
+        /* Transitions de page */
+        body.enter-from-right .anim-block {
             animation: slideInRight 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
         }
-        body.enter-from-right .profil-columns {
-            animation: slideInRight 0.78s cubic-bezier(0.16, 1, 0.3, 1) 0.06s both;
-        }
-        body.enter-from-right .pillars-row {
-            animation: slideInRight 0.84s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
-        }
-
-        /* Entrée depuis la gauche (si on vient de Projets / Bilan / Contact) */
-        body.enter-from-left .profil-hero-card {
+        body.enter-from-left .anim-block {
             animation: slideInLeft 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
         }
-        body.enter-from-left .profil-columns {
-            animation: slideInLeft 0.78s cubic-bezier(0.16, 1, 0.3, 1) 0.06s both;
-        }
-        body.enter-from-left .pillars-row {
-            animation: slideInLeft 0.84s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
-        }
-
-        body.enter-default .profil-hero-card {
+        body.enter-default .anim-block {
             animation: softFadeUp 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
         }
-        body.enter-default .profil-columns {
-            animation: softFadeUp 0.78s cubic-bezier(0.16, 1, 0.3, 1) 0.06s both;
-        }
-        body.enter-default .pillars-row {
-            animation: softFadeUp 0.84s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
-        }
+        .anim-delay-1 { animation-delay: 0.06s !important; }
+        .anim-delay-2 { animation-delay: 0.12s !important; }
 
-        /* Sortie fluide vers la droite (retour Accueil) */
-        body.leave-to-left .profil-hero-card {
-            animation: slideOutRight 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        body.leave-to-left .anim-block {
+            animation: slideOutRight 0.46s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
-        body.leave-to-left .profil-columns {
-            animation: slideOutRight 0.52s cubic-bezier(0.16, 1, 0.3, 1) 0.03s forwards;
-        }
-        body.leave-to-left .pillars-row {
-            animation: slideOutRight 0.56s cubic-bezier(0.16, 1, 0.3, 1) 0.06s forwards;
-        }
-
-        /* Sortie fluide vers la gauche (vers Projets / Bilan / Contact) */
-        body.leave-to-right .profil-hero-card {
-            animation: slideOutLeft 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-        body.leave-to-right .profil-columns {
-            animation: slideOutLeft 0.52s cubic-bezier(0.16, 1, 0.3, 1) 0.03s forwards;
-        }
-        body.leave-to-right .pillars-row {
-            animation: slideOutLeft 0.56s cubic-bezier(0.16, 1, 0.3, 1) 0.06s forwards;
+        body.leave-to-right .anim-block {
+            animation: slideOutLeft 0.46s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
         @keyframes slideInRight {
-            from {
-                opacity: 0;
-                transform: translateX(110px) scale(0.97);
-                filter: blur(6px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0) scale(1);
-                filter: blur(0);
-            }
+            from { opacity: 0; transform: translateX(95px) scale(0.98); filter: blur(5px); }
+            to { opacity: 1; transform: translateX(0) scale(1); filter: blur(0); }
         }
         @keyframes slideInLeft {
-            from {
-                opacity: 0;
-                transform: translateX(-110px) scale(0.97);
-                filter: blur(6px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0) scale(1);
-                filter: blur(0);
-            }
+            from { opacity: 0; transform: translateX(-95px) scale(0.98); filter: blur(5px); }
+            to { opacity: 1; transform: translateX(0) scale(1); filter: blur(0); }
         }
         @keyframes slideOutRight {
-            to {
-                opacity: 0;
-                transform: translateX(120px) scale(0.96);
-                filter: blur(6px);
-            }
+            to { opacity: 0; transform: translateX(100px) scale(0.97); filter: blur(5px); }
         }
         @keyframes slideOutLeft {
-            to {
-                opacity: 0;
-                transform: translateX(-120px) scale(0.96);
-                filter: blur(6px);
-            }
+            to { opacity: 0; transform: translateX(-100px) scale(0.97); filter: blur(5px); }
         }
         @keyframes softFadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(22px) scale(0.98);
-                filter: blur(4px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-                filter: blur(0);
-            }
+            from { opacity: 0; transform: translateY(20px) scale(0.98); filter: blur(4px); }
+            to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
         }
 
-        /* Bannière d'en-tête */
-        .profil-hero-card {
+        /* =========================================================
+           1. CARTE D'INTRODUCTION
+           ========================================================= */
+        .intro-card {
             position: relative;
-            padding: 30px 38px;
+            padding: 34px 42px;
             border-radius: 30px;
             background: var(--card-bg);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
             border: 1px solid var(--card-border);
             box-shadow: 0 22px 48px -18px var(--shadow-color), 0 6px 20px var(--glow-color);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 24px;
-            flex-wrap: wrap;
-            will-change: transform, opacity, filter;
         }
 
-        .profil-hero-card::before {
+        .intro-card::before {
             content: "";
             position: absolute;
-            top: 28px;
-            bottom: 28px;
+            top: 32px;
+            bottom: 32px;
             left: 0;
             width: 4px;
             border-radius: 0 4px 4px 0;
             background: linear-gradient(180deg, var(--rose), var(--rose-soft), var(--beige));
         }
 
-        .profil-title-group h1 {
+        .intro-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .intro-card h1 {
             font-family: 'Playfair Display', serif;
-            font-size: clamp(1.85rem, 2.8vw, 2.35rem);
+            font-size: clamp(1.9rem, 3vw, 2.45rem);
             font-weight: 700;
             margin: 0;
             line-height: 1.15;
         }
 
-        .profil-title-group h1 span {
+        .intro-card h1 span {
             color: var(--rose);
             font-style: italic;
             font-weight: 600;
         }
 
-        .profil-subtitle {
-            margin: 8px 0 0;
-            font-size: 0.92rem;
-            opacity: 0.88;
+        .badges-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
         }
 
-        .back-home-btn {
-            border: 1px solid var(--pill-border);
-            background: var(--pill-bg);
-            color: var(--text);
-            font-family: 'Poppins', sans-serif;
-            font-size: 0.86rem;
-            font-weight: 500;
-            padding: 11px 20px;
-            border-radius: 999px;
-            cursor: pointer;
+        .badge-but {
             display: inline-flex;
             align-items: center;
-            gap: 9px;
-            box-shadow: 0 6px 16px var(--glow-color);
-            transition: transform 0.25s ease;
+            gap: 8px;
+            padding: 8px 15px;
+            border-radius: 999px;
+            background: var(--pill-bg);
+            border: 1px solid var(--pill-border);
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text);
         }
 
-        .back-home-btn:hover {
-            transform: translateX(-4px);
-        }
-
-        .back-home-btn i {
+        .badge-but i {
             color: var(--rose);
         }
 
-        /* Grille principale en 2 colonnes */
-        .profil-columns {
-            display: grid;
-            grid-template-columns: 1.15fr 0.85fr;
-            gap: 20px;
-            will-change: transform, opacity, filter;
+        .intro-card p {
+            margin: 0;
+            font-size: 0.94rem;
+            line-height: 1.74;
+            opacity: 0.93;
         }
 
-        .glass-box {
-            padding: 28px 30px;
-            border-radius: 28px;
+        /* =========================================================
+           2. FRISE CHRONOLOGIQUE DYNAMIQUE (PARCOURS)
+           ========================================================= */
+        .timeline-section {
+            padding: 36px 40px;
+            border-radius: 30px;
             background: var(--card-bg);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
             border: 1px solid var(--card-border);
-            box-shadow: 0 18px 40px -16px var(--shadow-color), 0 4px 16px var(--glow-color);
-            transition: transform 0.3s ease;
+            box-shadow: 0 22px 48px -18px var(--shadow-color), 0 6px 20px var(--glow-color);
         }
 
-        .glass-box:hover {
-            transform: translateY(-3px);
-        }
-
-        .box-header {
+        .section-heading {
             display: flex;
             align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
             gap: 12px;
-            margin-bottom: 18px;
+            margin-bottom: 28px;
         }
 
-        .box-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 13px;
+        .section-title-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .section-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
             background: var(--pill-bg);
             border: 1px solid var(--pill-border);
             display: flex;
             align-items: center;
             justify-content: center;
             color: var(--rose);
-            font-size: 16px;
+            font-size: 18px;
             flex-shrink: 0;
         }
 
-        .box-header h2 {
+        .section-heading h2 {
             font-family: 'Playfair Display', serif;
-            font-size: 1.28rem;
+            font-size: 1.55rem;
             margin: 0;
         }
 
-        /* Frise de parcours */
-        .timeline {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-            position: relative;
-            padding-left: 18px;
-            border-left: 2px solid var(--pill-border);
+        .section-heading h2 span {
+            color: var(--rose);
+            font-style: italic;
         }
 
-        .timeline-item {
-            position: relative;
-        }
-
-        .timeline-item::before {
-            content: "";
-            position: absolute;
-            left: -23px;
-            top: 5px;
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--rose);
-            box-shadow: 0 0 0 4px var(--card-bg);
-        }
-
-        .timeline-date {
-            display: inline-block;
-            font-size: 0.75rem;
+        .step-indicator {
+            font-size: 0.82rem;
             font-weight: 600;
             color: var(--rose);
+            background: var(--pill-bg);
+            border: 1px solid var(--pill-border);
+            padding: 6px 14px;
+            border-radius: 999px;
+        }
+
+        /* Barre horizontale de frise interactive */
+        .chrono-track-wrapper {
+            position: relative;
+            margin-bottom: 30px;
+            padding: 0 12px;
+        }
+
+        .chrono-line-bg {
+            position: absolute;
+            top: 23px;
+            left: 44px;
+            right: 44px;
+            height: 3px;
+            background: var(--beige);
+            border-radius: 999px;
+            z-index: 0;
+        }
+
+        .chrono-line-fill {
+            position: absolute;
+            top: 23px;
+            left: 44px;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--rose), var(--rose-soft));
+            border-radius: 999px;
+            z-index: 1;
+            transition: width 0.48s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .chrono-nodes {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .chrono-node {
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 10px;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            color: var(--text);
+        }
+
+        .node-dot {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: var(--card-strong);
+            border: 2px solid var(--pill-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--rose);
+            font-size: 16px;
+            box-shadow: 0 6px 16px var(--shadow-color);
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .chrono-node:hover .node-dot {
+            transform: scale(1.1);
+            border-color: var(--rose);
+        }
+
+        .chrono-node.passed .node-dot {
+            border-color: var(--rose);
+            background: var(--pill-bg);
+        }
+
+        .chrono-node.active .node-dot {
+            transform: scale(1.16);
+            background: linear-gradient(135deg, var(--rose), var(--rose-soft));
+            color: #ffffff;
+            border-color: var(--rose);
+            box-shadow: 0 8px 24px var(--glow-color);
+        }
+
+        .node-era {
+            font-size: 0.75rem;
+            font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.04em;
-            margin-bottom: 3px;
+            color: var(--rose);
+            opacity: 0.85;
+            transition: opacity 0.3s ease;
         }
 
-        .timeline-item h3 {
-            font-size: 0.96rem;
+        .node-label {
+            font-size: 0.84rem;
+            font-weight: 500;
+            line-height: 1.3;
+            max-width: 175px;
+            opacity: 0.78;
+            transition: opacity 0.3s ease, font-weight 0.3s ease;
+        }
+
+        .chrono-node.active .node-era,
+        .chrono-node.active .node-label {
+            opacity: 1;
             font-weight: 600;
-            margin: 0 0 4px;
         }
 
-        .timeline-item p {
-            font-size: 0.85rem;
-            line-height: 1.58;
-            margin: 0;
-            opacity: 0.88;
+        /* Panneau détaillé de l'étape active */
+        .chrono-detail-box {
+            position: relative;
+            padding: 28px 32px;
+            border-radius: 24px;
+            background: var(--card-strong);
+            border: 1px solid var(--pill-border);
+            box-shadow: 0 12px 30px -14px var(--shadow-color);
+            transition: opacity 0.28s ease, transform 0.28s ease;
         }
 
-        /* Compétences & Outils */
-        .skills-group {
-            margin-bottom: 16px;
+        .chrono-detail-box.switching {
+            opacity: 0;
+            transform: translateY(8px);
         }
 
-        .skills-group:last-child {
-            margin-bottom: 0;
+        .detail-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 12px;
         }
 
-        .skills-label {
-            font-size: 0.8rem;
+        .detail-tag {
+            font-size: 0.78rem;
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.05em;
             color: var(--rose);
-            margin-bottom: 8px;
-            display: block;
         }
 
-        .chips-wrap {
+        .detail-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.32rem;
+            margin: 4px 0 0;
+        }
+
+        .detail-body {
+            font-size: 0.92rem;
+            line-height: 1.74;
+            margin: 0 0 18px;
+            opacity: 0.93;
+        }
+
+        .detail-highlights {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
+            margin-bottom: 20px;
         }
 
-        .chip {
-            font-size: 0.82rem;
+        .highlight-pill {
+            font-size: 0.8rem;
             font-weight: 500;
             padding: 6px 13px;
             border-radius: 999px;
             background: var(--pill-bg);
+            border: 1px solid var(--pill-border);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .highlight-pill i {
+            color: var(--rose);
+            font-size: 0.75rem;
+        }
+
+        .chrono-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-top: 1px solid var(--pill-border);
+            padding-top: 16px;
+        }
+
+        .chrono-btn {
+            border: 1px solid var(--pill-border);
+            background: var(--pill-bg);
+            color: var(--text);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.84rem;
+            font-weight: 500;
+            padding: 9px 18px;
+            border-radius: 999px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.25s ease, opacity 0.25s ease;
+        }
+
+        .chrono-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+        }
+
+        .chrono-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .chrono-btn i {
+            color: var(--rose);
+        }
+
+        /* =========================================================
+           3. SECTION PASSIONS (4 CARTES BIEN SÉPARÉES)
+           ========================================================= */
+        .passions-section {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .passions-header-card {
+            padding: 26px 36px;
+            border-radius: 28px;
+            background: var(--card-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--card-border);
+            box-shadow: 0 18px 40px -16px var(--shadow-color), 0 4px 16px var(--glow-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .passions-header-card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.55rem;
+            margin: 0;
+        }
+
+        .passions-header-card h2 span {
+            color: var(--rose);
+            font-style: italic;
+        }
+
+        .passions-header-card p {
+            margin: 6px 0 0;
+            font-size: 0.9rem;
+            opacity: 0.88;
+        }
+
+        /* Grille 2x2 de cartes distinctes et aérées */
+        .passions-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .passion-card {
+            position: relative;
+            padding: 30px 32px;
+            border-radius: 28px;
+            background: var(--card-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--card-border);
+            box-shadow: 0 20px 44px -18px var(--shadow-color), 0 6px 18px var(--glow-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 18px;
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+
+        .passion-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--rose);
+            box-shadow: 0 26px 52px -18px var(--shadow-color), 0 8px 24px var(--glow-color);
+        }
+
+        .passion-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .passion-icon-wrap {
+            width: 52px;
+            height: 52px;
+            border-radius: 16px;
+            background: var(--pill-bg);
+            border: 1px solid var(--pill-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--rose);
+            font-size: 21px;
+            flex-shrink: 0;
+            transition: transform 0.35s ease;
+        }
+
+        .passion-card:hover .passion-icon-wrap {
+            transform: scale(1.08) rotate(-4deg);
+        }
+
+        .passion-origin {
+            font-size: 0.76rem;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: var(--pill-bg);
+            border: 1px solid var(--pill-border);
+            color: var(--rose);
+            white-space: nowrap;
+        }
+
+        .passion-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.32rem;
+            margin: 14px 0 10px;
+        }
+
+        .passion-card p {
+            margin: 0;
+            font-size: 0.9rem;
+            line-height: 1.7;
+            opacity: 0.92;
+        }
+
+        .passion-takeaways {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding-top: 14px;
+            border-top: 1px solid var(--pill-border);
+        }
+
+        .takeaway-tag {
+            font-size: 0.78rem;
+            font-weight: 500;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: var(--card-strong);
             border: 1px solid var(--pill-border);
             color: var(--text);
             display: inline-flex;
@@ -610,61 +833,19 @@
             gap: 6px;
         }
 
-        .chip i {
+        .takeaway-tag i {
             color: var(--rose);
-            font-size: 0.78rem;
-        }
-
-        /* Rangée inférieure de 3 piliers */
-        .pillars-row {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
-            will-change: transform, opacity, filter;
-        }
-
-        .pillar-card {
-            padding: 22px 24px;
-            border-radius: 24px;
-            background: var(--card-bg);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border: 1px solid var(--card-border);
-            box-shadow: 0 16px 36px -16px var(--shadow-color), 0 4px 14px var(--glow-color);
-            transition: transform 0.3s ease;
-        }
-
-        .pillar-card:hover {
-            transform: translateY(-3px);
-        }
-
-        .pillar-card h3 {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.08rem;
-            margin: 0 0 8px;
-            display: flex;
-            align-items: center;
-            gap: 9px;
-        }
-
-        .pillar-card h3 i {
-            color: var(--rose);
-            font-size: 0.95rem;
-        }
-
-        .pillar-card p {
-            margin: 0;
-            font-size: 0.84rem;
-            line-height: 1.6;
-            opacity: 0.9;
+            font-size: 0.72rem;
         }
 
         @media (max-width: 900px) {
             .nav-header { left: 14px; transform: none; width: calc(100% - 108px); }
             .theme-switch-wrapper { top: 15px; right: 14px; }
-            .profil-main { padding: 105px 18px 44px; }
-            .profil-columns { grid-template-columns: 1fr; }
-            .pillars-row { grid-template-columns: 1fr; }
+            .profil-main { padding: 105px 18px 50px; }
+            .intro-card, .timeline-section { padding: 26px 22px; }
+            .chrono-nodes { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+            .chrono-line-bg, .chrono-line-fill { display: none; }
+            .passions-grid { grid-template-columns: 1fr; }
         }
 
         @media (max-width: 620px) {
@@ -711,103 +892,174 @@
         </nav>
     </header>
 
-    <!-- Contenu de la page Profil -->
+    <!-- Contenu principal -->
     <main class="profil-main">
         <div class="profil-wrapper">
 
-            <!-- En-tête -->
-            <section class="profil-hero-card">
-                <div class="profil-title-group">
-                    <h1>Mon <span>Profil</span> & Parcours</h1>
-                    <p class="profil-subtitle">
-                        Étudiante en BUT Science des données — Passionnée par l'analyse statistique, la modélisation et la valorisation de la donnée.
-                    </p>
+            <!-- 1. Introduction -->
+            <section class="intro-card anim-block">
+                <div class="intro-top">
+                    <h1>Mon <span>Profil</span> & Mon Parcours</h1>
+                    <div class="badges-row">
+                        <span class="badge-but"><i class="fas fa-university"></i> BUT Science des données · 3ᵉ année (Université de Poitiers)</span>
+                        <span class="badge-but"><i class="fas fa-graduation-cap"></i> Candidature Master</span>
+                    </div>
                 </div>
-                <button class="back-home-btn" type="button" onclick="smoothNavigate('index.html', 'left', document.getElementById('navHomeBtn'))">
-                    <i class="fas fa-arrow-left"></i> Retour à l'accueil
-                </button>
+                <p>
+                    Actuellement en <strong>troisième année de BUT Science des données</strong> à l’Université de Poitiers, je souhaite à travers ce portfolio démontrer mes capacités d’analyse, ma rigueur méthodologique et ma maturité professionnelle en vue d’intégrer un <strong>Master</strong>. Découvrez ici les étapes clés qui ont forgé mon évolution ainsi que les passions qui nourrissent mon équilibre et ma façon de penser.
+                </p>
             </section>
 
-            <!-- Parcours + Compétences -->
-            <section class="profil-columns">
-                <!-- Colonne Parcours -->
-                <article class="glass-box">
-                    <div class="box-header">
-                        <div class="box-icon"><i class="fas fa-graduation-cap"></i></div>
-                        <h2>Formation & Parcours</h2>
+            <!-- 2. Frise chronologique dynamique -->
+            <section class="timeline-section anim-block anim-delay-1">
+                <div class="section-heading">
+                    <div class="section-title-left">
+                        <div class="section-icon"><i class="fas fa-route"></i></div>
+                        <h2>Mon <span>Parcours</span> étape par étape</h2>
                     </div>
+                    <span class="step-indicator" id="stepCounter">Étape 1 / 4</span>
+                </div>
 
-                    <div class="timeline">
-                        <div class="timeline-item">
-                            <span class="timeline-date">En cours</span>
-                            <h3>BUT Science des données (SD)</h3>
-                            <p>Formation universitaire et professionnalisante axée sur le traitement statistique, l'informatique décisionnelle et l'aide à la décision.</p>
-                        </div>
-                        <div class="timeline-item">
-                            <span class="timeline-date">Projets & SAÉ</span>
-                            <h3>Mise en pratique sur données réelles</h3>
-                            <p>Conception de tableaux de bord, enquêtes statistiques, nettoyage de bases de données et restitution claire des résultats.</p>
-                        </div>
-                        <div class="timeline-item">
-                            <span class="timeline-date">Baccalauréat</span>
-                            <h3>Spécialités scientifiques & analytiques</h3>
-                            <p>Acquisition des bases mathématiques et méthodologiques indispensables à l'analyse quantitative.</p>
-                        </div>
-                    </div>
-                </article>
+                <!-- Piste horizontale cliquable -->
+                <div class="chrono-track-wrapper">
+                    <div class="chrono-line-bg"></div>
+                    <div class="chrono-line-fill" id="chronoLineFill"></div>
 
-                <!-- Colonne Compétences Techniques -->
-                <article class="glass-box">
-                    <div class="box-header">
-                        <div class="box-icon"><i class="fas fa-laptop-code"></i></div>
-                        <h2>Boîte à outils Data</h2>
-                    </div>
+                    <div class="chrono-nodes" id="chronoNodes">
+                        <button class="chrono-node active" type="button" data-step="0">
+                            <span class="node-dot"><i class="fas fa-feather-alt"></i></span>
+                            <span class="node-era">Origines</span>
+                            <span class="node-label">Sensibilité littéraire & artistique</span>
+                        </button>
 
-                    <div class="skills-group">
-                        <span class="skills-label">Langages & Programmation</span>
-                        <div class="chips-wrap">
-                            <span class="chip"><i class="fab fa-python"></i> Python</span>
-                            <span class="chip"><i class="fas fa-chart-line"></i> R / RStudio</span>
-                            <span class="chip"><i class="fas fa-database"></i> SQL</span>
-                            <span class="chip"><i class="fas fa-code"></i> HTML / CSS</span>
+                        <button class="chrono-node" type="button" data-step="1">
+                            <span class="node-dot"><i class="fas fa-microscope"></i></span>
+                            <span class="node-era">Lycée</span>
+                            <span class="node-label">Le rêve de médecine & dépassement</span>
+                        </button>
+
+                        <button class="chrono-node" type="button" data-step="2">
+                            <span class="node-dot"><i class="fas fa-compass"></i></span>
+                            <span class="node-era">Parcoursup</span>
+                            <span class="node-label">Un choix lucide & tourné vers l'avenir</span>
+                        </button>
+
+                        <button class="chrono-node" type="button" data-step="3">
+                            <span class="node-dot"><i class="fas fa-graduation-cap"></i></span>
+                            <span class="node-era">3ᵉ année · Master</span>
+                            <span class="node-label">BUT SD & ambition Master</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Carte dynamique de l'étape sélectionnée -->
+                <div class="chrono-detail-box" id="chronoDetailBox">
+                    <div class="detail-header">
+                        <div>
+                            <span class="detail-tag" id="detailTag">Étape 1 · Origines & sensibilité</span>
+                            <h3 class="detail-title" id="detailTitle">Observer, imaginer et apprivoiser les sciences</h3>
                         </div>
                     </div>
+                    <p class="detail-body" id="detailBody"></p>
+                    <div class="detail-highlights" id="detailHighlights"></div>
 
-                    <div class="skills-group">
-                        <span class="skills-label">Dataviz & Business Intelligence</span>
-                        <div class="chips-wrap">
-                            <span class="chip"><i class="fas fa-chart-pie"></i> Power BI</span>
-                            <span class="chip"><i class="fas fa-table"></i> Excel avancé</span>
-                            <span class="chip"><i class="fas fa-chart-area"></i> Tableau</span>
-                        </div>
+                    <div class="chrono-controls">
+                        <button class="chrono-btn" id="prevStepBtn" type="button">
+                            <i class="fas fa-arrow-left"></i> Étape précédente
+                        </button>
+                        <button class="chrono-btn" id="nextStepBtn" type="button">
+                            Étape suivante <i class="fas fa-arrow-right"></i>
+                        </button>
                     </div>
-
-                    <div class="skills-group">
-                        <span class="skills-label">Méthodes Statistiques</span>
-                        <div class="chips-wrap">
-                            <span class="chip">Statistiques descriptives</span>
-                            <span class="chip">Probabilités</span>
-                            <span class="chip">Régression</span>
-                            <span class="chip">Échantillonnage</span>
-                        </div>
-                    </div>
-                </article>
+                </div>
             </section>
 
-            <!-- 3 Piliers du profil -->
-            <section class="pillars-row">
-                <article class="pillar-card">
-                    <h3><i class="fas fa-search"></i> Rigueur analytique</h3>
-                    <p>Vérification de la qualité des données, détection d'anomalies et interprétation fiable des indicateurs.</p>
-                </article>
-                <article class="pillar-card">
-                    <h3><i class="fas fa-eye"></i> Esprit de synthèse</h3>
-                    <p>Capacité à traduire des chiffres complexes en visuels accessibles et utiles à la prise de décision.</p>
-                </article>
-                <article class="pillar-card">
-                    <h3><i class="fas fa-users"></i> Travail collaboratif</h3>
-                    <p>Gestion de projets en équipe, respect des délais et communication fluide à l'écrit comme à l'oral.</p>
-                </article>
+            <!-- 3. Mes Passions (4 cartes bien séparées) -->
+            <section class="passions-section anim-block anim-delay-2">
+                <div class="passions-header-card">
+                    <div>
+                        <h2>Les <span>passions</span> qui m’animent</h2>
+                        <p>Ancrées dans mon environnement familial et mes expériences personnelles, elles reflètent mes qualités humaines et ma méthode de travail.</p>
+                    </div>
+                </div>
+
+                <div class="passions-grid">
+                    <!-- Passion 1 : Cinéma -->
+                    <article class="passion-card">
+                        <div>
+                            <div class="passion-top">
+                                <div class="passion-icon-wrap"><i class="fas fa-film"></i></div>
+                                <span class="passion-origin"><i class="fas fa-heart"></i> Transmise en famille</span>
+                            </div>
+                            <h3>Le Cinéma & l’univers de l’épouvante</h3>
+                            <p>
+                                Issue d’une famille de cinéphiles, j’ai très tôt plongé dans le cinéma grâce à mon père et mon frère, avec un goût marqué pour les films d’horreur et d’épouvante. La création d’un <strong>blog</strong> sur lequel je rédige des analyses et des avis sur mes visionnages a renforcé ma capacité à structurer ma pensée et à argumenter avec clarté.
+                            </p>
+                        </div>
+                        <div class="passion-takeaways">
+                            <span class="takeaway-tag"><i class="fas fa-check"></i> Esprit critique</span>
+                            <span class="takeaway-tag"><i class="fas fa-check"></i> Structuration & argumentation</span>
+                            <span class="takeaway-tag"><i class="fas fa-check"></i> Sens de l'analyse</span>
+                        </div>
+                    </article>
+
+                    <!-- Passion 2 : Cuisine & Pâtisserie -->
+                    <article class="passion-card">
+                        <div>
+                            <div class="passion-top">
+                                <div class="passion-icon-wrap"><i class="fas fa-birthday-cake"></i></div>
+                                <span class="passion-origin"><i class="fas fa-heart"></i> Transmise par mon père</span>
+                            </div>
+                            <h3>La Cuisine & la Pâtisserie</h3>
+                            <p>
+                                Transmise par mon père, la pâtisserie occupe une place essentielle dans mon quotidien. Elle m’a appris la rigueur, la précision et la patience. J’aime expérimenter de nouvelles recettes, progresser à chaque essai, partager mes créations et m’appuyer sur les retours de mes proches pour toujours m’améliorer.
+                            </p>
+                        </div>
+                        <div class="passion-takeaways">
+                            <span class="takeaway-tag"><i class="fas fa-check"></i> Rigueur & précision</span>
+                            <span class="takeaway-tag"><i class="fas fa-check"></i> Patience & méthode</span>
+                            <span class="takeaway-tag"><i class="fas fa-check"></i> Amélioration continue</span>
+                        </div>
+                    </article>
+
+                    <!-- Passion 3 : Dessin -->
+                    <article class="passion-card">
+                        <div>
+                            <div class="passion-top">
+                                <div class="passion-icon-wrap"><i class="fas fa-palette"></i></div>
+                                <span class="passion-origin"><i class="fas fa-seedling"></i> Défi personnel</span>
+                            </div>
+                            <h3>Le Dessin</h3>
+                            <p>
+                                Passion plus récente mais très significative : sans facilité naturelle au départ, j’ai développé mon niveau par le travail et la régularité. C’est l’activité qui me met le plus au défi et m’entraîne à garder mon calme face aux imprévus, prendre du recul avec lucidité et recommencer si nécessaire.
+                            </p>
+                        </div>
+                        <div class="passion-takeaways">
+                            <span class="takeaway-tag"><i class="fas fa-check"></i> Persévérance</span>
+                            <span class="takeaway-tag"><i class="fas fa-check"></i> Sang-froid face aux imprévus</span>
+                            <span class="takeaway-tag"><i class="fas fa-check"></i> Lucidité & recul</span>
+                        </div>
+                    </article>
+
+                    <!-- Passion 4 : Marche & Bien-être -->
+                    <article class="passion-card">
+                        <div>
+                            <div class="passion-top">
+                                <div class="passion-icon-wrap"><i class="fas fa-walking"></i></div>
+                                <span class="passion-origin"><i class="fas fa-leaf"></i> Équilibre quotidien</span>
+                            </div>
+                            <h3>La Marche & le Bien-être</h3>
+                            <p>
+                                Consciente de l’importance de l’équilibre physique et mental, je mets un point d’honneur à m’entretenir régulièrement. Quel que soit mon emploi du temps, je garde toujours un moment pour marcher, me balader et prendre l’air afin de me recentrer et aborder mes projets avec sérénité.
+                            </p>
+                        </div>
+                        <div class="passion-takeaways">
+                            <span class="takeaway-tag"><i class="fas fa-check"></i> Équilibre personnel</span>
+                            <span class="takeaway-tag"><i class="fas fa-check"></i> Gestion de la charge</span>
+                            <span class="takeaway-tag"><i class="fas fa-check"></i> Recentrage</span>
+                        </div>
+                    </article>
+                </div>
             </section>
 
         </div>
@@ -864,7 +1116,103 @@
         }
 
         // =========================================================
-        // 1. MODE CLAIR / SOMBRE VIOLACÉ SYNCHRONISÉ
+        // 1. FRISE CHRONOLOGIQUE DYNAMIQUE
+        // =========================================================
+        (function initChronoTimeline() {
+            const stepsData = [
+                {
+                    tag: "Étape 1 · Origines & sensibilité",
+                    title: "Une sensibilité littéraire et artistique apprivoisant les sciences",
+                    body: "Depuis mon plus jeune âge, j’ai toujours eu une grande sensibilité pour les matières littéraires et artistiques : écrire, imaginer, analyser et laisser libre cours à ma créativité étaient mes terrains favoris. En grandissant, j’ai compris que les sciences occuperaient une place majeure dans ma scolarité. J’ai alors appris à m’adapter et à apprivoiser ces disciplines qui ne me venaient pas naturellement, sans jamais abandonner face aux difficultés. Cette persévérance m’a permis de gagner en confiance et de révéler des compétences insoupçonnées.",
+                    highlights: ["Créativité & esprit critique", "Capacité d'adaptation", "Persévérance face aux difficultés"]
+                },
+                {
+                    tag: "Étape 2 · Lycée & ambition",
+                    title: "Le rêve de médecine légale et le dépassement de soi",
+                    body: "Après avoir lu plusieurs ouvrages retraçant les expériences d’un célèbre médecin légiste français, je me suis découvert une véritable passion pour la médecine légale. Moi qui avais toujours été une élève dans la moyenne, je me suis fixé l’objectif ambitieux d’intégrer des études de médecine. Pour y parvenir, j’ai choisi des spécialités exigeantes à l’encontre de mes facilités (SVT et Physique-Chimie), suivi deux options supplémentaires et réalisé des stages pendant mes vacances pour prouver que j’étais capable d’atteindre mes ambitions.",
+                    highlights: ["Spécialités SVT & Physique-Chimie", "2 options supplémentaires", "Stages pendant les vacances"]
+                },
+                {
+                    tag: "Étape 3 · Parcoursup & déclic",
+                    title: "Acceptée en médecine, mais le choix lucide de la Science des données",
+                    body: "À la veille de la fermeture des vœux Parcoursup, j’ai ajouté le BUT Science des données de l’Université de Poitiers sur les conseils de mes parents. Bien que j’aie finalement été acceptée en médecine, j’ai pris le temps d’une réflexion honnête sur ce qui correspondait vraiment à mon tempérament et à ma vision de l’avenir. J’ai choisi de rester lucide et d’emprunter une voie moderne, polyvalente et tournée vers l’avenir, à l’heure où la donnée et l’intelligence artificielle transforment les métiers.",
+                    highlights: ["Admission en médecine obtenue", "Réflexion lucide sur mon avenir", "Ouverture vers la Data & l'IA"]
+                },
+                {
+                    tag: "Étape 4 · 3ᵉ année & objectif Master",
+                    title: "3ᵉ année de BUT Science des données : prête à relever le défi d’un Master",
+                    body: "Aujourd’hui en troisième année de BUT Science des données à l’Université de Poitiers, je mesure combien ce choix m’a permis de m’épanouir et de bâtir un socle solide en statistique, programmation et aide à la décision. La double culture que j’ai développée — alliant rigueur scientifique acquise par le travail et finesse d’analyse, de synthèse et de communication — constitue aujourd’hui mon principal atout pour poursuivre mes études en Master et m’y investir pleinement.",
+                    highlights: ["3ᵉ année · Université de Poitiers", "Objectif poursuite d'études en Master", "Double compétence Data & communication"]
+                }
+            ];
+
+            let currentStep = 0;
+            const nodes = Array.from(document.querySelectorAll('.chrono-node'));
+            const lineFill = document.getElementById('chronoLineFill');
+            const detailBox = document.getElementById('chronoDetailBox');
+            const detailTag = document.getElementById('detailTag');
+            const detailTitle = document.getElementById('detailTitle');
+            const detailBody = document.getElementById('detailBody');
+            const detailHighlights = document.getElementById('detailHighlights');
+            const stepCounter = document.getElementById('stepCounter');
+            const prevBtn = document.getElementById('prevStepBtn');
+            const nextBtn = document.getElementById('nextStepBtn');
+
+            function renderStep(index, animate = true) {
+                currentStep = index;
+                const data = stepsData[index];
+
+                nodes.forEach((node, idx) => {
+                    node.classList.toggle('active', idx === index);
+                    node.classList.toggle('passed', idx < index);
+                });
+
+                const progressPercent = (index / (stepsData.length - 1)) * 88;
+                lineFill.style.width = progressPercent + '%';
+
+                stepCounter.textContent = `Étape ${index + 1} / ${stepsData.length}`;
+                prevBtn.disabled = index === 0;
+                nextBtn.disabled = index === stepsData.length - 1;
+
+                const updateContent = () => {
+                    detailTag.textContent = data.tag;
+                    detailTitle.textContent = data.title;
+                    detailBody.textContent = data.body;
+                    detailHighlights.innerHTML = data.highlights
+                        .map(h => `<span class="highlight-pill"><i class="fas fa-sparkles"></i> ${h}</span>`)
+                        .join('');
+                };
+
+                if (animate) {
+                    detailBox.classList.add('switching');
+                    setTimeout(() => {
+                        updateContent();
+                        detailBox.classList.remove('switching');
+                    }, 180);
+                } else {
+                    updateContent();
+                }
+            }
+
+            nodes.forEach((node, idx) => {
+                node.addEventListener('click', () => {
+                    if (idx !== currentStep) renderStep(idx, true);
+                });
+            });
+
+            prevBtn.addEventListener('click', () => {
+                if (currentStep > 0) renderStep(currentStep - 1, true);
+            });
+
+            nextBtn.addEventListener('click', () => {
+                if (currentStep < stepsData.length - 1) renderStep(currentStep + 1, true);
+            });
+
+            renderStep(0, false);
+        })();
+
+        // =========================================================
+        // 2. MODE CLAIR / SOMBRE VIOLACÉ SYNCHRONISÉ
         // =========================================================
         let isDarkMode = false;
         const themeSwitch = document.getElementById('themeSwitch');
@@ -883,7 +1231,7 @@
         themeSwitch.addEventListener('click', () => applyTheme(!isDarkMode));
 
         // =========================================================
-        // 2. PILULE GLISSANTE DU BANDEAU (ACTIVE SUR PROFIL)
+        // 3. PILULE GLISSANTE DU BANDEAU (ACTIVE SUR PROFIL)
         // =========================================================
         (function () {
             const navLinks = document.getElementById('navLinks');
@@ -917,7 +1265,7 @@
         })();
 
         // =========================================================
-        // 3. CONSTELLATION DE PARTICULES
+        // 4. CONSTELLATION DE PARTICULES
         // =========================================================
         (function () {
             const canvas = document.getElementById('constellation-canvas');
