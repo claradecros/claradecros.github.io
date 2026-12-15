@@ -693,7 +693,7 @@
         }
 
         /* =========================================================
-           3. SECTION PASSIONS (4 CARTES BIEN SÉPARÉES)
+           3. SECTION PASSIONS (4 CARTES BIEN SÉPARÉES + AVATAR & PHOTOS)
            ========================================================= */
         .passions-section {
             display: flex;
@@ -737,12 +737,12 @@
         .passions-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 22px;
+            gap: 24px;
         }
 
         .passion-card {
             position: relative;
-            padding: 30px 32px;
+            padding: 28px 30px;
             border-radius: 28px;
             background: var(--card-bg);
             backdrop-filter: blur(18px);
@@ -764,22 +764,22 @@
 
         .passion-top {
             display: flex;
-            align-items: flex-start;
+            align-items: center;
             justify-content: space-between;
             gap: 14px;
         }
 
         .passion-icon-wrap {
-            width: 52px;
-            height: 52px;
-            border-radius: 16px;
+            width: 48px;
+            height: 48px;
+            border-radius: 15px;
             background: var(--pill-bg);
             border: 1px solid var(--pill-border);
             display: flex;
             align-items: center;
             justify-content: center;
             color: var(--rose);
-            font-size: 21px;
+            font-size: 20px;
             flex-shrink: 0;
             transition: transform 0.35s ease;
         }
@@ -799,10 +799,118 @@
             white-space: nowrap;
         }
 
+        /* Scène visuelle : Avatar sticker + Photos complètes non coupées */
+        .passion-visual-stage {
+            position: relative;
+            margin-top: 16px;
+            padding: 18px 16px 20px;
+            border-radius: 22px;
+            background: var(--card-strong);
+            border: 1px solid var(--pill-border);
+            min-height: 235px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            overflow: visible;
+        }
+
+        .passion-avatar {
+            position: absolute;
+            left: -12px;
+            bottom: -14px;
+            width: 170px;
+            max-width: 44%;
+            height: auto;
+            z-index: 10;
+            filter: drop-shadow(0 8px 16px var(--shadow-color));
+            animation: avatarFloat 4.2s ease-in-out infinite;
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
+        }
+
+        .passion-card:hover .passion-avatar {
+            animation-play-state: paused;
+            transform: scale(1.07) translateY(-4px) rotate(-2deg);
+        }
+
+        @keyframes avatarFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .polaroid-single {
+            width: 62%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 5;
+        }
+
+        .polaroid-frame {
+            background: #ffffff;
+            padding: 7px 7px 18px 7px;
+            border-radius: 8px;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+            cursor: zoom-in;
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+            max-width: 100%;
+        }
+
+        .polaroid-frame img {
+            display: block;
+            width: 100%;
+            max-height: 185px;
+            height: auto;
+            object-fit: contain;
+            border-radius: 4px;
+            background: #faf8f6;
+        }
+
+        .polaroid-frame:hover {
+            transform: scale(1.08) rotate(0deg) translateY(-4px) !important;
+            box-shadow: 0 16px 32px rgba(0, 0, 0, 0.24);
+            z-index: 25;
+        }
+
+        .polaroid-grid-5 {
+            width: 65%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 7px;
+            align-items: center;
+            z-index: 5;
+        }
+
+        .polaroid-grid-5 .polaroid-frame {
+            padding: 4px 4px 10px 4px;
+        }
+
+        .polaroid-grid-5 .polaroid-frame img {
+            max-height: 78px;
+        }
+
+        .polaroid-grid-2 {
+            width: 64%;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            align-items: center;
+            z-index: 5;
+        }
+
+        .polaroid-grid-2 .polaroid-frame {
+            padding: 5px 5px 13px 5px;
+        }
+
+        .polaroid-grid-2 .polaroid-frame img {
+            max-height: 145px;
+        }
+
         .passion-card h3 {
             font-family: 'Playfair Display', serif;
             font-size: 1.32rem;
-            margin: 14px 0 10px;
+            margin: 18px 0 10px;
         }
 
         .passion-card p {
@@ -838,6 +946,62 @@
             font-size: 0.72rem;
         }
 
+        /* Visionneuse zoom au clic */
+        .photo-lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(15, 11, 22, 0.85);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .photo-lightbox.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .photo-lightbox-box {
+            position: relative;
+            background: #ffffff;
+            padding: 12px 12px 30px 12px;
+            border-radius: 10px;
+            max-width: 90vw;
+            max-height: 88vh;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+        }
+
+        .photo-lightbox-box img {
+            display: block;
+            max-width: 84vw;
+            max-height: 76vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 4px;
+        }
+
+        .photo-lightbox-close {
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: var(--rose);
+            color: #ffffff;
+            font-size: 15px;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+        }
+
         @media (max-width: 900px) {
             .nav-header { left: 14px; transform: none; width: calc(100% - 108px); }
             .theme-switch-wrapper { top: 15px; right: 14px; }
@@ -851,6 +1015,23 @@
         @media (max-width: 620px) {
             .nav-item span { display: none; }
             .nav-item { padding: 10px 6px; font-size: 15px; }
+            .passion-visual-stage {
+                flex-direction: column;
+                min-height: auto;
+            }
+            .passion-avatar {
+                position: relative;
+                left: 0;
+                bottom: 0;
+                width: 140px;
+                max-width: 55%;
+                margin-bottom: 12px;
+            }
+            .polaroid-single,
+            .polaroid-grid-5,
+            .polaroid-grid-2 {
+                width: 100%;
+            }
         }
     </style>
 </head>
@@ -991,6 +1172,16 @@
                                 <div class="passion-icon-wrap"><i class="fas fa-film"></i></div>
                                 <span class="passion-origin"><i class="fas fa-heart"></i> Transmise en famille</span>
                             </div>
+
+                            <div class="passion-visual-stage">
+                                <img src="sticker_cinema.png" alt="Avatar Cinéma" class="passion-avatar">
+                                <div class="polaroid-single">
+                                    <div class="polaroid-frame" style="transform: rotate(2.5deg);" onclick="openPhotoLightbox('photocinema.jpeg')">
+                                        <img src="photocinema.jpeg" alt="Cinéma">
+                                    </div>
+                                </div>
+                            </div>
+
                             <h3>Le Cinéma & l’univers de l’épouvante</h3>
                             <p>
                                 Issue d’une famille de cinéphiles, j’ai très tôt plongé dans le cinéma grâce à mon père et mon frère, avec un goût marqué pour les films d’horreur et d’épouvante. La création d’un <strong>blog</strong> sur lequel je rédige des analyses et des avis sur mes visionnages a renforcé ma capacité à structurer ma pensée et à argumenter avec clarté.
@@ -1010,6 +1201,28 @@
                                 <div class="passion-icon-wrap"><i class="fas fa-birthday-cake"></i></div>
                                 <span class="passion-origin"><i class="fas fa-heart"></i> Transmise par mon père</span>
                             </div>
+
+                            <div class="passion-visual-stage">
+                                <img src="sticker_patisserie.png" alt="Avatar Pâtisserie" class="passion-avatar">
+                                <div class="polaroid-grid-5">
+                                    <div class="polaroid-frame" style="transform: rotate(-3deg);" onclick="openPhotoLightbox('photopatisserie1.jpeg')">
+                                        <img src="photopatisserie1.jpeg" alt="Pâtisserie 1">
+                                    </div>
+                                    <div class="polaroid-frame" style="transform: rotate(2deg);" onclick="openPhotoLightbox('photopatisserie2.jpeg')">
+                                        <img src="photopatisserie2.jpeg" alt="Pâtisserie 2">
+                                    </div>
+                                    <div class="polaroid-frame" style="transform: rotate(-2deg);" onclick="openPhotoLightbox('photopatisserie3.jpeg')">
+                                        <img src="photopatisserie3.jpeg" alt="Pâtisserie 3">
+                                    </div>
+                                    <div class="polaroid-frame" style="transform: rotate(3deg);" onclick="openPhotoLightbox('photopatisserie4.jpeg')">
+                                        <img src="photopatisserie4.jpeg" alt="Pâtisserie 4">
+                                    </div>
+                                    <div class="polaroid-frame" style="transform: rotate(-1.5deg); grid-column: span 2;" onclick="openPhotoLightbox('photopatisserie5.jpeg')">
+                                        <img src="photopatisserie5.jpeg" alt="Pâtisserie 5">
+                                    </div>
+                                </div>
+                            </div>
+
                             <h3>La Cuisine & la Pâtisserie</h3>
                             <p>
                                 Transmise par mon père, la pâtisserie occupe une place essentielle dans mon quotidien. Elle m’a appris la rigueur, la précision et la patience. J’aime expérimenter de nouvelles recettes, progresser à chaque essai, partager mes créations et m’appuyer sur les retours de mes proches pour toujours m’améliorer.
@@ -1029,6 +1242,16 @@
                                 <div class="passion-icon-wrap"><i class="fas fa-palette"></i></div>
                                 <span class="passion-origin"><i class="fas fa-seedling"></i> Défi personnel</span>
                             </div>
+
+                            <div class="passion-visual-stage">
+                                <img src="sticker_dessin.png" alt="Avatar Dessin" class="passion-avatar">
+                                <div class="polaroid-single">
+                                    <div class="polaroid-frame" style="transform: rotate(-2.5deg);" onclick="openPhotoLightbox('photodessin.jpeg')">
+                                        <img src="photodessin.jpeg" alt="Dessin">
+                                    </div>
+                                </div>
+                            </div>
+
                             <h3>Le Dessin</h3>
                             <p>
                                 Passion plus récente mais très significative : sans facilité naturelle au départ, j’ai développé mon niveau par le travail et la régularité. C’est l’activité qui me met le plus au défi et m’entraîne à garder mon calme face aux imprévus, prendre du recul avec lucidité et recommencer si nécessaire.
@@ -1048,6 +1271,19 @@
                                 <div class="passion-icon-wrap"><i class="fas fa-walking"></i></div>
                                 <span class="passion-origin"><i class="fas fa-leaf"></i> Équilibre quotidien</span>
                             </div>
+
+                            <div class="passion-visual-stage">
+                                <img src="sticker_balade.png" alt="Avatar Marche" class="passion-avatar">
+                                <div class="polaroid-grid-2">
+                                    <div class="polaroid-frame" style="transform: rotate(-2.5deg);" onclick="openPhotoLightbox('photobalade1.jpeg')">
+                                        <img src="photobalade1.jpeg" alt="Balade 1">
+                                    </div>
+                                    <div class="polaroid-frame" style="transform: rotate(2.5deg);" onclick="openPhotoLightbox('photobalade2.jpeg')">
+                                        <img src="photobalade2.jpeg" alt="Balade 2">
+                                    </div>
+                                </div>
+                            </div>
+
                             <h3>La Marche & le Bien-être</h3>
                             <p>
                                 Consciente de l’importance de l’équilibre physique et mental, je mets un point d’honneur à m’entretenir régulièrement. Quel que soit mon emploi du temps, je garde toujours un moment pour marcher, me balader et prendre l’air afin de me recentrer et aborder mes projets avec sérénité.
@@ -1064,6 +1300,16 @@
 
         </div>
     </main>
+
+    <!-- Visionneuse photo au clic -->
+    <div class="photo-lightbox" id="photoLightbox" onclick="closePhotoLightbox(event)">
+        <div class="photo-lightbox-box">
+            <button class="photo-lightbox-close" type="button" onclick="closePhotoLightbox(event)" aria-label="Fermer">
+                <i class="fas fa-times"></i>
+            </button>
+            <img id="photoLightboxImg" src="" alt="">
+        </div>
+    </div>
 
     <script>
         // =========================================================
@@ -1370,6 +1616,27 @@
             resize();
             animate();
         })();
+
+        // =========================================================
+        // 5. VISIONNEUSE PHOTO (LIGHTBOX)
+        // =========================================================
+        const photoLightbox = document.getElementById('photoLightbox');
+        const photoLightboxImg = document.getElementById('photoLightboxImg');
+
+        function openPhotoLightbox(src) {
+            photoLightboxImg.src = src;
+            photoLightbox.classList.add('open');
+        }
+
+        function closePhotoLightbox(e) {
+            if (e.target === photoLightbox || e.target.closest('.photo-lightbox-close')) {
+                photoLightbox.classList.remove('open');
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') photoLightbox.classList.remove('open');
+        });
     </script>
 </body>
 </html>
