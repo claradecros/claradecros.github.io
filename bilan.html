@@ -1,362 +1,1673 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clara Decros | Bilan & Parcours EMS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* =========================================================
+           TRANSITION NATIVE ENTRE PAGES (CHROME / EDGE / SAFARI)
+           ========================================================= */
+        @view-transition {
+            navigation: auto;
+        }
 
-<title>Bilan | Clara Decros</title>
+        ::view-transition-old(root),
+        ::view-transition-new(root) {
+            animation-duration: 0.65s;
+            animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+        }
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+        .nav-header,
+        .theme-switch-wrapper {
+            view-transition-name: persistent-ui;
+        }
 
-<style>
+        ::view-transition-old(persistent-ui),
+        ::view-transition-new(persistent-ui) {
+            animation: none;
+        }
 
-:root{
-    --rose:#d4a3a3;
-    --rose-soft:#e7c8c8;
-    --text:#2f2f2f;
-    --white:#ffffff;
-}
+        :root {
+            --bg: #f8f6f4;
+            --bg-end: #f1ebe5;
+            --beige: #e8dfd8;
+            --rose: #d4a3a3;
+            --rose-soft: #e7c8c8;
+            --text: #2f2f2f;
+            --white: #ffffff;
+            --nav-bg: rgba(255, 255, 255, 0.82);
+            --nav-border: rgba(255, 255, 255, 0.95);
+            --card-bg: rgba(255, 255, 255, 0.72);
+            --card-strong: rgba(255, 255, 255, 0.88);
+            --card-border: rgba(255, 255, 255, 0.94);
+            --pill-bg: linear-gradient(135deg, var(--rose-soft), rgba(232, 223, 216, 0.85));
+            --pill-border: rgba(212, 163, 163, 0.45);
+            --shadow-color: rgba(47, 47, 47, 0.08);
+            --glow-color: rgba(212, 163, 163, 0.24);
+            --radial-1: #e7c8c8;
+            --radial-2: #d4a3a3;
+            --radial-3: #e8dfd8;
+            --success: #2e7d5b;
+            --track-bg: rgba(212, 163, 163, 0.18);
+        }
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
+        body.dark-mode {
+            --bg: #14101d;
+            --bg-end: #1c1629;
+            --beige: #2c233f;
+            --rose: #a882dd;
+            --rose-soft: #6c4d9c;
+            --text: #f3effa;
+            --white: #241d35;
+            --nav-bg: rgba(29, 23, 44, 0.78);
+            --nav-border: rgba(168, 130, 221, 0.28);
+            --card-bg: rgba(28, 22, 42, 0.74);
+            --card-strong: rgba(36, 28, 54, 0.92);
+            --card-border: rgba(168, 130, 221, 0.26);
+            --pill-bg: linear-gradient(135deg, rgba(168, 130, 221, 0.34), rgba(108, 77, 156, 0.42));
+            --pill-border: rgba(196, 167, 240, 0.42);
+            --shadow-color: rgba(6, 4, 12, 0.45);
+            --glow-color: rgba(142, 98, 209, 0.28);
+            --radial-1: rgba(114, 72, 179, 0.42);
+            --radial-2: rgba(154, 108, 219, 0.32);
+            --radial-3: rgba(74, 48, 122, 0.45);
+            --success: #63d29e;
+            --track-bg: rgba(168, 130, 221, 0.2);
+        }
 
-body{
-    font-family:'Poppins',sans-serif;
-    background:linear-gradient(120deg,#f8f6f4,#f1ebe5);
-    color:var(--text);
-    min-height:100vh;
-    overflow-x:hidden;
-}
+        * { box-sizing: border-box; }
 
-/* FOND ANIMÉ */
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(120deg, var(--bg), var(--bg-end));
+            color: var(--text);
+            overflow-x: hidden;
+            transition: background 0.55s ease, color 0.45s ease;
+        }
 
-body::before{
-    content:"";
-    position:fixed;
-    width:220%;
-    height:220%;
-    background:
-    radial-gradient(circle at 20% 20%, rgba(231,200,200,0.8) 0%, transparent 35%),
-    radial-gradient(circle at 80% 30%, rgba(212,163,163,0.6) 0%, transparent 35%),
-    radial-gradient(circle at 50% 80%, rgba(248,235,235,0.8) 0%, transparent 35%);
-    animation:bgMove 14s infinite alternate ease-in-out;
-    z-index:-1;
-}
+        /* Barre de progression de lecture */
+        .reading-progress-track {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            z-index: 200;
+            background: transparent;
+            pointer-events: none;
+        }
 
-@keyframes bgMove{
-    0%{
-        transform:translate(0,0) scale(1);
-    }
+        .reading-progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--rose), var(--rose-soft), var(--rose));
+            box-shadow: 0 0 12px var(--glow-color);
+            transition: width 0.08s linear;
+        }
 
-    100%{
-        transform:translate(-8%,-8%) scale(1.08);
-    }
-}
+        body::before {
+            content: "";
+            position: fixed;
+            inset: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 30%, var(--radial-1) 0%, transparent 40%),
+                        radial-gradient(circle at 70% 60%, var(--radial-2) 0%, transparent 40%),
+                        radial-gradient(circle at 50% 80%, var(--radial-3) 0%, transparent 40%);
+            animation: moveBg 12s infinite alternate ease-in-out;
+            z-index: 0;
+            pointer-events: none;
+            transition: background 0.6s ease;
+        }
 
-/* NAVIGATION */
+        @keyframes moveBg {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-10%, -10%); }
+        }
 
-.nav{
-    position:fixed;
-    top:0;
-    width:100%;
-    display:flex;
-    justify-content:center;
-    padding:16px 0;
-    backdrop-filter:blur(10px);
-    background:rgba(255,255,255,0.7);
-    z-index:1000;
-    box-shadow:0 4px 18px rgba(0,0,0,0.04);
-}
+        #constellation-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
 
-.nav-links{
-    display:flex;
-    gap:35px;
-}
+        .page-transition-veil {
+            position: fixed;
+            inset: 0;
+            z-index: 90;
+            pointer-events: none;
+            opacity: 0;
+            background: radial-gradient(circle at center, transparent 30%, var(--bg) 100%);
+            transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
 
-.nav-item{
-    border:none;
-    background:none;
-    color:var(--text);
-    font-size:14px;
-    cursor:pointer;
-    display:flex;
-    align-items:center;
-    gap:8px;
-    position:relative;
-    transition:0.3s ease;
-    font-weight:500;
-}
+        body.is-leaving .page-transition-veil {
+            opacity: 0.65;
+        }
 
-.nav-item i{
-    color:var(--rose);
-}
+        /* Curseur Soleil / Lune */
+        .theme-switch-wrapper {
+            position: fixed;
+            top: 26px;
+            right: 28px;
+            z-index: 120;
+        }
 
-.nav-item::after{
-    content:"";
-    position:absolute;
-    width:0;
-    height:2px;
-    bottom:-6px;
-    left:0;
-    background:linear-gradient(90deg,var(--rose),var(--rose-soft));
-    transition:0.3s ease;
-}
+        .theme-switch {
+            position: relative;
+            width: 82px;
+            height: 42px;
+            border-radius: 999px;
+            border: 1px solid var(--nav-border);
+            background: var(--nav-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 12px 28px -8px var(--shadow-color), 0 4px 14px var(--glow-color);
+            cursor: pointer;
+            padding: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: transform 0.25s ease;
+        }
 
-.nav-item:hover::after,
-.nav-item.active::after{
-    width:100%;
-}
+        .theme-switch:hover { transform: translateY(-2px); }
 
-/* HERO */
+        .theme-switch .icon-sun,
+        .theme-switch .icon-moon {
+            position: relative;
+            z-index: 2;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            transition: all 0.35s ease;
+        }
 
-.hero{
-    padding-top:140px;
-    text-align:center;
-    animation:fadeUp 1s ease;
-}
+        .theme-switch .icon-sun { color: #ffffff; }
+        .theme-switch .icon-moon { color: var(--rose); opacity: 0.72; }
+        body.dark-mode .theme-switch .icon-sun { color: var(--rose); opacity: 0.7; }
+        body.dark-mode .theme-switch .icon-moon { color: #ffffff; opacity: 1; }
 
-.hero h1{
-    font-family:'Playfair Display',serif;
-    font-size:4rem;
-    line-height:1.2;
-}
+        .theme-thumb {
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--rose), var(--rose-soft));
+            transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 1;
+        }
 
-.hero span{
-    color:var(--rose);
-}
+        body.dark-mode .theme-thumb {
+            transform: translateX(40px);
+            background: linear-gradient(135deg, #9d72dc, #6c48a8);
+        }
 
-.line{
-    width:90px;
-    height:4px;
-    background:linear-gradient(90deg,var(--rose),var(--rose-soft));
-    margin:20px auto 30px;
-    border-radius:20px;
-}
+        /* Bandeau de navigation */
+        .nav-header {
+            position: fixed;
+            top: 22px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            width: min(92%, 940px);
+        }
 
-.intro{
-    max-width:750px;
-    margin:0 auto;
-    color:#666;
-    line-height:1.8;
-    font-size:1.05rem;
-    padding:0 20px;
-}
+        .nav {
+            position: relative;
+            display: flex;
+            align-items: center;
+            width: 100%;
+            padding: 12px 18px;
+            border-radius: 999px;
+            background: var(--nav-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--nav-border);
+            box-shadow: 0 18px 40px -12px var(--shadow-color), 0 4px 16px var(--glow-color);
+        }
 
-/* BOUTON PDF */
+        .nav-links {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            gap: 6px;
+        }
 
-.download-container{
-    text-align:center;
-    margin-top:40px;
-}
+        .nav-pill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            border-radius: 999px;
+            background: var(--pill-bg);
+            border: 1px solid var(--pill-border);
+            box-shadow: 0 6px 16px var(--glow-color);
+            transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1), width 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
+            z-index: 0;
+        }
 
-.download-btn{
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    gap:12px;
-    width:min(90%,700px);
-    padding:18px 25px;
-    border-radius:18px;
-    background:linear-gradient(135deg,var(--rose),#c98d8d);
-    color:white;
-    text-decoration:none;
-    font-weight:600;
-    font-size:1rem;
-    transition:0.35s ease;
-    box-shadow:0 15px 30px rgba(212,163,163,0.25);
-}
+        .nav-item {
+            position: relative;
+            z-index: 1;
+            flex: 1;
+            justify-content: center;
+            border: none;
+            background: transparent;
+            color: var(--text);
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            font-weight: 500;
+            padding: 13px 14px;
+            border-radius: 999px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            white-space: nowrap;
+            transition: transform 0.25s ease;
+        }
 
-.download-btn:hover{
-    transform:translateY(-4px) scale(1.01);
-    box-shadow:0 20px 40px rgba(212,163,163,0.35);
-}
+        .nav-item i {
+            color: var(--rose);
+            font-size: 14.5px;
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
 
-/* CONTAINER */
+        .nav-item:hover i {
+            transform: scale(1.16) rotate(-5deg);
+        }
 
-.container{
-    width:min(92%,1000px);
-    margin:70px auto 100px;
-}
+        .nav-item.active { font-weight: 600; }
 
-/* CARTE */
+        /* =========================================================
+           CONTENU BILAN & ANIMATIONS
+           ========================================================= */
+        .bilan-main {
+            position: relative;
+            z-index: 2;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 128px 6vw 84px;
+            will-change: transform, opacity, filter;
+        }
 
-.card{
-    background:rgba(255,255,255,0.35);
-    backdrop-filter:blur(18px);
-    border-radius:38px;
-    padding:50px;
-    box-shadow:0 25px 50px rgba(0,0,0,0.06);
-    border:1px solid rgba(255,255,255,0.4);
-    animation:fadeUp 1s ease;
-}
+        .bilan-wrapper {
+            width: 100%;
+            max-width: 1140px;
+            display: flex;
+            flex-direction: column;
+            gap: 26px;
+        }
 
-.card h2{
-    font-family:'Playfair Display',serif;
-    color:var(--rose);
-    font-size:2.3rem;
-    margin-bottom:30px;
-    text-align:center;
-}
+        body.enter-from-right .anim-block {
+            animation: slideInRight 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+        body.enter-from-left .anim-block {
+            animation: slideInLeft 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+        body.enter-default .anim-block {
+            animation: softFadeUp 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+        .anim-delay-1 { animation-delay: 0.06s !important; }
+        .anim-delay-2 { animation-delay: 0.12s !important; }
+        .anim-delay-3 { animation-delay: 0.18s !important; }
 
-.card p{
-    line-height:2;
-    color:#555;
-    text-align:justify;
-    white-space:pre-line;
-    font-size:1rem;
-}
+        body.leave-to-left .anim-block {
+            animation: slideOutRight 0.46s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        body.leave-to-right .anim-block {
+            animation: slideOutLeft 0.46s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
 
-/* ANIMATION */
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(95px) scale(0.98); filter: blur(5px); }
+            to { opacity: 1; transform: translateX(0) scale(1); filter: blur(0); }
+        }
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-95px) scale(0.98); filter: blur(5px); }
+            to { opacity: 1; transform: translateX(0) scale(1); filter: blur(0); }
+        }
+        @keyframes slideOutRight {
+            to { opacity: 0; transform: translateX(100px) scale(0.97); filter: blur(5px); }
+        }
+        @keyframes slideOutLeft {
+            to { opacity: 0; transform: translateX(-100px) scale(0.97); filter: blur(5px); }
+        }
+        @keyframes softFadeUp {
+            from { opacity: 0; transform: translateY(20px) scale(0.98); filter: blur(4px); }
+            to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+        }
 
-@keyframes fadeUp{
-    from{
-        opacity:0;
-        transform:translateY(30px);
-    }
+        .glass-card {
+            position: relative;
+            background: var(--card-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--card-border);
+            border-radius: 30px;
+            box-shadow: 0 22px 48px -18px var(--shadow-color), 0 6px 20px var(--glow-color);
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+        }
 
-    to{
-        opacity:1;
-        transform:translateY(0);
-    }
-}
+        /* =========================================================
+           1. HERO : PROFIL ÉLÈVE & PARCOURS EMS
+           ========================================================= */
+        .bilan-hero {
+            padding: 34px 40px;
+            display: grid;
+            grid-template-columns: 1.45fr 0.75fr;
+            gap: 28px;
+            align-items: center;
+        }
 
-/* RESPONSIVE */
+        .bilan-hero::before {
+            content: "";
+            position: absolute;
+            top: 28px;
+            bottom: 28px;
+            left: 0;
+            width: 4px;
+            border-radius: 0 4px 4px 0;
+            background: linear-gradient(180deg, var(--rose), var(--rose-soft), var(--beige));
+        }
 
-@media(max-width:768px){
+        .hero-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
 
-    .nav-links{
-        gap:15px;
-    }
+        .pill-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 15px;
+            border-radius: 999px;
+            background: var(--pill-bg);
+            border: 1px solid var(--pill-border);
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
 
-    .nav-item span{
-        display:none;
-    }
+        .pill-badge i {
+            color: var(--rose);
+        }
 
-    .hero h1{
-        font-size:2.8rem;
-    }
+        .bilan-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.9rem, 3vw, 2.45rem);
+            margin: 0 0 12px;
+            line-height: 1.15;
+        }
 
-    .card{
-        padding:30px 22px;
-    }
+        .bilan-hero h1 span {
+            color: var(--rose);
+            font-style: italic;
+            font-weight: 600;
+        }
 
-    .card h2{
-        font-size:1.8rem;
-    }
+        .ems-explain {
+            margin: 0;
+            font-size: 0.93rem;
+            line-height: 1.72;
+            opacity: 0.92;
+        }
 
-}
+        .ems-explain strong {
+            color: var(--rose);
+            font-weight: 600;
+        }
 
-</style>
+        /* Jauge circulaire de moyenne générale (13,1 / 20) */
+        .avg-showcase {
+            padding: 22px 24px;
+            border-radius: 24px;
+            background: var(--card-strong);
+            border: 1px solid var(--pill-border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 10px;
+        }
+
+        .ring-wrap {
+            position: relative;
+            width: 138px;
+            height: 138px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ring-wrap svg {
+            width: 138px;
+            height: 138px;
+            transform: rotate(-90deg);
+        }
+
+        .ring-bg {
+            fill: none;
+            stroke: var(--track-bg);
+            stroke-width: 11;
+        }
+
+        .ring-fill {
+            fill: none;
+            stroke: var(--rose);
+            stroke-width: 11;
+            stroke-linecap: round;
+            stroke-dasharray: 364.4;
+            stroke-dashoffset: 364.4;
+            transition: stroke-dashoffset 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .ring-center {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1.1;
+        }
+
+        .ring-score {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.85rem;
+            font-weight: 700;
+        }
+
+        .ring-sub {
+            font-size: 0.74rem;
+            opacity: 0.7;
+            font-weight: 600;
+        }
+
+        .avg-title {
+            font-size: 0.86rem;
+            font-weight: 600;
+        }
+
+        .avg-caption {
+            font-size: 0.76rem;
+            opacity: 0.75;
+            line-height: 1.45;
+        }
+
+        /* =========================================================
+           2. QU'EST-CE QUE LE PARCOURS EMS & MES ATOUTS CLÉS
+           ========================================================= */
+        .ems-pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .pillar-card {
+            padding: 22px 22px;
+            border-radius: 24px;
+            background: var(--card-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--card-border);
+            box-shadow: 0 18px 40px -18px var(--shadow-color), 0 4px 16px var(--glow-color);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .pillar-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--rose);
+        }
+
+        .pillar-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .pillar-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 13px;
+            background: var(--pill-bg);
+            border: 1px solid var(--pill-border);
+            color: var(--rose);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .pillar-score-tag {
+            padding: 5px 11px;
+            border-radius: 999px;
+            background: var(--pill-bg);
+            border: 1px solid var(--pill-border);
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--rose);
+        }
+
+        .pillar-card h3 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin: 2px 0 0;
+        }
+
+        .pillar-card p {
+            margin: 0;
+            font-size: 0.81rem;
+            line-height: 1.58;
+            opacity: 0.85;
+        }
+
+        /* =========================================================
+           3. ÉVOLUTION BUT 2 -> BUT 3 & MATIÈRES FORTES
+           ========================================================= */
+        .results-card {
+            padding: 32px 36px;
+        }
+
+        .results-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .results-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.55rem;
+            margin: 0;
+        }
+
+        .results-header h2 span {
+            color: var(--rose);
+            font-style: italic;
+        }
+
+        .semester-tabs {
+            display: inline-flex;
+            padding: 5px;
+            border-radius: 999px;
+            background: var(--card-strong);
+            border: 1px solid var(--pill-border);
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .sem-tab {
+            border: none;
+            background: transparent;
+            color: var(--text);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 9px 18px;
+            border-radius: 999px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.28s ease, color 0.28s ease, transform 0.2s ease;
+        }
+
+        .sem-tab.active {
+            background: linear-gradient(135deg, var(--rose), var(--rose-soft));
+            color: #ffffff;
+            box-shadow: 0 6px 16px -4px var(--glow-color);
+        }
+
+        /* Comparatif visuel BUT 2 vs BUT 3 sur les 4 compétences */
+        .comp-overview-bars {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-bottom: 26px;
+        }
+
+        .overview-mini-card {
+            padding: 16px 16px;
+            border-radius: 20px;
+            background: var(--card-strong);
+            border: 1px solid var(--pill-border);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .overview-mini-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .overview-mini-name {
+            font-size: 0.78rem;
+            font-weight: 600;
+            opacity: 0.82;
+        }
+
+        .overview-mini-val {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--rose);
+        }
+
+        .overview-mini-title {
+            font-size: 0.76rem;
+            font-weight: 500;
+            opacity: 0.88;
+            line-height: 1.35;
+            min-height: 32px;
+        }
+
+        .dual-bar-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-top: 2px;
+        }
+
+        .dual-bar-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.71rem;
+            font-weight: 600;
+        }
+
+        .dual-bar-label {
+            width: 44px;
+            flex-shrink: 0;
+            opacity: 0.78;
+        }
+
+        .dual-bar-val {
+            width: 38px;
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .progress-track {
+            flex: 1;
+            height: 7px;
+            border-radius: 999px;
+            background: var(--track-bg);
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--rose), var(--rose-soft));
+            transition: width 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .progress-fill.but2-bar {
+            opacity: 0.62;
+        }
+
+        /* Filtre rapide : Toutes les matières vs Matières fortes */
+        .filter-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .filter-pills {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 7px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--pill-border);
+            background: var(--card-strong);
+            color: var(--text);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
+        }
+
+        .filter-btn.active {
+            background: var(--pill-bg);
+            border-color: var(--rose);
+        }
+
+        .legend-note {
+            font-size: 0.77rem;
+            opacity: 0.75;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .star-dot {
+            display: inline-block;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--rose);
+        }
+
+        /* Grille des 4 compétences détaillées */
+        .competences-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .comp-box {
+            padding: 22px 22px;
+            border-radius: 24px;
+            background: var(--card-strong);
+            border: 1px solid var(--pill-border);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .comp-box-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--pill-border);
+        }
+
+        .comp-box-label {
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--rose);
+        }
+
+        .comp-box-title {
+            font-size: 0.96rem;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        .comp-avg-pill {
+            padding: 6px 13px;
+            border-radius: 999px;
+            background: var(--pill-bg);
+            border: 1px solid var(--pill-border);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .subject-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .subject-row {
+            padding: 10px 12px;
+            border-radius: 15px;
+            background: var(--bg);
+            border: 1px solid transparent;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            transition: border-color 0.25s ease, transform 0.2s ease;
+        }
+
+        .subject-row.is-strong {
+            border-color: var(--pill-border);
+        }
+
+        .subject-row-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .subject-name {
+            font-size: 0.82rem;
+            font-weight: 500;
+            line-height: 1.38;
+        }
+
+        .strong-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: var(--pill-bg);
+            border: 1px solid var(--pill-border);
+            color: var(--rose);
+            font-size: 0.68rem;
+            font-weight: 700;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+
+        .subject-metrics {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .coef-chip {
+            font-size: 0.7rem;
+            font-weight: 600;
+            opacity: 0.65;
+            padding: 2px 8px;
+            border-radius: 999px;
+            border: 1px solid var(--pill-border);
+        }
+
+        .grade-chip {
+            font-size: 0.82rem;
+            font-weight: 700;
+            min-width: 56px;
+            text-align: right;
+        }
+
+        .grade-chip.high {
+            color: var(--rose);
+        }
+
+        .subject-bar-track {
+            width: 100%;
+            height: 5px;
+            border-radius: 999px;
+            background: var(--track-bg);
+            overflow: hidden;
+        }
+
+        .subject-bar-fill {
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--rose), var(--rose-soft));
+            opacity: 0.62;
+        }
+
+        .subject-row.is-strong .subject-bar-fill {
+            opacity: 1;
+        }
+
+        /* =========================================================
+           4. SYNTHÈSE DE MES ATOUTS EMS & ÉVOLUTION BUT 2 -> BUT 3
+           ========================================================= */
+        .strengths-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .synth-card {
+            padding: 28px 32px;
+        }
+
+        .synth-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.32rem;
+            margin: 0 0 16px;
+        }
+
+        .synth-card h3 span {
+            color: var(--rose);
+            font-style: italic;
+        }
+
+        .atout-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .atout-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 0.86rem;
+            line-height: 1.6;
+        }
+
+        .atout-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 10px;
+            background: var(--pill-bg);
+            border: 1px solid var(--pill-border);
+            color: var(--rose);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.82rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        @media (max-width: 1020px) {
+            .nav-header { left: 14px; transform: none; width: calc(100% - 108px); }
+            .theme-switch-wrapper { top: 15px; right: 14px; }
+            .ems-pillars-grid, .comp-overview-bars { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 900px) {
+            .bilan-main { padding: 105px 18px 64px; }
+            .bilan-hero { grid-template-columns: 1fr; padding: 26px 22px; }
+            .competences-grid, .strengths-grid { grid-template-columns: 1fr; }
+            .results-card, .synth-card { padding: 24px 20px; }
+        }
+
+        @media (max-width: 600px) {
+            .ems-pillars-grid, .comp-overview-bars { grid-template-columns: 1fr; }
+            .nav-item span { display: none; }
+            .nav-item { padding: 10px 6px; font-size: 15px; }
+        }
+    </style>
 </head>
-
 <body>
 
-<!-- NAVIGATION -->
-
-<nav class="nav">
-
-    <div class="nav-links">
-
-        <button class="nav-item" onclick="location.href='index.html'">
-            <i class="fas fa-home"></i>
-            <span>Accueil</span>
-        </button>
-
-        <button class="nav-item" onclick="location.href='infos.html'">
-            <i class="fas fa-user"></i>
-            <span>Profil</span>
-        </button>
-
-        <button class="nav-item" onclick="location.href='projets.html'">
-            <i class="fas fa-chart-bar"></i>
-            <span>Projets</span>
-        </button>
-
-        <button class="nav-item active">
-            <i class="fas fa-book"></i>
-            <span>Bilan</span>
-        </button>
-
-        <button class="nav-item" onclick="location.href='contact.html'">
-            <i class="fas fa-phone"></i>
-            <span>Contact</span>
-        </button>
-
+    <!-- Barre de progression de lecture -->
+    <div class="reading-progress-track" aria-hidden="true">
+        <div class="reading-progress-bar" id="readingProgressBar"></div>
     </div>
 
-</nav>
+    <canvas id="constellation-canvas" aria-hidden="true"></canvas>
+    <div class="page-transition-veil" aria-hidden="true"></div>
 
-<!-- HERO -->
-
-<div class="hero">
-
-    <h1>
-        Bilan de mes <span>deux années</span><br>
-        en BUT SD
-    </h1>
-
-    <div class="line"></div>
-
-    <p class="intro">
-        Retour sur mon évolution, mes difficultés,
-        mes projets et les compétences développées
-        durant ces deux premières années en BUT Science des Données.
-    </p>
-
-    <!-- BOUTON PDF -->
-
-    <div class="download-container">
-
-        <a href="Bilan des deux premières années en BUT SD Clara DECROS.pdf"
-           download
-           target="_blank"
-           class="download-btn">
-
-            <i class="fas fa-file-pdf"></i>
-
-            Télécharger mon bilan
-
-        </a>
-
+    <!-- Curseur Soleil / Lune -->
+    <div class="theme-switch-wrapper">
+        <button class="theme-switch" id="themeSwitch" type="button" title="Mode clair / Mode sombre">
+            <span class="theme-thumb"></span>
+            <span class="icon-sun"><i class="fas fa-sun"></i></span>
+            <span class="icon-moon"><i class="fas fa-moon"></i></span>
+        </button>
     </div>
 
-</div>
+    <!-- Bandeau de navigation -->
+    <header class="nav-header">
+        <nav class="nav">
+            <div class="nav-links" id="navLinks">
+                <div class="nav-pill" id="navPill"></div>
+                <button class="nav-item" onclick="smoothNavigate('index.html', 'left', this)">
+                    <i class="fas fa-home"></i><span>Accueil</span>
+                </button>
+                <button class="nav-item" onclick="smoothNavigate('profil.html', 'left', this)">
+                    <i class="fas fa-user"></i><span>Profil</span>
+                </button>
+                <button class="nav-item" onclick="smoothNavigate('projets.html', 'left', this)">
+                    <i class="fas fa-chart-bar"></i><span>Projets</span>
+                </button>
+                <button class="nav-item" onclick="smoothNavigate('alternance.html', 'left', this)">
+                    <i class="fas fa-briefcase"></i><span>Alternance</span>
+                </button>
+                <button class="nav-item active" data-active="true" onclick="smoothNavigate('bilan.html', 'stay', this)">
+                    <i class="fas fa-book"></i><span>Bilan</span>
+                </button>
+                <button class="nav-item" onclick="smoothNavigate('contact.html', 'right', this)">
+                    <i class="fas fa-phone"></i><span>Contact</span>
+                </button>
+            </div>
+        </nav>
+    </header>
 
-<!-- CONTENU -->
+    <!-- Contenu principal -->
+    <main class="bilan-main">
+        <div class="bilan-wrapper">
 
-<div class="container">
+            <!-- 1. Hero : Profil élève + Parcours EMS + Moyenne générale 13,1 -->
+            <section class="glass-card bilan-hero anim-block">
+                <div>
+                    <div class="hero-badges">
+                        <span class="pill-badge"><i class="fas fa-graduation-cap"></i> Étudiante BUT Science des données</span>
+                        <span class="pill-badge"><i class="fas fa-chart-pie"></i> Parcours EMS dès le BUT 2 · Exploration & Modélisation Statistique</span>
+                    </div>
+                    <h1>Évolution BUT 2 → BUT 3 & <span>Parcours EMS</span></h1>
+                    <p class="ems-explain">
+                        Spécialisée dès la deuxième année dans le <strong>parcours EMS (Exploration et Modélisation Statistique)</strong> à l'Université de Poitiers, je me forme à l'analyse approfondie et à la modélisation des données : <strong>méthodes factorielles, fouille de données (data mining), prédiction et études statistiques appliquées</strong>. Mon bilan met en lumière mon évolution entre le <strong>BUT 2</strong> et le <strong>BUT 3</strong>, deux années centrées sur cette spécialisation et sa mise en application sur des projets concrets.
+                    </p>
+                </div>
 
-    <div class="card">
+                <div class="avg-showcase">
+                    <div class="ring-wrap">
+                        <svg viewBox="0 0 138 138" aria-hidden="true">
+                            <circle class="ring-bg" cx="69" cy="69" r="58"></circle>
+                            <circle class="ring-fill" id="avgRingCircle" cx="69" cy="69" r="58"></circle>
+                        </svg>
+                        <div class="ring-center">
+                            <span class="ring-score">13,1</span>
+                            <span class="ring-sub">/ 20</span>
+                        </div>
+                    </div>
+                    <div class="avg-title">Moyenne générale sur la formation</div>
+                    <div class="avg-caption">Constance sur la valorisation professionnelle (14,40 en BUT 2 → 14,39 en BUT 3) et excellence sur les projets appliqués.</div>
+                </div>
+            </section>
 
-        <h2>Bilan de ces deux premières années en BUT SD</h2>
+            <!-- 2. Mes 4 atouts majeurs illustrés par mes résultats -->
+            <section class="ems-pillars-grid anim-block anim-delay-1" aria-label="Mes atouts majeurs">
+                <article class="pillar-card">
+                    <div class="pillar-top">
+                        <span class="pillar-icon"><i class="fas fa-project-diagram"></i></span>
+                        <span class="pillar-score-tag">20 / 20</span>
+                    </div>
+                    <h3>Exploration & Factoriel</h3>
+                    <p>Acquis dès le BUT 2 avec <strong>20/20 en méthodes factorielles</strong> et <strong>14/20 en prédiction</strong>, approfondis en BUT 3 par les études statistiques EMS (15/20).</p>
+                </article>
 
-        <p>
-Ma première année universitaire a conforté mon choix de parcours. Bien que ce ne fût pas mon premier choix, j’ai choisi cette formation par envie et curiosité, et non par dépit. À l’heure actuelle, je ne ressens aucun regret : cette formation offre une large palette de débouchés et de nombreuses matières m’intéressent, en lien avec les domaines dans lesquels je souhaiterais m’orienter plus tard.
+                <article class="pillar-card">
+                    <div class="pillar-top">
+                        <span class="pillar-icon"><i class="fas fa-database"></i></span>
+                        <span class="pillar-score-tag">19 / 20</span>
+                    </div>
+                    <h3>Données spatiales & NoSQL</h3>
+                    <p>De l'<strong>analyse géographique (19/20)</strong> et l'<strong>automatisation (14/20)</strong> en BUT 2 à la <strong>migration vers des environnements NoSQL (14,75/20)</strong> en BUT 3.</p>
+                </article>
 
-Cependant, il est important d’admettre aussi les aspects plus négatifs de mon parcours. Comme je le craignais, les matières informatiques représentent une difficulté pour moi. Mais je refuse de céder à la facilité. Contrairement aux mathématiques et à la communication, qui me sont plus familières, l’informatique est un domaine totalement nouveau. Je ne dois pas le négliger, mais plutôt apprendre à le gérer pour les semestres à venir.
+                <article class="pillar-card">
+                    <div class="pillar-top">
+                        <span class="pillar-icon"><i class="fas fa-briefcase"></i></span>
+                        <span class="pillar-score-tag">17 / 20</span>
+                    </div>
+                    <h3>Projets terrains & SAÉ</h3>
+                    <p>Montée en puissance sur le concret : <strong>Stage (15/20)</strong> et <strong>Portfolio (15,5/20)</strong> en BUT 2, puis <strong>SAÉ Métiers de la donnée (17/20)</strong> en BUT 3.</p>
+                </article>
 
-Je pense que mon erreur principale a été de baisser les bras dès le début, ce qui est contraire à ma nature, et de me laisser submerger par tous ces langages qui me dépassaient. Une approche plus rigoureuse et une meilleure ouverture à l’apprentissage me permettraient de progresser.
+                <article class="pillar-card">
+                    <div class="pillar-top">
+                        <span class="pillar-icon"><i class="fas fa-globe-europe"></i></span>
+                        <span class="pillar-score-tag">17,5 / 20</span>
+                    </div>
+                    <h3>Communication & Anglais</h3>
+                    <p>Stabilité de la Compétence 3 (<strong>14,40 → 14,39</strong>) portée par l'<strong>Anglais (17,5 puis 15,88/20)</strong> et la <strong>communication & éthique des données (15,17/20)</strong>.</p>
+                </article>
+            </section>
 
-Ma méthode de travail a évolué depuis le lycée : la plupart des matières m’intéressent réellement, ce qui me pousse à prendre de l’avance. En termes d’organisation, je me suis aussi améliorée : j’établis régulièrement un emploi du temps de révision. J’accepte cette formation avec ses défis, que je perçois non comme des obstacles, mais comme des opportunités de progression.
+            <!-- 3. Visualisation interactive de l'évolution BUT 2 -> BUT 3 -->
+            <section class="glass-card results-card anim-block anim-delay-2">
+                <div class="results-header">
+                    <h2>Évolution <span>BUT 2 → BUT 3</span> (Parcours EMS)</h2>
 
-L’un des plus grands atouts de cette formation est la multiplicité des projets. Cette approche concrète m’aide particulièrement, car elle me permet d’évaluer mon niveau et de prendre conscience de mes compétences réelles. Ces projets me rapprochent des missions professionnelles et me familiarisent avec le travail en groupe et l'organisation collective.
+                    <div class="semester-tabs" role="tablist" aria-label="Choix de l'année">
+                        <button type="button" class="sem-tab active" id="tabBut3" onclick="switchYear('but3')">
+                            <i class="fas fa-microscope"></i> BUT 3 · EMS (Approfondissement)
+                        </button>
+                        <button type="button" class="sem-tab" id="tabBut2" onclick="switchYear('but2')">
+                            <i class="fas fa-layer-group"></i> BUT 2 · EMS & Stage
+                        </button>
+                    </div>
+                </div>
 
-Pour la deuxième année de BUT, je me suis orienter vers le parcours EMS (Exploration et Modélisation Statistique). Ce parcours combine statistiques et mathématiques, ce qui correspond davantage à mes points forts et à mes aspirations professionnelles, comparé au parcours VCOD plus axé sur la conception de bases de données.
+                <!-- Barres comparatives BUT 2 vs BUT 3 sur les 4 compétences -->
+                <div class="comp-overview-bars" id="compOverviewBars"></div>
 
-A l’issue de cette deuxième année j’ai réellement solidifié mes appuis et passer outre mes difficultés, j’ai réussi à obtenir des résultats très satisfaisant dans les matières informatiques et à m’investir davantage dans les matières mathématiques et statistics propres à mon parcours. Je me sens plus mature et plus investie dans mes études vu que ce parcours me focus sur des matières et projets que j’apprécie et en concordance avec le métier que je souhaiterais faire plus tard.
+                <!-- Filtre rapide : Toutes les matières vs Matières fortes -->
+                <div class="filter-bar">
+                    <div class="filter-pills">
+                        <button type="button" class="filter-btn active" id="filterAllBtn" onclick="setGradeFilter('all')">
+                            <i class="fas fa-list"></i> Toutes les matières
+                        </button>
+                        <button type="button" class="filter-btn" id="filterStrongBtn" onclick="setGradeFilter('strong')">
+                            <i class="fas fa-star"></i> Matières fortes uniquement (≥ 14)
+                        </button>
+                    </div>
+                    <span class="legend-note">
+                        <span class="star-dot" aria-hidden="true"></span>
+                        Les badges mettent en valeur mes points forts (notes ≥ 14/20) et leur poids (coef.)
+                    </span>
+                </div>
 
-De ce que j’ai pu me renseigner je souhaiterais m’orienter vers le métier de chargé d’étude statistique, analyser et interpreter des données et la conception d’indicateurs est ce qui me plait le plus a l’heure actuelle.
+                <!-- Détail des 4 compétences -->
+                <div class="competences-grid" id="competencesGrid"></div>
+            </section>
 
-Pour réaliser ce métier je souhaiterais a l’issue de mon BUT poursuivre si possible en master MIASHS (Master Mathématiques et informatique appliquées aux sciences humaines et sociales).
-        </p>
+            <!-- 4. Ce que le parcours EMS m'apporte & Bilan réflexif -->
+            <section class="strengths-grid anim-block anim-delay-3">
+                <article class="glass-card synth-card">
+                    <h3>Mes atouts <span>EMS</span> en entreprise</h3>
+                    <ul class="atout-list">
+                        <li>
+                            <span class="atout-icon"><i class="fas fa-search-plus"></i></span>
+                            <span><strong>Explorer et structurer des données complexes :</strong> formée à l'EMS dès le BUT 2 avec mes résultats en méthodes factorielles (20/20) et en études statistiques appliquées (15/20), je sais extraire des synthèses fiables à partir de grands volumes d'informations.</span>
+                        </li>
+                        <li>
+                            <span class="atout-icon"><i class="fas fa-map-marked-alt"></i></span>
+                            <span><strong>Allier approche territoriale et décisionnelle :</strong> de l'analyse géographique (19/20) en BUT 2 aux problématiques métiers du territoire (17/20) en BUT 3, je sais relier les indicateurs chiffrés à leur contexte opérationnel.</span>
+                        </li>
+                        <li>
+                            <span class="atout-icon"><i class="fas fa-comments"></i></span>
+                            <span><strong>Valoriser les résultats avec rigueur et éthique :</strong> mes acquis en communication responsable des données (15,17/20) et en anglais international (17,5 puis 15,88/20) facilitent le partage d'analyses auprès de publics variés.</span>
+                        </li>
+                    </ul>
+                </article>
 
-    </div>
+                <article class="glass-card synth-card">
+                    <h3>Bilan de l'évolution <span>BUT 2 → BUT 3</span></h3>
+                    <ul class="atout-list">
+                        <li>
+                            <span class="atout-icon"><i class="fas fa-check-double"></i></span>
+                            <span><strong>Une montée en gamme sur les projets appliqués :</strong> entre le BUT 2 (stage à 15/20, portfolio à 15,5/20) et le BUT 3 (SAÉ territoriale à 17/20, migration NoSQL à 14,75/20, étude statistique EMS à 15/20), mes résultats confirment ma capacité à livrer des projets concrets.</span>
+                        </li>
+                        <li>
+                            <span class="atout-icon"><i class="fas fa-chart-line"></i></span>
+                            <span><strong>Approfondissement technique en BUT 3 :</strong> la deuxième année de spécialisation EMS introduit des enseignements très théoriques (modélisation statistique avancée, bases NoSQL, compléments mathématiques) qui renforcent mon bagage scientifique tout en constituant mes principaux axes de consolidation.</span>
+                        </li>
+                        <li>
+                            <span class="atout-icon"><i class="fas fa-rocket"></i></span>
+                            <span><strong>Cap sur la suite :</strong> capitaliser sur ces deux années de spécialisation EMS et sur ma capacité à valoriser les données pour accompagner les équipes métiers dans leurs prises de décision.</span>
+                        </li>
+                    </ul>
+                </article>
+            </section>
 
-</div>
+        </div>
+    </main>
 
+    <script>
+        // =========================================================
+        // 00. BARRE DE PROGRESSION DE LECTURE
+        // =========================================================
+        (function initReadingProgress() {
+            const bar = document.getElementById('readingProgressBar');
+            function updateProgress() {
+                const scrollTop = window.scrollY || document.documentElement.scrollTop;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+                bar.style.width = pct + '%';
+            }
+            window.addEventListener('scroll', updateProgress, { passive: true });
+            window.addEventListener('resize', updateProgress);
+            updateProgress();
+        })();
+
+        // =========================================================
+        // 0. TRANSITIONS DE PAGE ULTRA-FLUIDES (AVEC RESET CACHE)
+        // =========================================================
+        let isNavigating = false;
+
+        function resetTransitionState() {
+            isNavigating = false;
+            document.body.classList.remove('is-leaving', 'leave-to-right', 'leave-to-left');
+            if (window.resetNavPill) window.resetNavPill();
+        }
+
+        (function initPageEntrance() {
+            const incoming = sessionStorage.getItem('portfolioNavDir');
+            if (incoming === 'from-left') {
+                document.body.classList.add('enter-from-right');
+            } else if (incoming === 'from-right') {
+                document.body.classList.add('enter-from-left');
+            } else {
+                document.body.classList.add('enter-default');
+            }
+            sessionStorage.removeItem('portfolioNavDir');
+        })();
+
+        window.addEventListener('pageshow', resetTransitionState);
+
+        function smoothNavigate(url, direction, btnEl) {
+            if (direction === 'stay' || isNavigating) return;
+            isNavigating = true;
+
+            if (btnEl && window.moveNavPillTo) {
+                window.moveNavPillTo(btnEl);
+            }
+
+            document.body.classList.remove('enter-from-right', 'enter-from-left', 'enter-default');
+            document.body.classList.add('is-leaving');
+
+            if (direction === 'right') {
+                sessionStorage.setItem('portfolioNavDir', 'from-left');
+                document.body.classList.add('leave-to-right');
+            } else {
+                sessionStorage.setItem('portfolioNavDir', 'from-right');
+                document.body.classList.add('leave-to-left');
+            }
+
+            setTimeout(() => {
+                window.location.href = url;
+            }, 360);
+        }
+
+        // =========================================================
+        // 1. DONNÉES BUT 2 & BUT 3 (EMS) + RENDU VISUEL INTERACTIF
+        // =========================================================
+        const academicData = {
+            but2: [
+                {
+                    code: 'Compétence 1',
+                    title: 'Traiter des données à des fins décisionnelles',
+                    avg: 15.17,
+                    subjects: [
+                        { name: 'Analyse géographique', coef: 15, grade: 19 },
+                        { name: 'Métiers de la donnée', coef: 15, grade: 16 },
+                        { name: 'Portfolio', coef: 5, grade: 15.5 },
+                        { name: 'PPP 4', coef: 5, grade: 15.42 },
+                        { name: 'Stage', coef: 20, grade: 15 },
+                        { name: 'Automatisation', coef: 25, grade: 14 },
+                        { name: 'SAÉ multivariée', coef: 15, grade: 12.5 }
+                    ]
+                },
+                {
+                    code: 'Compétence 2',
+                    title: 'Analyser statistiquement les données',
+                    avg: 13.18,
+                    subjects: [
+                        { name: 'Méthodes factorielles', coef: 10, grade: 20 },
+                        { name: 'Métiers de la donnée', coef: 10, grade: 16 },
+                        { name: 'Portfolio', coef: 5, grade: 15.5 },
+                        { name: 'PPP', coef: 5, grade: 15.42 },
+                        { name: 'Stage', coef: 20, grade: 15 },
+                        { name: 'Expliquer une variable', coef: 10, grade: 14 },
+                        { name: 'SAÉ multivariée', coef: 10, grade: 12.5 },
+                        { name: 'Classification automatique', coef: 10, grade: 11.88 },
+                        { name: 'Complément d\'analyse', coef: 10, grade: 6 },
+                        { name: 'Modèle linéaire', coef: 10, grade: 6 }
+                    ]
+                },
+                {
+                    code: 'Compétence 3',
+                    title: 'Valoriser une production dans un contexte professionnel',
+                    avg: 14.40,
+                    subjects: [
+                        { name: 'Anglais', coef: 12, grade: 17.5 },
+                        { name: 'Métiers de la donnée', coef: 10, grade: 16 },
+                        { name: 'Portfolio', coef: 5, grade: 15.5 },
+                        { name: 'PPP', coef: 5, grade: 15.42 },
+                        { name: 'Stage', coef: 20, grade: 15 },
+                        { name: 'Communication', coef: 12, grade: 14.5 },
+                        { name: 'Prédire une variable', coef: 10, grade: 14 },
+                        { name: 'Reporting multivarié', coef: 10, grade: 12.5 },
+                        { name: 'Exploration', coef: 16, grade: 11 }
+                    ]
+                },
+                {
+                    code: 'Compétence 4',
+                    title: 'Modéliser les données dans un cadre statistique',
+                    avg: 11.67,
+                    subjects: [
+                        { name: 'Métiers de la donnée', coef: 10, grade: 16 },
+                        { name: 'Portfolio', coef: 5, grade: 15.5 },
+                        { name: 'PPP', coef: 5, grade: 15.42 },
+                        { name: 'Stage', coef: 20, grade: 15 },
+                        { name: 'Prédire', coef: 20, grade: 14 },
+                        { name: 'Analyse multivariée', coef: 5, grade: 12.5 },
+                        { name: 'Modèle linéaire', coef: 35, grade: 6 }
+                    ]
+                }
+            ],
+            but3: [
+                {
+                    code: 'Compétence 1',
+                    title: 'Traiter des données à des fins décisionnelles (EMS)',
+                    avg: 12.60,
+                    subjects: [
+                        { name: 'SAÉ - AL - Métiers de la donnée : répondre aux besoins du territoire', coef: 15, grade: 17 },
+                        { name: 'EMS - Mener une étude statistique dans un domaine d\'application', coef: 10, grade: 15 },
+                        { name: 'SAÉ - Migration de données vers ou depuis un environnement NoSQL', coef: 25, grade: 14.75 },
+                        { name: 'Bases de données NoSQL', coef: 40, grade: 9 }
+                    ]
+                },
+                {
+                    code: 'Compétence 2',
+                    title: 'Analyser statistiquement les données (EMS)',
+                    avg: 11.60,
+                    subjects: [
+                        { name: 'SAÉ - AL - Métiers de la donnée : répondre aux besoins du territoire', coef: 15, grade: 17 },
+                        { name: 'EMS - Mener une étude statistique dans un domaine d\'application', coef: 30, grade: 15 },
+                        { name: 'Data mining', coef: 25, grade: 11 },
+                        { name: 'AL - EMS - Compléments mathématiques pour l\'IA', coef: 10, grade: 6.5 },
+                        { name: 'EMS - Modélisation statistique avancée', coef: 20, grade: 5.75 }
+                    ]
+                },
+                {
+                    code: 'Compétence 3',
+                    title: 'Valoriser une production dans un contexte professionnel (EMS)',
+                    avg: 14.39,
+                    subjects: [
+                        { name: 'SAÉ - AL - Métiers de la donnée : répondre aux besoins du territoire', coef: 10, grade: 17 },
+                        { name: 'Anglais pour la coopération internationale et enjeux internationaux des données', coef: 15, grade: 15.88 },
+                        { name: 'Communication des données, éthique et responsabilité', coef: 15, grade: 15.17 },
+                        { name: 'EMS - Mener une étude statistique dans un domaine d\'application', coef: 25, grade: 15 },
+                        { name: 'SAÉ - Migration de données vers ou depuis un environnement NoSQL', coef: 10, grade: 14.75 },
+                        { name: 'AL - Domaines métiers de la science des données', coef: 15, grade: 12 },
+                        { name: 'AL - Analyse des données de l\'entreprise et de l\'environnement économique', coef: 10, grade: 10.13 }
+                    ]
+                },
+                {
+                    code: 'Compétence 4',
+                    title: 'Modéliser les données dans un cadre statistique (EMS)',
+                    avg: 10.58,
+                    subjects: [
+                        { name: 'SAÉ - AL - Métiers de la donnée : répondre aux besoins du territoire', coef: 10, grade: 17 },
+                        { name: 'EMS - Mener une étude statistique dans un domaine d\'application', coef: 40, grade: 15 },
+                        { name: 'EMS - Modélisation statistique avancée', coef: 50, grade: 5.75 }
+                    ]
+                }
+            ]
+        };
+
+        let activeYear = 'but3';
+        let activeGradeFilter = 'all';
+
+        function formatFr(num) {
+            return Number.isInteger(num) ? String(num) : num.toFixed(2).replace('.', ',').replace(/,00$/, '');
+        }
+
+        function switchYear(year) {
+            activeYear = year;
+            document.getElementById('tabBut3').classList.toggle('active', year === 'but3');
+            document.getElementById('tabBut2').classList.toggle('active', year === 'but2');
+            renderCompetences();
+        }
+
+        function setGradeFilter(filterMode) {
+            activeGradeFilter = filterMode;
+            document.getElementById('filterAllBtn').classList.toggle('active', filterMode === 'all');
+            document.getElementById('filterStrongBtn').classList.toggle('active', filterMode === 'strong');
+            renderCompetences();
+        }
+
+        function renderCompetences() {
+            const comps = academicData[activeYear];
+            const overviewContainer = document.getElementById('compOverviewBars');
+            const gridContainer = document.getElementById('competencesGrid');
+
+            overviewContainer.innerHTML = academicData.but2.map((c2, idx) => {
+                const c3 = academicData.but3[idx];
+                const pct2 = Math.min(100, Math.max(0, (c2.avg / 20) * 100));
+                const pct3 = Math.min(100, Math.max(0, (c3.avg / 20) * 100));
+                const highlightedAvg = activeYear === 'but3' ? c3.avg : c2.avg;
+
+                return `
+                    <div class="overview-mini-card">
+                        <div class="overview-mini-top">
+                            <span class="overview-mini-name">${c2.code}</span>
+                            <span class="overview-mini-val">${formatFr(highlightedAvg)} / 20</span>
+                        </div>
+                        <div class="overview-mini-title">${c2.title}</div>
+                        <div class="dual-bar-group">
+                            <div class="dual-bar-row">
+                                <span class="dual-bar-label">BUT 2</span>
+                                <div class="progress-track">
+                                    <div class="progress-fill but2-bar" style="width: ${pct2}%"></div>
+                                </div>
+                                <span class="dual-bar-val">${formatFr(c2.avg)}</span>
+                            </div>
+                            <div class="dual-bar-row">
+                                <span class="dual-bar-label">BUT 3</span>
+                                <div class="progress-track">
+                                    <div class="progress-fill" style="width: ${pct3}%"></div>
+                                </div>
+                                <span class="dual-bar-val">${formatFr(c3.avg)}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            gridContainer.innerHTML = comps.map(comp => {
+                const visibleSubjects = activeGradeFilter === 'strong'
+                    ? comp.subjects.filter(s => s.grade >= 14)
+                    : comp.subjects;
+
+                const subjectsHtml = visibleSubjects.map(sub => {
+                    const isStrong = sub.grade >= 14;
+                    const pct = Math.min(100, Math.max(0, (sub.grade / 20) * 100));
+                    return `
+                        <div class="subject-row ${isStrong ? 'is-strong' : ''}">
+                            <div class="subject-row-top">
+                                <span class="subject-name">
+                                    ${sub.name}
+                                    ${isStrong ? '<span class="strong-badge"><i class="fas fa-star"></i> Point fort</span>' : ''}
+                                </span>
+                                <div class="subject-metrics">
+                                    <span class="coef-chip">Coef. ${sub.coef}</span>
+                                    <span class="grade-chip ${isStrong ? 'high' : ''}">${formatFr(sub.grade)} / 20</span>
+                                </div>
+                            </div>
+                            <div class="subject-bar-track">
+                                <div class="subject-bar-fill" style="width: ${pct}%"></div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                return `
+                    <article class="comp-box">
+                        <div class="comp-box-header">
+                            <div>
+                                <div class="comp-box-label">${comp.code} · ${activeYear === 'but3' ? 'BUT 3 (EMS)' : 'BUT 2 (EMS)'}</div>
+                                <div class="comp-box-title">${comp.title}</div>
+                            </div>
+                            <span class="comp-avg-pill">${formatFr(comp.avg)} / 20</span>
+                        </div>
+                        <div class="subject-list">
+                            ${subjectsHtml}
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // Animation de la jauge circulaire 13,1 / 20
+        requestAnimationFrame(() => {
+            const ring = document.getElementById('avgRingCircle');
+            if (ring) {
+                const circumference = 2 * Math.PI * 58;
+                const offset = circumference * (1 - 13.1 / 20);
+                ring.style.strokeDashoffset = offset.toFixed(1);
+            }
+        });
+
+        renderCompetences();
+
+        // =========================================================
+        // 2. MODE CLAIR / SOMBRE VIOLACÉ SYNCHRONISÉ
+        // =========================================================
+        let isDarkMode = false;
+        const themeSwitch = document.getElementById('themeSwitch');
+
+        function applyTheme(dark) {
+            isDarkMode = dark;
+            document.body.classList.toggle('dark-mode', dark);
+            try { localStorage.setItem('clara_portfolio_theme', dark ? 'dark' : 'light'); } catch (e) {}
+            if (window.updateConstellationTheme) window.updateConstellationTheme(dark);
+        }
+
+        try {
+            if (localStorage.getItem('clara_portfolio_theme') === 'dark') applyTheme(true);
+        } catch (e) {}
+
+        themeSwitch.addEventListener('click', () => applyTheme(!isDarkMode));
+
+        // =========================================================
+        // 3. PILULE GLISSANTE DU BANDEAU (ACTIVE SUR BILAN)
+        // =========================================================
+        (function () {
+            const navLinks = document.getElementById('navLinks');
+            const navPill = document.getElementById('navPill');
+            const items = Array.from(navLinks.querySelectorAll('.nav-item'));
+            const activeItem = navLinks.querySelector('.nav-item[data-active="true"]') || items[4];
+
+            function movePillTo(el) {
+                if (!el) return;
+                const parentRect = navLinks.getBoundingClientRect();
+                const rect = el.getBoundingClientRect();
+                navPill.style.width = rect.width + 'px';
+                navPill.style.height = rect.height + 'px';
+                navPill.style.transform = `translate(${rect.left - parentRect.left}px, ${rect.top - parentRect.top}px)`;
+            }
+
+            window.moveNavPillTo = movePillTo;
+            window.resetNavPill = () => movePillTo(activeItem);
+
+            items.forEach(item => item.addEventListener('mouseenter', () => {
+                if (!isNavigating) movePillTo(item);
+            }));
+            navLinks.addEventListener('mouseleave', () => {
+                if (!isNavigating) movePillTo(activeItem);
+            });
+            window.addEventListener('resize', () => movePillTo(activeItem));
+            requestAnimationFrame(() => movePillTo(activeItem));
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(() => movePillTo(activeItem));
+            }
+        })();
+
+        // =========================================================
+        // 4. CONSTELLATION DE PARTICULES
+        // =========================================================
+        (function () {
+            const canvas = document.getElementById('constellation-canvas');
+            const ctx = canvas.getContext('2d');
+            let width, height, particles = [], ripples = [];
+            const mouse = { x: -1000, y: -1000, radius: 175 };
+
+            const lightPalette = ['rgba(166, 112, 112, 0.92)', 'rgba(148, 96, 96, 0.85)', 'rgba(184, 126, 126, 0.88)', 'rgba(47, 47, 47, 0.45)'];
+            const darkPalette = ['rgba(188, 152, 245, 0.95)', 'rgba(156, 116, 224, 0.88)', 'rgba(218, 194, 255, 0.9)', 'rgba(130, 92, 198, 0.78)'];
+
+            window.updateConstellationTheme = function (dark) {
+                const pal = dark ? darkPalette : lightPalette;
+                particles.forEach((p, idx) => p.color = pal[idx % pal.length]);
+            };
+
+            function resize() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = width * dpr;
+                canvas.height = height * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                const count = Math.min(88, Math.max(44, Math.floor((width * height) / 14000)));
+                const pal = isDarkMode ? darkPalette : lightPalette;
+                particles = Array.from({ length: count }, (_, i) => ({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    vx: (Math.random() - 0.5) * 0.52,
+                    vy: (Math.random() - 0.5) * 0.52,
+                    r: Math.random() * 2.5 + 1.7,
+                    color: pal[i % pal.length],
+                    pulse: Math.random() * Math.PI * 2
+                }));
+            }
+
+            window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+            window.addEventListener('mouseout', () => { mouse.x = -1000; mouse.y = -1000; });
+            window.addEventListener('click', e => {
+                if (e.target.closest('button, a, input, textarea, select')) return;
+                ripples.push({ x: e.clientX, y: e.clientY, r: 0, alpha: 0.65 });
+                particles.forEach(p => {
+                    const dx = p.x - e.clientX, dy = p.y - e.clientY, dist = Math.hypot(dx, dy);
+                    if (dist < 220 && dist > 0) {
+                        const force = (220 - dist) / 220;
+                        p.vx += (dx / dist) * force * 2.6;
+                        p.vy += (dy / dist) * force * 2.6;
+                    }
+                });
+            });
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                const lineRgb = isDarkMode ? '176, 138, 238' : '166, 112, 112';
+                const mouseRgb = isDarkMode ? '212, 184, 255' : '148, 96, 96';
+
+                for (let i = ripples.length - 1; i >= 0; i--) {
+                    const rp = ripples[i];
+                    rp.r += 4; rp.alpha *= 0.955;
+                    ctx.beginPath(); ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+                    ctx.strokeStyle = `rgba(${lineRgb}, ${rp.alpha})`; ctx.lineWidth = 1.7; ctx.stroke();
+                    if (rp.alpha < 0.015) ripples.splice(i, 1);
+                }
+
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    p.pulse += 0.025;
+                    const dxm = p.x - mouse.x, dym = p.y - mouse.y, distMouse = Math.hypot(dxm, dym);
+                    if (distMouse < mouse.radius && distMouse > 0) {
+                        const force = (mouse.radius - distMouse) / mouse.radius;
+                        p.vx += (dxm / distMouse) * force * 0.14;
+                        p.vy += (dym / distMouse) * force * 0.14;
+                    }
+                    p.vx *= 0.986; p.vy *= 0.986;
+                    if (Math.abs(p.vx) < 0.14) p.vx += (Math.random() - 0.5) * 0.04;
+                    if (Math.abs(p.vy) < 0.14) p.vy += (Math.random() - 0.5) * 0.04;
+                    p.x += p.vx; p.y += p.vy;
+                    if (p.x < -15) p.x = width + 15; if (p.x > width + 15) p.x = -15;
+                    if (p.y < -15) p.y = height + 15; if (p.y > height + 15) p.y = -15;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r + Math.sin(p.pulse) * 0.5, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color; ctx.fill();
+
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const p2 = particles[j], dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+                        if (dist < 148) {
+                            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p2.x, p2.y);
+                            ctx.strokeStyle = `rgba(${lineRgb}, ${(1 - dist / 148) * (isDarkMode ? 0.55 : 0.52)})`;
+                            ctx.lineWidth = 1.15; ctx.stroke();
+                        }
+                    }
+
+                    if (distMouse < mouse.radius) {
+                        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y);
+                        ctx.strokeStyle = `rgba(${mouseRgb}, ${(1 - distMouse / mouse.radius) * 0.68})`;
+                        ctx.lineWidth = 1.35; ctx.stroke();
+                    }
+                }
+                requestAnimationFrame(animate);
+            }
+
+            window.addEventListener('resize', resize);
+            resize();
+            animate();
+        })();
+    </script>
 </body>
 </html>
