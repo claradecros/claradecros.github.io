@@ -445,7 +445,7 @@
         /* Grille principale : Formulaire + Colonne latérale */
         .contact-grid {
             display: grid;
-            grid-template-columns: 1.45fr 0.95fr;
+            grid-template-columns: 1.4fr 1fr;
             gap: 26px;
             align-items: start;
         }
@@ -474,7 +474,7 @@
             font-style: italic;
         }
 
-        /* Sélecteur dynamique de raison / motif */
+        /* Sélecteur dynamique de motif */
         .topic-selector {
             display: flex;
             gap: 8px;
@@ -565,7 +565,7 @@
         }
 
         .textarea-control {
-            min-height: 155px;
+            min-height: 145px;
             resize: vertical;
             line-height: 1.65;
         }
@@ -682,15 +682,93 @@
             border-color: var(--rose);
         }
 
-        /* Colonne latérale : Coordonnées directes */
+        /* Aperçu structuré généré dynamiquement */
+        .summary-box {
+            margin-top: 22px;
+            padding: 18px 20px;
+            border-radius: 20px;
+            background: var(--card-strong);
+            border: 1px solid var(--pill-border);
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .summary-box.visible {
+            display: flex;
+        }
+
+        .summary-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .summary-badge {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--success);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .summary-preview {
+            margin: 0;
+            white-space: pre-line;
+            font-size: 0.83rem;
+            line-height: 1.6;
+            opacity: 0.92;
+            padding: 12px 14px;
+            border-radius: 14px;
+            background: var(--bg);
+            border: 1px solid var(--pill-border);
+        }
+
+        .summary-links {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-link-pill {
+            text-decoration: none;
+            padding: 9px 17px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--rose), var(--rose-soft));
+            border: 1px solid var(--rose);
+            color: #ffffff;
+            font-size: 0.81rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.25s ease;
+        }
+
+        .btn-link-pill:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 18px -4px var(--glow-color);
+        }
+
+        /* Colonne latérale : Coordonnées */
+        .side-column {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
         .info-card {
-            padding: 28px 28px;
+            padding: 26px 28px;
         }
 
         .info-card h3 {
             font-family: 'Playfair Display', serif;
-            font-size: 1.3rem;
-            margin: 0 0 18px;
+            font-size: 1.25rem;
+            margin: 0 0 16px;
         }
 
         .info-card h3 span {
@@ -701,15 +779,15 @@
         .channel-list {
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            gap: 12px;
         }
 
         .channel-item {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
-            padding: 14px 16px;
+            gap: 10px;
+            padding: 13px 15px;
             border-radius: 18px;
             background: var(--card-strong);
             border: 1px solid var(--pill-border);
@@ -729,19 +807,19 @@
         }
 
         .channel-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 13px;
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
             background: var(--pill-bg);
             border: 1px solid var(--pill-border);
             display: inline-flex;
             align-items: center;
             justify-content: center;
             color: var(--rose);
-            font-size: 0.98rem;
+            font-size: 0.95rem;
             flex-shrink: 0;
             text-decoration: none;
-            transition: transform 0.25s ease, border-color 0.25s ease;
+            transition: transform 0.22s ease, border-color 0.22s ease;
         }
 
         a.channel-icon:hover {
@@ -775,6 +853,13 @@
             text-decoration: underline;
         }
 
+        .channel-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
         .copy-btn {
             border: 1px solid var(--pill-border);
             background: var(--pill-bg);
@@ -785,6 +870,7 @@
             font-size: 0.75rem;
             font-weight: 600;
             cursor: pointer;
+            text-decoration: none;
             display: inline-flex;
             align-items: center;
             gap: 6px;
@@ -910,7 +996,7 @@
                     </span>
                 </div>
                 <p>
-                    Sélectionnez la raison de votre message et saisissez votre nom : le message se préremplit et se signe avec votre nom, puis s'envoie directement par mail.
+                    Une opportunité professionnelle, une question sur l'un de mes projets (BI, statistique, prévision, R/Python/Power BI) ou une prise de contact ? Sélectionnez un motif ci-dessous ou utilisez mes coordonnées directes.
                 </p>
             </section>
 
@@ -922,8 +1008,8 @@
                         <h2>Envoyer un <span>message</span></h2>
                     </div>
 
-                    <!-- Sélecteur de raison du message -->
-                    <div class="topic-selector" role="group" aria-label="Raison du message">
+                    <!-- Sélecteur dynamique de sujet -->
+                    <div class="topic-selector" role="group" aria-label="Motif de contact">
                         <button type="button" class="topic-pill active" data-topic="Alternance / Stage" onclick="selectTopic('Alternance / Stage')">
                             <i class="fas fa-briefcase"></i> Alternance / Stage
                         </button>
@@ -943,10 +1029,10 @@
                             <div class="field-group">
                                 <div class="field-label-line">
                                     <label for="senderName">Nom complet *</label>
-                                    <span class="field-hint">Préremplit & signe</span>
+                                    <span class="field-hint">Requis</span>
                                 </div>
                                 <input type="text" id="senderName" class="input-control" placeholder="Ex. Camille Martin">
-                                <span class="field-error" id="nameError">Veuillez renseigner votre nom complet.</span>
+                                <span class="field-error" id="nameError">Veuillez renseigner votre nom.</span>
                             </div>
 
                             <div class="field-group">
@@ -973,8 +1059,32 @@
 
                             <div class="field-group">
                                 <div class="field-label-line">
+                                    <label for="preferredFormat">Format d'échange souhaité</label>
+                                    <span class="field-hint">Optionnel</span>
+                                </div>
+                                <select id="preferredFormat" class="select-control">
+                                    <option value="Réponse par e-mail">Réponse par e-mail</option>
+                                    <option value="Visioconférence">Visioconférence</option>
+                                    <option value="Appel téléphonique">Appel téléphonique</option>
+                                    <option value="Échange en présentiel">Échange en présentiel</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="field-row">
+                            <div class="field-group">
+                                <div class="field-label-line">
+                                    <label for="senderOrg">Organisation / Entreprise</label>
+                                    <span class="field-hint">Optionnel</span>
+                                </div>
+                                <input type="text" id="senderOrg" class="input-control" placeholder="Ex. Entreprise, Université...">
+                                <span class="field-error" id="orgError"></span>
+                            </div>
+
+                            <div class="field-group">
+                                <div class="field-label-line">
                                     <label for="messageSubject">Objet *</label>
-                                    <span class="field-hint" id="activeTopicLabel">Raison : Alternance / Stage</span>
+                                    <span class="field-hint" id="activeTopicLabel">Motif : Alternance / Stage</span>
                                 </div>
                                 <input type="text" id="messageSubject" class="input-control" placeholder="Objet de votre message">
                                 <span class="field-error" id="subjectError">Veuillez indiquer l'objet de votre message.</span>
@@ -984,88 +1094,116 @@
                         <div class="field-group">
                             <div class="field-label-line">
                                 <label for="messageBody">Message *</label>
-                                <span class="field-hint">Prérempli & signé avec votre nom</span>
+                                <span class="field-hint">Décrivez votre besoin ou contexte</span>
                             </div>
                             <textarea id="messageBody" class="textarea-control" maxlength="1500" placeholder="Rédigez votre message ici..."></textarea>
-                            <span class="field-error" id="bodyError">Veuillez écrire un message (au moins 10 caractères).</span>
+                            <span class="field-error" id="bodyError">Veuillez écrire un message (au moins 15 caractères).</span>
                         </div>
 
                         <div class="message-tools">
-                            <button type="button" class="template-btn" onclick="insertTemplateMessage(true)">
-                                <i class="fas fa-wand-magic-sparkles"></i> Réinitialiser le modèle selon la raison
+                            <button type="button" class="template-btn" onclick="insertTemplateMessage()">
+                                <i class="fas fa-wand-magic-sparkles"></i> Préremplir un modèle selon le motif
                             </button>
                             <span class="char-counter" id="charCounter">0 / 1500 caractères</span>
                         </div>
 
                         <div class="form-actions">
                             <button type="submit" class="btn-primary">
-                                <i class="fas fa-envelope-open-text"></i> Envoyer par mail
+                                <i class="fas fa-paper-plane"></i> Préparer l'envoi
                             </button>
                             <button type="button" class="btn-secondary" onclick="resetContactForm()">
                                 <i class="fas fa-rotate-left"></i> Effacer
                             </button>
                         </div>
                     </form>
+
+                    <!-- Résumé dynamique généré après validation -->
+                    <div class="summary-box" id="summaryBox" aria-live="polite">
+                        <div class="summary-header">
+                            <span class="summary-badge">
+                                <i class="fas fa-check-circle"></i> Message prêt à être envoyé ou copié
+                            </span>
+                            <button type="button" class="copy-btn" onclick="copyFormattedMessage()">
+                                <i class="fas fa-copy"></i> Copier le message
+                            </button>
+                        </div>
+                        <pre class="summary-preview" id="summaryPreview"></pre>
+                        <div class="summary-links">
+                            <a href="#" id="mailtoActionBtn" class="btn-link-pill">
+                                <i class="fas fa-envelope-open-text"></i> Envoyer via ma messagerie
+                            </a>
+                        </div>
+                    </div>
                 </section>
 
                 <!-- Colonne latérale : Coordonnées directes -->
-                <aside class="glass-card info-card">
-                    <h3>Coordonnées <span>directes</span></h3>
-                    <div class="channel-list">
-                        <div class="channel-item">
-                            <div class="channel-meta">
-                                <span class="channel-icon"><i class="fas fa-envelope"></i></span>
-                                <div class="channel-texts">
-                                    <div class="channel-label">E-mail personnel</div>
-                                    <a href="mailto:claradecros@gmail.com" class="channel-value" id="emailPersoValue">claradecros@gmail.com</a>
+                <aside class="side-column">
+                    <section class="glass-card info-card">
+                        <h3>Coordonnées <span>directes</span></h3>
+                        <div class="channel-list">
+                            <div class="channel-item">
+                                <div class="channel-meta">
+                                    <span class="channel-icon"><i class="fas fa-envelope"></i></span>
+                                    <div class="channel-texts">
+                                        <div class="channel-label">E-mail personnel</div>
+                                        <a href="mailto:claradecros@gmail.com" class="channel-value" id="emailPersoValue">claradecros@gmail.com</a>
+                                    </div>
+                                </div>
+                                <div class="channel-actions">
+                                    <button type="button" class="copy-btn" onclick="copyText('emailPersoValue', 'E-mail personnel copié !')">
+                                        <i class="fas fa-copy"></i> Copier
+                                    </button>
                                 </div>
                             </div>
-                            <button type="button" class="copy-btn" onclick="copyText('emailPersoValue', 'E-mail personnel copié !')">
-                                <i class="fas fa-copy"></i> Copier
-                            </button>
-                        </div>
 
-                        <div class="channel-item">
-                            <div class="channel-meta">
-                                <span class="channel-icon"><i class="fas fa-graduation-cap"></i></span>
-                                <div class="channel-texts">
-                                    <div class="channel-label">E-mail universitaire</div>
-                                    <a href="mailto:clara.decros@etu.univ-poitiers.fr" class="channel-value" id="emailUniValue">clara.decros@etu.univ-poitiers.fr</a>
+                            <div class="channel-item">
+                                <div class="channel-meta">
+                                    <span class="channel-icon"><i class="fas fa-graduation-cap"></i></span>
+                                    <div class="channel-texts">
+                                        <div class="channel-label">E-mail universitaire</div>
+                                        <a href="mailto:clara.decros@etu.univ-poitiers.fr" class="channel-value" id="emailUniValue">clara.decros@etu.univ-poitiers.fr</a>
+                                    </div>
+                                </div>
+                                <div class="channel-actions">
+                                    <button type="button" class="copy-btn" onclick="copyText('emailUniValue', 'E-mail universitaire copié !')">
+                                        <i class="fas fa-copy"></i> Copier
+                                    </button>
                                 </div>
                             </div>
-                            <button type="button" class="copy-btn" onclick="copyText('emailUniValue', 'E-mail universitaire copié !')">
-                                <i class="fas fa-copy"></i> Copier
-                            </button>
-                        </div>
 
-                        <div class="channel-item">
-                            <div class="channel-meta">
-                                <span class="channel-icon"><i class="fas fa-phone"></i></span>
-                                <div class="channel-texts">
-                                    <div class="channel-label">Téléphone</div>
-                                    <a href="tel:+33619200172" class="channel-value" id="phoneValue">06 19 20 01 72</a>
+                            <div class="channel-item">
+                                <div class="channel-meta">
+                                    <span class="channel-icon"><i class="fas fa-phone"></i></span>
+                                    <div class="channel-texts">
+                                        <div class="channel-label">Téléphone</div>
+                                        <a href="tel:+33619200172" class="channel-value" id="phoneValue">06 19 20 01 72</a>
+                                    </div>
+                                </div>
+                                <div class="channel-actions">
+                                    <button type="button" class="copy-btn" onclick="copyText('phoneValue', 'Numéro copié !')">
+                                        <i class="fas fa-copy"></i> Copier
+                                    </button>
                                 </div>
                             </div>
-                            <button type="button" class="copy-btn" onclick="copyText('phoneValue', 'Numéro copié !')">
-                                <i class="fas fa-copy"></i> Copier
-                            </button>
-                        </div>
 
-                        <div class="channel-item">
-                            <div class="channel-meta">
-                                <a href="https://www.linkedin.com/in/clara-decros-345502342" target="_blank" rel="noopener noreferrer" class="channel-icon" title="Ouvrir le profil LinkedIn" aria-label="Ouvrir le profil LinkedIn">
-                                    <i class="fab fa-linkedin-in"></i>
-                                </a>
-                                <div class="channel-texts">
-                                    <div class="channel-label">LinkedIn</div>
-                                    <a href="https://www.linkedin.com/in/clara-decros-345502342" target="_blank" rel="noopener noreferrer" class="channel-value" id="linkedinValue">Mon profil LinkedIn</a>
+                            <div class="channel-item">
+                                <div class="channel-meta">
+                                    <a href="https://www.linkedin.com/in/clara-decros-345502342" target="_blank" rel="noopener noreferrer" class="channel-icon" title="Ouvrir le compte LinkedIn" aria-label="Ouvrir le compte LinkedIn">
+                                        <i class="fab fa-linkedin-in"></i>
+                                    </a>
+                                    <div class="channel-texts">
+                                        <div class="channel-label">LinkedIn</div>
+                                        <a href="https://www.linkedin.com/in/clara-decros-345502342" target="_blank" rel="noopener noreferrer" class="channel-value" id="linkedinValue">linkedin.com/in/clara-decros-345502342</a>
+                                    </div>
+                                </div>
+                                <div class="channel-actions">
+                                    <button type="button" class="copy-btn" onclick="copyRawText('https://www.linkedin.com/in/clara-decros-345502342', 'Lien LinkedIn copié !')">
+                                        <i class="fas fa-copy"></i> Copier
+                                    </button>
                                 </div>
                             </div>
-                            <button type="button" class="copy-btn" onclick="copyRawText('https://www.linkedin.com/in/clara-decros-345502342', 'Lien LinkedIn copié !')">
-                                <i class="fas fa-copy"></i> Copier
-                            </button>
                         </div>
-                    </div>
+                    </section>
                 </aside>
 
             </div>
@@ -1145,11 +1283,9 @@
         }
 
         // =========================================================
-        // 1. LOGIQUE DYNAMIQUE DU FORMULAIRE & ENVOI MAIL DIRECT
+        // 1. LOGIQUE DYNAMIQUE DU FORMULAIRE & COPIE
         // =========================================================
         let currentTopic = 'Alternance / Stage';
-        let userEditedBody = false;
-        let lastAutoBody = '';
 
         const topicConfigs = {
             'Alternance / Stage': {
@@ -1173,9 +1309,14 @@
         const senderNameInput = document.getElementById('senderName');
         const senderEmailInput = document.getElementById('senderEmail');
         const targetEmailSelect = document.getElementById('targetEmailSelect');
+        const senderOrgInput = document.getElementById('senderOrg');
+        const preferredFormatSelect = document.getElementById('preferredFormat');
         const messageSubjectInput = document.getElementById('messageSubject');
         const messageBodyInput = document.getElementById('messageBody');
         const charCounter = document.getElementById('charCounter');
+        const summaryBox = document.getElementById('summaryBox');
+        const summaryPreview = document.getElementById('summaryPreview');
+        const mailtoActionBtn = document.getElementById('mailtoActionBtn');
         const activeTopicLabel = document.getElementById('activeTopicLabel');
         const toastBox = document.getElementById('toastBox');
         const toastMessage = document.getElementById('toastMessage');
@@ -1191,49 +1332,27 @@
             }, 2600);
         }
 
-        function composeTemplateText(topicName, rawName) {
-            const cfg = topicConfigs[topicName] || topicConfigs['Autre demande'];
-            const namePart = rawName.trim();
-            const greeting = namePart ? `Bonjour Clara,\n\nJe suis ${namePart}. ` : 'Bonjour Clara,\n\n';
-            const restBody = cfg.body.replace(/^Bonjour Clara,\s*/, '');
-            const signature = namePart ? `\n\nCordialement,\n${namePart}` : '\n\nCordialement,';
-            return `${greeting}${restBody}${signature}`;
-        }
-
-        function applyAutoPrefill(force) {
-            const nameVal = senderNameInput.value.trim();
-            if (!force && userEditedBody) return;
-            if (!force && !nameVal && messageBodyInput.value.trim() === '') return;
-
-            const nextText = composeTemplateText(currentTopic, nameVal);
-            messageBodyInput.value = nextText;
-            lastAutoBody = nextText;
-            userEditedBody = false;
-            updateCharCounter();
-            clearFieldError(messageBodyInput, 'bodyError');
-        }
-
         function selectTopic(topicName) {
             currentTopic = topicName;
             document.querySelectorAll('.topic-pill').forEach(btn => {
                 btn.classList.toggle('active', btn.getAttribute('data-topic') === topicName);
             });
-            activeTopicLabel.textContent = 'Raison : ' + topicName;
-            messageSubjectInput.value = topicConfigs[topicName]?.subject || '';
-            clearFieldError(messageSubjectInput, 'subjectError');
-
-            if (!userEditedBody || messageBodyInput.value.trim() === '') {
-                applyAutoPrefill(true);
+            activeTopicLabel.textContent = 'Motif : ' + topicName;
+            if (!messageSubjectInput.value.trim()) {
+                messageSubjectInput.value = topicConfigs[topicName]?.subject || '';
             }
         }
 
-        function insertTemplateMessage(notify) {
-            messageSubjectInput.value = topicConfigs[currentTopic]?.subject || '';
+        function insertTemplateMessage() {
+            const cfg = topicConfigs[currentTopic];
+            if (!cfg) return;
+            const nameVal = senderNameInput.value.trim();
+            messageSubjectInput.value = cfg.subject;
+            messageBodyInput.value = nameVal ? `${cfg.body}\n\nCordialement,\n${nameVal}` : `${cfg.body}\n\nCordialement,`;
+            updateCharCounter();
             clearFieldError(messageSubjectInput, 'subjectError');
-            applyAutoPrefill(true);
-            if (notify) {
-                showToast('Modèle prérempli pour : ' + currentTopic);
-            }
+            clearFieldError(messageBodyInput, 'bodyError');
+            showToast('Modèle inséré pour : ' + currentTopic);
         }
 
         function updateCharCounter() {
@@ -1242,18 +1361,11 @@
         }
 
         messageBodyInput.addEventListener('input', () => {
-            if (messageBodyInput.value !== lastAutoBody) {
-                userEditedBody = true;
-            }
             updateCharCounter();
             clearFieldError(messageBodyInput, 'bodyError');
         });
 
-        senderNameInput.addEventListener('input', () => {
-            clearFieldError(senderNameInput, 'nameError');
-            applyAutoPrefill(false);
-        });
-
+        senderNameInput.addEventListener('input', () => clearFieldError(senderNameInput, 'nameError'));
         senderEmailInput.addEventListener('input', () => clearFieldError(senderEmailInput, 'emailError'));
         messageSubjectInput.addEventListener('input', () => clearFieldError(messageSubjectInput, 'subjectError'));
 
@@ -1278,7 +1390,7 @@
             const bodyVal = messageBodyInput.value.trim();
 
             if (!nameVal) {
-                setFieldError(senderNameInput, 'nameError', 'Veuillez renseigner votre nom complet.');
+                setFieldError(senderNameInput, 'nameError', 'Veuillez renseigner votre nom.');
                 valid = false;
             } else {
                 clearFieldError(senderNameInput, 'nameError');
@@ -1299,8 +1411,8 @@
                 clearFieldError(messageSubjectInput, 'subjectError');
             }
 
-            if (bodyVal.length < 10) {
-                setFieldError(messageBodyInput, 'bodyError', 'Veuillez écrire un message (au moins 10 caractères).');
+            if (bodyVal.length < 15) {
+                setFieldError(messageBodyInput, 'bodyError', 'Veuillez écrire un message (au moins 15 caractères).');
                 valid = false;
             } else {
                 clearFieldError(messageBodyInput, 'bodyError');
@@ -1309,10 +1421,10 @@
             return valid;
         }
 
-        function buildNameOnlySignedBody(rawBody, signerName) {
-            let cleaned = rawBody.trim();
+        function appendSignatureWithName(bodyText, nameVal) {
+            let cleaned = bodyText.trim();
             cleaned = cleaned.replace(/\n*(Cordialement,?\s*)+([^\n]*)$/i, '').trim();
-            return `${cleaned}\n\nCordialement,\n${signerName}`;
+            return `${cleaned}\n\nCordialement,\n${nameVal}`;
         }
 
         document.getElementById('contactForm').addEventListener('submit', function (e) {
@@ -1320,26 +1432,40 @@
             if (!validateForm()) return;
 
             const nameVal = senderNameInput.value.trim();
+            const emailVal = senderEmailInput.value.trim();
             const targetEmail = targetEmailSelect.value;
+            const orgVal = senderOrgInput.value.trim();
+            const formatVal = preferredFormatSelect.value;
             const subjectVal = messageSubjectInput.value.trim();
-            const signedBody = buildNameOnlySignedBody(messageBodyInput.value, nameVal);
+            const signedBody = appendSignatureWithName(messageBodyInput.value, nameVal);
+
+            const formatted = [
+                `Destinataire : ${targetEmail}`,
+                `Motif : ${currentTopic}`,
+                `De : ${nameVal} (${emailVal})`,
+                orgVal ? `Organisation : ${orgVal}` : null,
+                `Format souhaité : ${formatVal}`,
+                `Objet : ${subjectVal}`,
+                `---`,
+                signedBody
+            ].filter(Boolean).join('\n');
+
+            summaryPreview.textContent = formatted;
+            summaryBox.classList.add('visible');
 
             const mailtoUrl = `mailto:${encodeURIComponent(targetEmail)}?subject=${encodeURIComponent(`[${currentTopic}] ${subjectVal}`)}&body=${encodeURIComponent(signedBody)}`;
+            mailtoActionBtn.href = mailtoUrl;
 
-            showToast('Ouverture de votre messagerie...');
-            window.location.href = mailtoUrl;
+            showToast('Message mis en forme avec succès !');
         });
 
         function resetContactForm() {
             document.getElementById('contactForm').reset();
-            userEditedBody = false;
-            lastAutoBody = '';
             updateCharCounter();
+            summaryBox.classList.remove('visible');
             [senderNameInput, senderEmailInput, messageSubjectInput, messageBodyInput].forEach(el => el.classList.remove('is-invalid'));
             ['nameError', 'emailError', 'subjectError', 'bodyError'].forEach(id => document.getElementById(id).classList.remove('visible'));
             selectTopic('Alternance / Stage');
-            messageBodyInput.value = '';
-            updateCharCounter();
         }
 
         function copyRawText(text, successLabel) {
@@ -1356,6 +1482,11 @@
             copyRawText(text, successLabel);
         }
 
+        function copyFormattedMessage() {
+            const text = summaryPreview.textContent || '';
+            copyRawText(text, 'Message complet copié !');
+        }
+
         function fallbackCopy(text, label) {
             const ta = document.createElement('textarea');
             ta.value = text;
@@ -1368,7 +1499,6 @@
             showToast(label);
         }
 
-        messageSubjectInput.value = topicConfigs[currentTopic].subject;
         updateCharCounter();
 
         // =========================================================
