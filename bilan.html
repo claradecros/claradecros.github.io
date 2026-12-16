@@ -441,7 +441,7 @@
             font-weight: 600;
         }
 
-        /* Jauge circulaire de moyenne générale (13,1 / 20) bien mise en valeur */
+        /* Jauge circulaire de moyenne générale (13,1 / 20) — espacement corrigé pour éviter tout chevauchement */
         .avg-showcase {
             padding: 26px 26px;
             border-radius: 26px;
@@ -457,16 +457,16 @@
 
         .ring-wrap {
             position: relative;
-            width: 164px;
-            height: 164px;
+            width: 172px;
+            height: 172px;
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
         .ring-wrap svg {
-            width: 164px;
-            height: 164px;
+            width: 172px;
+            height: 172px;
             transform: rotate(-90deg);
             filter: drop-shadow(0 6px 14px var(--glow-color));
         }
@@ -474,16 +474,16 @@
         .ring-bg {
             fill: none;
             stroke: var(--track-bg);
-            stroke-width: 13;
+            stroke-width: 12;
         }
 
         .ring-fill {
             fill: none;
             stroke: var(--rose);
-            stroke-width: 13;
+            stroke-width: 12;
             stroke-linecap: round;
-            stroke-dasharray: 427.26;
-            stroke-dashoffset: 427.26;
+            stroke-dasharray: 452.39;
+            stroke-dashoffset: 452.39;
             transition: stroke-dashoffset 1.2s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
@@ -492,22 +492,25 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            line-height: 1.05;
+            justify-content: center;
+            gap: 4px;
         }
 
         .ring-score {
             font-family: 'Playfair Display', serif;
-            font-size: 2.55rem;
+            font-size: 2.25rem;
             font-weight: 700;
+            line-height: 1;
             color: var(--rose-deep);
             letter-spacing: -0.02em;
         }
 
         .ring-sub {
-            font-size: 0.9rem;
-            opacity: 0.8;
+            font-size: 0.85rem;
+            line-height: 1;
+            opacity: 0.82;
             font-weight: 600;
-            margin-top: 2px;
+            padding-top: 2px;
         }
 
         .avg-title {
@@ -938,7 +941,7 @@
         }
 
         /* =========================================================
-           4. MON PROFIL EMS — NUAGE INTERACTIF DE COMPÉTENCES RELIÉES
+           4. MON PROFIL EMS — NUAGE INTERACTIF DE COMPÉTENCES RELIÉES (9 BULLES)
            ========================================================= */
         .ems-cloud-card {
             padding: 32px 36px;
@@ -982,14 +985,14 @@
 
         .ems-cloud-layout {
             display: grid;
-            grid-template-columns: 1.32fr 0.88fr;
+            grid-template-columns: 1.38fr 0.84fr;
             gap: 22px;
             align-items: stretch;
         }
 
         .cloud-stage {
             position: relative;
-            min-height: 410px;
+            min-height: 490px;
             border-radius: 26px;
             background: var(--card-strong);
             border: 1px solid var(--pill-border);
@@ -1007,14 +1010,14 @@
 
         .ems-link-line {
             stroke: var(--rose);
-            stroke-opacity: 0.34;
-            stroke-width: 1.6;
+            stroke-opacity: 0.30;
+            stroke-width: 1.5;
             transition: stroke-opacity 0.25s ease, stroke-width 0.25s ease;
         }
 
         .ems-link-line.highlighted {
             stroke-opacity: 0.88;
-            stroke-width: 2.5;
+            stroke-width: 2.4;
         }
 
         .ems-node {
@@ -1034,7 +1037,7 @@
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 10px;
+            padding: 8px;
             cursor: pointer;
             transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
             will-change: transform;
@@ -1042,20 +1045,21 @@
 
         .ems-node i {
             color: var(--rose);
-            font-size: 1rem;
-            margin-bottom: 4px;
+            font-size: 0.92rem;
+            margin-bottom: 3px;
             transition: color 0.25s ease, transform 0.25s ease;
         }
 
         .ems-node span {
-            font-size: 0.72rem;
+            font-size: 0.67rem;
             font-weight: 600;
-            line-height: 1.2;
+            line-height: 1.18;
         }
 
         .ems-node:hover {
             border-color: var(--rose);
             box-shadow: 0 16px 32px -8px var(--glow-color);
+            z-index: 3;
         }
 
         .ems-node:hover i {
@@ -1177,7 +1181,7 @@
             .bilan-hero { grid-template-columns: 1fr; padding: 26px 22px; }
             .competences-grid { grid-template-columns: 1fr; }
             .results-card, .ems-cloud-card { padding: 24px 20px; }
-            .cloud-stage { min-height: 360px; }
+            .cloud-stage { min-height: 430px; }
         }
 
         @media (max-width: 600px) {
@@ -1252,9 +1256,9 @@
 
                 <div class="avg-showcase">
                     <div class="ring-wrap">
-                        <svg viewBox="0 0 164 164" aria-hidden="true">
-                            <circle class="ring-bg" cx="82" cy="82" r="68"></circle>
-                            <circle class="ring-fill" id="avgRingCircle" cx="82" cy="82" r="68"></circle>
+                        <svg viewBox="0 0 172 172" aria-hidden="true">
+                            <circle class="ring-bg" cx="86" cy="86" r="72"></circle>
+                            <circle class="ring-fill" id="avgRingCircle" cx="86" cy="86" r="72"></circle>
                         </svg>
                         <div class="ring-center">
                             <span class="ring-score">13,1</span>
@@ -1342,17 +1346,17 @@
                 <div class="competences-grid" id="competencesGrid"></div>
             </section>
 
-            <!-- 4. Mon profil EMS : Nuage interactif de compétences reliées -->
+            <!-- 4. Mon profil EMS : Nuage interactif complet de compétences reliées -->
             <section class="glass-card ems-cloud-card anim-block anim-delay-3">
                 <div class="ems-cloud-header">
-                    <h2>Mon profil <span>EMS</span> · Cartographie des compétences</h2>
+                    <h2>Mon profil <span>EMS</span> · Nuage de compétences</h2>
                     <span class="cloud-hint-pill">
-                        <i class="fas fa-hand-pointer"></i> Cliquez sur une bulle pour explorer le détail
+                        <i class="fas fa-hand-pointer"></i> Cliquez sur une bulle pour afficher le détail
                     </span>
                 </div>
 
                 <div class="ems-cloud-layout">
-                    <!-- Espace interactif des ronds reliés qui flottent -->
+                    <!-- Espace interactif des 9 ronds reliés qui flottent -->
                     <div class="cloud-stage" id="emsCloudStage" aria-label="Nuage interactif des compétences EMS">
                         <svg id="ems-lines-svg" aria-hidden="true"></svg>
                     </div>
@@ -1652,11 +1656,11 @@
             }).join('');
         }
 
-        // Animation de la jauge circulaire 13,1 / 20 (rayon 68 => circonférence 427.26)
+        // Animation de la jauge circulaire 13,1 / 20 (rayon 72 => circonférence 452.39)
         requestAnimationFrame(() => {
             const ring = document.getElementById('avgRingCircle');
             if (ring) {
-                const circumference = 2 * Math.PI * 68;
+                const circumference = 2 * Math.PI * 72;
                 const offset = circumference * (1 - 13.1 / 20);
                 ring.style.strokeDashoffset = offset.toFixed(1);
             }
@@ -1665,7 +1669,7 @@
         renderCompetences();
 
         // =========================================================
-        // 2. MON PROFIL EMS — NUAGE DE COMPÉTENCES FLOTTANTES RELIÉES
+        // 2. MON PROFIL EMS — NUAGE COMPLET DE 9 COMPÉTENCES RELIÉES
         // =========================================================
         (function initEmsSkillCloud() {
             const stage = document.getElementById('emsCloudStage');
@@ -1680,34 +1684,82 @@
                     axis: 'Compétence 4 · Recueil EMS',
                     grade: 'Étude EMS 15 / 20 · Stage 15 / 20',
                     icon: 'fa-clipboard-check',
-                    rx: 0.22, ry: 0.24, radius: 54,
+                    rx: 0.17, ry: 0.19, radius: 46,
                     description: 'Conception de protocoles d’enquête, plans d’échantillonnage et structuration du recueil pour garantir la représentativité et la fiabilité statistique des données avant toute modélisation.',
                     tools: ['Échantillonnage & Sondage', 'Plans d\'expériences', 'Contrôle qualité', 'Nettoyage & Redressement'],
                     application: '<strong>En pratique :</strong> cadrage méthodologique complet lors de l’étude statistique EMS (15/20) et en situation professionnelle en stage (15/20).'
                 },
                 {
-                    id: 'exploration',
-                    shortTitle: 'Exploration & Factoriel',
-                    title: 'Analyse exploratoire multidimensionnelle',
-                    axis: 'Compétence 2 · Analyse EMS',
-                    grade: 'Factoriel 20 / 20',
+                    id: 'factoriel',
+                    shortTitle: 'Méthodes factorielles',
+                    title: 'Analyse factorielle & réduction de dimension',
+                    axis: 'Compétence 2 · Exploration EMS',
+                    grade: '20 / 20',
                     icon: 'fa-project-diagram',
-                    rx: 0.52, ry: 0.22, radius: 58,
-                    description: 'Réduction de dimension et mise en évidence des structures cachées dans de grands tableaux de données grâce aux méthodes factorielles et à l’inférence statistique.',
+                    rx: 0.50, ry: 0.16, radius: 49,
+                    description: 'Synthèse de tableaux de données complexes (ACP, AFC, ACM) et inférence statistique pour révéler les structures latentes, identifier les profils types et visualiser les proximités entre individus et variables.',
                     tools: ['ACP / AFC / ACM', 'Inférence & Tests', 'R (FactoMineR)', 'Analyse multivariée'],
-                    application: '<strong>En pratique :</strong> identification de profils types et synthèse de jeux de données complexes (20/20 en méthodes factorielles).'
+                    application: '<strong>En pratique :</strong> structuration et synthèse de jeux de données multidimensionnels avant segmentation ou modélisation (20/20).'
                 },
                 {
-                    id: 'modelisation',
-                    shortTitle: 'Modélisation & ML',
-                    title: 'Modélisation statistique & apprentissage automatique',
-                    axis: 'Cœur du parcours EMS',
+                    id: 'spatial',
+                    shortTitle: 'Analyse géographique',
+                    title: 'Analyse spatiale & données territoriales',
+                    axis: 'Compétence 1 · Territoire',
+                    grade: '19 / 20 · SAÉ 17 / 20',
+                    icon: 'fa-map-marked-alt',
+                    rx: 0.83, ry: 0.19, radius: 47,
+                    description: 'Croisement d’indicateurs socio-économiques et géographiques pour cartographier les dynamiques d’un territoire et éclairer les décisions locales.',
+                    tools: ['Cartographie statistique', 'SIG / QGIS', 'Indicateurs territoriaux', 'R / Python'],
+                    application: '<strong>En pratique :</strong> diagnostic territorial (19/20 en analyse géographique et 17/20 en SAÉ Métiers de la donnée).'
+                },
+                {
+                    id: 'prediction',
+                    shortTitle: 'Prédiction & Mining',
+                    title: 'Modélisation prédictive & data mining',
+                    axis: 'Compétence 4 · Modélisation EMS',
                     grade: 'Prédiction 14 / 20 · Expliquer 14 / 20',
+                    icon: 'fa-chart-line',
+                    rx: 0.16, ry: 0.50, radius: 47,
+                    description: 'Construction de modèles explicatifs et prédictifs (régression, classification automatique, fouille de données) pour anticiper les comportements et segmenter des populations.',
+                    tools: ['Classification automatique', 'Régression', 'Data mining', 'Segmentation'],
+                    application: '<strong>En pratique :</strong> segmentation de profils et estimation de variables cibles sur données réelles.'
+                },
+                {
+                    id: 'etudes',
+                    shortTitle: 'Études statistiques',
+                    title: 'Conduite d\'études statistiques appliquées',
+                    axis: 'Cœur de métier EMS',
+                    grade: '15 / 20',
+                    icon: 'fa-microscope',
+                    rx: 0.50, ry: 0.48, radius: 54,
+                    description: 'Pilotage complet d’une étude statistique : définition de la problématique métier, préparation des données, choix du protocole statistique adapté et interprétation rigoureuse des résultats.',
+                    tools: ['R & Python', 'Tests d\'hypothèses', 'Modèles statistiques', 'Synthèse décisionnelle'],
+                    application: '<strong>En pratique :</strong> réponse complète à un besoin terrain en autonomie, de la donnée brute aux recommandations (15/20).'
+                },
+                {
+                    id: 'modelisation_ml',
+                    shortTitle: 'Modélisation & ML',
+                    title: 'Apprentissage automatique & modèles avancés',
+                    axis: 'Spécialisation EMS',
+                    grade: 'Parcours EMS · BUT 2 & 3',
                     icon: 'fa-brain',
-                    rx: 0.50, ry: 0.52, radius: 64,
-                    description: 'Construction de modèles explicatifs et prédictifs (régression, classification supervisée et non supervisée, data mining) pour anticiper un phénomène ou segmenter des populations.',
-                    tools: ['Régression & GLM', 'Classification & Clustering', 'Data Mining', 'R & Python (scikit-learn)'],
-                    application: '<strong>En pratique :</strong> modélisation de variables cibles et fouille de données sur des cas réels en BUT 2 et BUT 3.'
+                    rx: 0.84, ry: 0.50, radius: 48,
+                    description: 'Mise en œuvre d’algorithmes d’apprentissage supervisé et non supervisé (modèles linéaires généralisés, arbres, clustering) adaptés à la nature des variables étudiées.',
+                    tools: ['GLM & Modèles mixtes', 'Clustering', 'Python (scikit-learn)', 'R Statistique'],
+                    application: '<strong>En pratique :</strong> choix argumenté des algorithmes selon les hypothèses statistiques et les objectifs métier.'
+                },
+                {
+                    id: 'dataeng',
+                    shortTitle: 'Automatisation & NoSQL',
+                    title: 'Automatisation & migration NoSQL',
+                    axis: 'Compétence 1 · Architecture & Flux',
+                    grade: '14,75 / 20 · Auto 14 / 20',
+                    icon: 'fa-database',
+                    rx: 0.18, ry: 0.82, radius: 46,
+                    description: 'Automatisation des chaînes de préparation de données et migration fiable entre bases relationnelles et environnements NoSQL pour alimenter les analyses.',
+                    tools: ['SQL & NoSQL', 'Scripts Python / R', 'ETL & Migration', 'Qualité des données'],
+                    application: '<strong>En pratique :</strong> fiabilisation des flux en amont des analyses statistiques et migration NoSQL (14,75/20).'
                 },
                 {
                     id: 'validation',
@@ -1716,46 +1768,35 @@
                     axis: 'Compétence 4 · Rigueur EMS',
                     grade: 'Étude EMS 15 / 20',
                     icon: 'fa-sliders-h',
-                    rx: 0.80, ry: 0.28, radius: 53,
+                    rx: 0.50, ry: 0.84, radius: 46,
                     description: 'Sélection des variables pertinentes, prévention du surapprentissage (validation croisée, analyse des résidus) et comparaison rigoureuse des performances entre modèles.',
                     tools: ['Validation croisée', 'Sélection de variables', 'Métriques (RMSE, AUC)', 'Diagnostic des résidus'],
                     application: '<strong>En pratique :</strong> arbitrage entre performance prédictive et interprétabilité statistique pour fiabiliser les conclusions.'
                 },
                 {
-                    id: 'donnees_complexes',
-                    shortTitle: 'Données spatiales & NoSQL',
-                    title: 'Traitement de données complexes & hétérogènes',
-                    axis: 'Compétence 1 · Ingénierie EMS',
-                    grade: 'Géo 19 / 20 · NoSQL 14,75 / 20',
-                    icon: 'fa-map-marked-alt',
-                    rx: 0.24, ry: 0.72, radius: 55,
-                    description: 'Préparation, automatisation et croisement de données spatiales, socio-économiques ou non structurées (NoSQL) afin de les rendre exploitables par les algorithmes statistiques.',
-                    tools: ['Analyse spatiale / SIG', 'Migration NoSQL', 'Automatisation R / Python', 'Pipelines de données'],
-                    application: '<strong>En pratique :</strong> diagnostic territorial (19/20 en analyse géographique, 17/20 en SAÉ Territoire) et migration NoSQL (14,75/20).'
-                },
-                {
-                    id: 'restitution',
+                    id: 'valorisation',
                     shortTitle: 'Restitution & Éthique',
-                    title: 'Vulgarisation, éthique des données & décision',
-                    axis: 'Compétence 3 · Valorisation',
+                    title: 'Communication des données, éthique & anglais',
+                    axis: 'Compétence 3 · Valorisation Pro',
                     grade: 'Anglais 17,5 / 20 · Éthique 15,17 / 20',
                     icon: 'fa-balance-scale',
-                    rx: 0.78, ry: 0.72, radius: 56,
-                    description: 'Traduction de résultats statistiques avancés en recommandations claires pour des décideurs non-spécialistes, en français comme en anglais, dans le respect du RGPD et de l’éthique.',
-                    tools: ['Data storytelling', 'Éthique & RGPD', 'Biais algorithmiques', 'Communication FR / EN'],
-                    application: '<strong>En pratique :</strong> restitution d’études statistiques en environnement professionnel et international (15,88/20 en anglais BUT 3).'
+                    rx: 0.82, ry: 0.82, radius: 47,
+                    description: 'Traduction d’analyses statistiques complexes en recommandations claires, responsables et accessibles en français comme en anglais dans le respect du RGPD et de l’éthique.',
+                    tools: ['Data storytelling', 'Éthique & RGPD', 'Anglais professionnel', 'Biais algorithmiques'],
+                    application: '<strong>En pratique :</strong> vulgarisation des résultats auprès de décideurs non-spécialistes et valorisation en stage (15/20).'
                 }
             ];
 
-            // Réseau logique du cycle de vie d'une étude EMS
+            // Maillage équilibré reliant les 9 bulles autour du cœur EMS (index 4)
             const connections = [
-                [0, 1], [0, 4], [0, 2],
-                [1, 2], [1, 4],
-                [2, 3], [2, 4], [2, 5],
-                [3, 5], [4, 5]
+                [0, 1], [1, 2],
+                [0, 3], [0, 4], [1, 4], [2, 4], [2, 5],
+                [3, 4], [4, 5],
+                [3, 6], [4, 6], [4, 7], [4, 8], [5, 8],
+                [6, 7], [7, 8]
             ];
 
-            let selectedIndex = 2; // Démarre sur "Modélisation & ML" (cœur EMS)
+            let selectedIndex = 4; // Démarre sur "Études statistiques" au centre du nuage
             const nodeEls = [];
             const lineEls = [];
 
@@ -1768,23 +1809,23 @@
                 baseY: 0,
                 phaseX: idx * 1.15,
                 phaseY: idx * 1.65,
-                speedX: 0.011 + (idx % 3) * 0.0025,
-                speedY: 0.013 + ((idx + 1) % 3) * 0.0025,
-                ampX: 10 + (idx % 2) * 5,
-                ampY: 9 + ((idx + 1) % 2) * 5
+                speedX: 0.011 + (idx % 3) * 0.0022,
+                speedY: 0.013 + ((idx + 1) % 3) * 0.0022,
+                ampX: 8 + (idx % 2) * 4,
+                ampY: 8 + ((idx + 1) % 2) * 4
             }));
 
             function layoutNodes() {
                 const rect = stage.getBoundingClientRect();
-                const w = rect.width || 620;
-                const h = rect.height || 410;
-                const scale = w < 520 ? 0.80 : 1;
+                const w = rect.width || 640;
+                const h = rect.height || 490;
+                const scale = w < 520 ? 0.78 : 1;
 
                 nodesState.forEach((n, i) => {
                     const r = Math.round(n.radius * scale);
                     n.currentRadius = r;
-                    n.baseX = Math.max(r + 14, Math.min(w - r - 14, n.rx * w));
-                    n.baseY = Math.max(r + 14, Math.min(h - r - 14, n.ry * h));
+                    n.baseX = Math.max(r + 12, Math.min(w - r - 12, n.rx * w));
+                    n.baseY = Math.max(r + 12, Math.min(h - r - 12, n.ry * h));
                     nodeEls[i].style.width = (r * 2) + 'px';
                     nodeEls[i].style.height = (r * 2) + 'px';
                 });
@@ -1811,7 +1852,7 @@
                         </div>
                         <h3>${sk.title}</h3>
                         <p>${sk.description}</p>
-                        <div class="detail-block-label">Méthodes & outils EMS</div>
+                        <div class="detail-block-label">Outils & méthodes mobilisés</div>
                         <div class="detail-tags">
                             ${sk.tools.map(t => `<span class="detail-tag">${t}</span>`).join('')}
                         </div>
