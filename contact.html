@@ -474,7 +474,7 @@
             font-style: italic;
         }
 
-        /* Sélecteur dynamique de motif */
+        /* Sélecteur dynamique de raison / motif */
         .topic-selector {
             display: flex;
             gap: 8px;
@@ -740,6 +740,13 @@
             color: var(--rose);
             font-size: 0.98rem;
             flex-shrink: 0;
+            text-decoration: none;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        a.channel-icon:hover {
+            transform: scale(1.06);
+            border-color: var(--rose);
         }
 
         .channel-texts {
@@ -788,60 +795,6 @@
         .copy-btn:hover {
             transform: translateY(-1px);
             border-color: var(--rose);
-        }
-
-        /* Icône profil LinkedIn cliquable */
-        .linkedin-profile-card {
-            margin-top: 18px;
-            padding: 18px;
-            border-radius: 22px;
-            background: var(--card-strong);
-            border: 1px solid var(--pill-border);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 14px;
-        }
-
-        .linkedin-trigger {
-            display: inline-flex;
-            align-items: center;
-            gap: 14px;
-            text-decoration: none;
-            color: var(--text);
-            min-width: 0;
-        }
-
-        .linkedin-avatar-btn {
-            width: 54px;
-            height: 54px;
-            border-radius: 18px;
-            background: linear-gradient(135deg, var(--rose), var(--rose-soft));
-            color: #ffffff;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.45rem;
-            flex-shrink: 0;
-            box-shadow: 0 10px 22px -6px var(--glow-color);
-            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
-        }
-
-        .linkedin-trigger:hover .linkedin-avatar-btn {
-            transform: scale(1.08) rotate(-4deg);
-            box-shadow: 0 14px 26px -6px var(--glow-color);
-        }
-
-        .linkedin-title {
-            font-size: 0.92rem;
-            font-weight: 600;
-            line-height: 1.25;
-        }
-
-        .linkedin-sub {
-            font-size: 0.76rem;
-            opacity: 0.72;
-            margin-top: 3px;
         }
 
         /* Toast notification */
@@ -957,7 +910,7 @@
                     </span>
                 </div>
                 <p>
-                    Une opportunité professionnelle, une question sur l'un de mes projets (BI, statistique, prévision, R/Python/Power BI) ou une prise de contact ? Renseignez votre nom pour signer automatiquement votre message et envoyez-le directement par mail.
+                    Sélectionnez la raison de votre message et saisissez votre nom : le message se préremplit et se signe avec votre nom, puis s'envoie directement par mail.
                 </p>
             </section>
 
@@ -969,8 +922,8 @@
                         <h2>Envoyer un <span>message</span></h2>
                     </div>
 
-                    <!-- Sélecteur dynamique de sujet -->
-                    <div class="topic-selector" role="group" aria-label="Motif de contact">
+                    <!-- Sélecteur de raison du message -->
+                    <div class="topic-selector" role="group" aria-label="Raison du message">
                         <button type="button" class="topic-pill active" data-topic="Alternance / Stage" onclick="selectTopic('Alternance / Stage')">
                             <i class="fas fa-briefcase"></i> Alternance / Stage
                         </button>
@@ -990,7 +943,7 @@
                             <div class="field-group">
                                 <div class="field-label-line">
                                     <label for="senderName">Nom complet *</label>
-                                    <span class="field-hint">Utilisé pour la signature</span>
+                                    <span class="field-hint">Préremplit & signe</span>
                                 </div>
                                 <input type="text" id="senderName" class="input-control" placeholder="Ex. Camille Martin">
                                 <span class="field-error" id="nameError">Veuillez renseigner votre nom complet.</span>
@@ -1021,7 +974,7 @@
                             <div class="field-group">
                                 <div class="field-label-line">
                                     <label for="messageSubject">Objet *</label>
-                                    <span class="field-hint" id="activeTopicLabel">Motif : Alternance / Stage</span>
+                                    <span class="field-hint" id="activeTopicLabel">Raison : Alternance / Stage</span>
                                 </div>
                                 <input type="text" id="messageSubject" class="input-control" placeholder="Objet de votre message">
                                 <span class="field-error" id="subjectError">Veuillez indiquer l'objet de votre message.</span>
@@ -1031,15 +984,15 @@
                         <div class="field-group">
                             <div class="field-label-line">
                                 <label for="messageBody">Message *</label>
-                                <span class="field-hint">Signé automatiquement avec votre nom</span>
+                                <span class="field-hint">Prérempli & signé avec votre nom</span>
                             </div>
                             <textarea id="messageBody" class="textarea-control" maxlength="1500" placeholder="Rédigez votre message ici..."></textarea>
                             <span class="field-error" id="bodyError">Veuillez écrire un message (au moins 10 caractères).</span>
                         </div>
 
                         <div class="message-tools">
-                            <button type="button" class="template-btn" onclick="insertTemplateMessage()">
-                                <i class="fas fa-wand-magic-sparkles"></i> Préremplir un modèle selon le motif
+                            <button type="button" class="template-btn" onclick="insertTemplateMessage(true)">
+                                <i class="fas fa-wand-magic-sparkles"></i> Réinitialiser le modèle selon la raison
                             </button>
                             <span class="char-counter" id="charCounter">0 / 1500 caractères</span>
                         </div>
@@ -1055,7 +1008,7 @@
                     </form>
                 </section>
 
-                <!-- Colonne latérale : Coordonnées directes & Profil LinkedIn -->
+                <!-- Colonne latérale : Coordonnées directes -->
                 <aside class="glass-card info-card">
                     <h3>Coordonnées <span>directes</span></h3>
                     <div class="channel-list">
@@ -1097,22 +1050,21 @@
                                 <i class="fas fa-copy"></i> Copier
                             </button>
                         </div>
-                    </div>
 
-                    <!-- Carte icône profil LinkedIn cliquable -->
-                    <div class="linkedin-profile-card">
-                        <a href="https://www.linkedin.com/in/clara-decros-345502342" target="_blank" rel="noopener noreferrer" class="linkedin-trigger" aria-label="Ouvrir le profil LinkedIn de Clara Decros">
-                            <span class="linkedin-avatar-btn">
-                                <i class="fab fa-linkedin-in"></i>
-                            </span>
-                            <div>
-                                <div class="linkedin-title">Profil LinkedIn</div>
-                                <div class="linkedin-sub">Cliquer pour ouvrir mon profil</div>
+                        <div class="channel-item">
+                            <div class="channel-meta">
+                                <a href="https://www.linkedin.com/in/clara-decros-345502342" target="_blank" rel="noopener noreferrer" class="channel-icon" title="Ouvrir le profil LinkedIn" aria-label="Ouvrir le profil LinkedIn">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                                <div class="channel-texts">
+                                    <div class="channel-label">LinkedIn</div>
+                                    <a href="https://www.linkedin.com/in/clara-decros-345502342" target="_blank" rel="noopener noreferrer" class="channel-value" id="linkedinValue">Mon profil LinkedIn</a>
+                                </div>
                             </div>
-                        </a>
-                        <button type="button" class="copy-btn" onclick="copyRawText('https://www.linkedin.com/in/clara-decros-345502342', 'Lien LinkedIn copié !')" title="Copier le lien LinkedIn">
-                            <i class="fas fa-copy"></i>
-                        </button>
+                            <button type="button" class="copy-btn" onclick="copyRawText('https://www.linkedin.com/in/clara-decros-345502342', 'Lien LinkedIn copié !')">
+                                <i class="fas fa-copy"></i> Copier
+                            </button>
+                        </div>
                     </div>
                 </aside>
 
@@ -1196,6 +1148,8 @@
         // 1. LOGIQUE DYNAMIQUE DU FORMULAIRE & ENVOI MAIL DIRECT
         // =========================================================
         let currentTopic = 'Alternance / Stage';
+        let userEditedBody = false;
+        let lastAutoBody = '';
 
         const topicConfigs = {
             'Alternance / Stage': {
@@ -1237,26 +1191,49 @@
             }, 2600);
         }
 
+        function composeTemplateText(topicName, rawName) {
+            const cfg = topicConfigs[topicName] || topicConfigs['Autre demande'];
+            const namePart = rawName.trim();
+            const greeting = namePart ? `Bonjour Clara,\n\nJe suis ${namePart}. ` : 'Bonjour Clara,\n\n';
+            const restBody = cfg.body.replace(/^Bonjour Clara,\s*/, '');
+            const signature = namePart ? `\n\nCordialement,\n${namePart}` : '\n\nCordialement,';
+            return `${greeting}${restBody}${signature}`;
+        }
+
+        function applyAutoPrefill(force) {
+            const nameVal = senderNameInput.value.trim();
+            if (!force && userEditedBody) return;
+            if (!force && !nameVal && messageBodyInput.value.trim() === '') return;
+
+            const nextText = composeTemplateText(currentTopic, nameVal);
+            messageBodyInput.value = nextText;
+            lastAutoBody = nextText;
+            userEditedBody = false;
+            updateCharCounter();
+            clearFieldError(messageBodyInput, 'bodyError');
+        }
+
         function selectTopic(topicName) {
             currentTopic = topicName;
             document.querySelectorAll('.topic-pill').forEach(btn => {
                 btn.classList.toggle('active', btn.getAttribute('data-topic') === topicName);
             });
-            activeTopicLabel.textContent = 'Motif : ' + topicName;
-            if (!messageSubjectInput.value.trim()) {
-                messageSubjectInput.value = topicConfigs[topicName]?.subject || '';
+            activeTopicLabel.textContent = 'Raison : ' + topicName;
+            messageSubjectInput.value = topicConfigs[topicName]?.subject || '';
+            clearFieldError(messageSubjectInput, 'subjectError');
+
+            if (!userEditedBody || messageBodyInput.value.trim() === '') {
+                applyAutoPrefill(true);
             }
         }
 
-        function insertTemplateMessage() {
-            const cfg = topicConfigs[currentTopic];
-            if (!cfg) return;
-            messageSubjectInput.value = cfg.subject;
-            messageBodyInput.value = cfg.body;
-            updateCharCounter();
+        function insertTemplateMessage(notify) {
+            messageSubjectInput.value = topicConfigs[currentTopic]?.subject || '';
             clearFieldError(messageSubjectInput, 'subjectError');
-            clearFieldError(messageBodyInput, 'bodyError');
-            showToast('Modèle inséré pour : ' + currentTopic);
+            applyAutoPrefill(true);
+            if (notify) {
+                showToast('Modèle prérempli pour : ' + currentTopic);
+            }
         }
 
         function updateCharCounter() {
@@ -1265,11 +1242,18 @@
         }
 
         messageBodyInput.addEventListener('input', () => {
+            if (messageBodyInput.value !== lastAutoBody) {
+                userEditedBody = true;
+            }
             updateCharCounter();
             clearFieldError(messageBodyInput, 'bodyError');
         });
 
-        senderNameInput.addEventListener('input', () => clearFieldError(senderNameInput, 'nameError'));
+        senderNameInput.addEventListener('input', () => {
+            clearFieldError(senderNameInput, 'nameError');
+            applyAutoPrefill(false);
+        });
+
         senderEmailInput.addEventListener('input', () => clearFieldError(senderEmailInput, 'emailError'));
         messageSubjectInput.addEventListener('input', () => clearFieldError(messageSubjectInput, 'subjectError'));
 
@@ -1325,9 +1309,10 @@
             return valid;
         }
 
-        function buildSignedBody(rawBody, signerName, senderEmail) {
-            const cleaned = rawBody.trim().replace(/\n*(Cordialement,?\s*)+$/i, '').trim();
-            return `${cleaned}\n\nCordialement,\n${signerName}\n${senderEmail}`;
+        function buildNameOnlySignedBody(rawBody, signerName) {
+            let cleaned = rawBody.trim();
+            cleaned = cleaned.replace(/\n*(Cordialement,?\s*)+([^\n]*)$/i, '').trim();
+            return `${cleaned}\n\nCordialement,\n${signerName}`;
         }
 
         document.getElementById('contactForm').addEventListener('submit', function (e) {
@@ -1335,10 +1320,9 @@
             if (!validateForm()) return;
 
             const nameVal = senderNameInput.value.trim();
-            const emailVal = senderEmailInput.value.trim();
             const targetEmail = targetEmailSelect.value;
             const subjectVal = messageSubjectInput.value.trim();
-            const signedBody = buildSignedBody(messageBodyInput.value, nameVal, emailVal);
+            const signedBody = buildNameOnlySignedBody(messageBodyInput.value, nameVal);
 
             const mailtoUrl = `mailto:${encodeURIComponent(targetEmail)}?subject=${encodeURIComponent(`[${currentTopic}] ${subjectVal}`)}&body=${encodeURIComponent(signedBody)}`;
 
@@ -1348,10 +1332,14 @@
 
         function resetContactForm() {
             document.getElementById('contactForm').reset();
+            userEditedBody = false;
+            lastAutoBody = '';
             updateCharCounter();
             [senderNameInput, senderEmailInput, messageSubjectInput, messageBodyInput].forEach(el => el.classList.remove('is-invalid'));
             ['nameError', 'emailError', 'subjectError', 'bodyError'].forEach(id => document.getElementById(id).classList.remove('visible'));
             selectTopic('Alternance / Stage');
+            messageBodyInput.value = '';
+            updateCharCounter();
         }
 
         function copyRawText(text, successLabel) {
@@ -1380,6 +1368,7 @@
             showToast(label);
         }
 
+        messageSubjectInput.value = topicConfigs[currentTopic].subject;
         updateCharCounter();
 
         // =========================================================
