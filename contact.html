@@ -827,4 +827,873 @@
         .channel-label {
             font-size: 0.72rem;
             font-weight: 600;
-            text-transform: uppercase
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            opacity: 0.65;
+        }
+
+        .channel-value {
+            font-size: 0.84rem;
+            font-weight: 600;
+            word-break: break-word;
+            color: var(--text);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        a.channel-value:hover {
+            color: var(--rose);
+            text-decoration: underline;
+        }
+
+        .channel-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .copy-btn {
+            border: 1px solid var(--pill-border);
+            background: var(--pill-bg);
+            color: var(--text);
+            border-radius: 999px;
+            padding: 7px 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+            transition: transform 0.2s ease, border-color 0.25s ease;
+        }
+
+        .copy-btn:hover {
+            transform: translateY(-1px);
+            border-color: var(--rose);
+        }
+
+        .meta-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            font-size: 0.86rem;
+            line-height: 1.55;
+        }
+
+        .meta-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .meta-list i {
+            color: var(--rose);
+            margin-top: 3px;
+            width: 16px;
+            text-align: center;
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 300;
+            padding: 12px 18px;
+            border-radius: 999px;
+            background: var(--card-strong);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--rose);
+            box-shadow: 0 14px 30px -8px var(--shadow-color);
+            color: var(--text);
+            font-size: 0.84rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            opacity: 0;
+            transform: translateY(14px);
+            pointer-events: none;
+            transition: opacity 0.28s ease, transform 0.28s ease;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .toast i {
+            color: var(--success);
+        }
+
+        @media (max-width: 1020px) {
+            .nav-header { left: 14px; transform: none; width: calc(100% - 108px); }
+            .theme-switch-wrapper { top: 15px; right: 14px; }
+        }
+
+        @media (max-width: 920px) {
+            .contact-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 900px) {
+            .contact-main { padding: 105px 18px 60px; }
+            .contact-hero, .form-card, .info-card { padding: 24px 20px; }
+            .field-row { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 720px) {
+            .nav-item span { display: none; }
+            .nav-item { padding: 10px 6px; font-size: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barre de progression de lecture -->
+    <div class="reading-progress-track" aria-hidden="true">
+        <div class="reading-progress-bar" id="readingProgressBar"></div>
+    </div>
+
+    <canvas id="constellation-canvas" aria-hidden="true"></canvas>
+    <div class="page-transition-veil" aria-hidden="true"></div>
+
+    <!-- Curseur Soleil / Lune -->
+    <div class="theme-switch-wrapper">
+        <button class="theme-switch" id="themeSwitch" type="button" title="Mode clair / Mode sombre">
+            <span class="theme-thumb"></span>
+            <span class="icon-sun"><i class="fas fa-sun"></i></span>
+            <span class="icon-moon"><i class="fas fa-moon"></i></span>
+        </button>
+    </div>
+
+    <!-- Bandeau de navigation -->
+    <header class="nav-header">
+        <nav class="nav">
+            <div class="nav-links" id="navLinks">
+                <div class="nav-pill" id="navPill"></div>
+                <button class="nav-item" onclick="smoothNavigate('index.html', 'left', this)">
+                    <i class="fas fa-home"></i><span>Accueil</span>
+                </button>
+                <button class="nav-item" onclick="smoothNavigate('profil.html', 'left', this)">
+                    <i class="fas fa-user"></i><span>Profil</span>
+                </button>
+                <button class="nav-item" onclick="smoothNavigate('projets.html', 'left', this)">
+                    <i class="fas fa-chart-bar"></i><span>Projets</span>
+                </button>
+                <button class="nav-item" onclick="smoothNavigate('alternance.html', 'left', this)">
+                    <i class="fas fa-briefcase"></i><span>Alternance</span>
+                </button>
+                <button class="nav-item" onclick="smoothNavigate('bilan.html', 'left', this)">
+                    <i class="fas fa-book"></i><span>Bilan</span>
+                </button>
+                <button class="nav-item active" data-active="true" onclick="smoothNavigate('contact.html', 'stay', this)">
+                    <i class="fas fa-phone"></i><span>Contact</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Contenu principal -->
+    <main class="contact-main">
+        <div class="contact-wrapper">
+
+            <section class="glass-card contact-hero anim-block">
+                <div class="hero-top">
+                    <h1>Me <span>Contacter</span></h1>
+                    <span class="status-badge">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        BUT Science des données · Université de Poitiers
+                    </span>
+                </div>
+                <p>
+                    Une opportunité professionnelle, une question sur l'un de mes projets (BI, statistique, prévision, R/Python/Power BI) ou une prise de contact ? Sélectionnez un motif ci-dessous ou utilisez mes coordonnées directes.
+                </p>
+            </section>
+
+            <div class="contact-grid anim-block anim-delay-1">
+
+                <!-- Formulaire interactif -->
+                <section class="glass-card form-card">
+                    <div class="section-heading">
+                        <h2>Envoyer un <span>message</span></h2>
+                    </div>
+
+                    <!-- Sélecteur dynamique de sujet -->
+                    <div class="topic-selector" role="group" aria-label="Motif de contact">
+                        <button type="button" class="topic-pill active" data-topic="Alternance / Stage" onclick="selectTopic('Alternance / Stage')">
+                            <i class="fas fa-briefcase"></i> Alternance / Stage
+                        </button>
+                        <button type="button" class="topic-pill" data-topic="Projet & Data / BI" onclick="selectTopic('Projet & Data / BI')">
+                            <i class="fas fa-chart-line"></i> Projet & Data / BI
+                        </button>
+                        <button type="button" class="topic-pill" data-topic="Échange professionnel" onclick="selectTopic('Échange professionnel')">
+                            <i class="fas fa-handshake"></i> Échange professionnel
+                        </button>
+                        <button type="button" class="topic-pill" data-topic="Autre demande" onclick="selectTopic('Autre demande')">
+                            <i class="fas fa-comment-dots"></i> Autre demande
+                        </button>
+                    </div>
+
+                    <form id="contactForm" novalidate>
+                        <div class="field-row">
+                            <div class="field-group">
+                                <div class="field-label-line">
+                                    <label for="senderName">Nom complet *</label>
+                                    <span class="field-hint">Requis</span>
+                                </div>
+                                <input type="text" id="senderName" class="input-control" placeholder="Ex. Camille Martin">
+                                <span class="field-error" id="nameError">Veuillez renseigner votre nom.</span>
+                            </div>
+
+                            <div class="field-group">
+                                <div class="field-label-line">
+                                    <label for="senderEmail">Votre adresse e-mail *</label>
+                                    <span class="field-hint">Pour vous répondre</span>
+                                </div>
+                                <input type="email" id="senderEmail" class="input-control" placeholder="nom@entreprise.fr">
+                                <span class="field-error" id="emailError">Veuillez saisir une adresse e-mail valide.</span>
+                            </div>
+                        </div>
+
+                        <div class="field-row">
+                            <div class="field-group">
+                                <div class="field-label-line">
+                                    <label for="targetEmailSelect">Adresse destinataire</label>
+                                    <span class="field-hint">Choix du contact</span>
+                                </div>
+                                <select id="targetEmailSelect" class="select-control">
+                                    <option value="claradecros@gmail.com">claradecros@gmail.com (Personnel)</option>
+                                    <option value="clara.decros@etu.univ-poitiers.fr">clara.decros@etu.univ-poitiers.fr (Universitaire)</option>
+                                </select>
+                            </div>
+
+                            <div class="field-group">
+                                <div class="field-label-line">
+                                    <label for="preferredFormat">Format d'échange souhaité</label>
+                                    <span class="field-hint">Optionnel</span>
+                                </div>
+                                <select id="preferredFormat" class="select-control">
+                                    <option value="Réponse par e-mail">Réponse par e-mail</option>
+                                    <option value="Visioconférence">Visioconférence</option>
+                                    <option value="Appel téléphonique">Appel téléphonique</option>
+                                    <option value="Échange en présentiel">Échange en présentiel</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="field-row">
+                            <div class="field-group">
+                                <div class="field-label-line">
+                                    <label for="senderOrg">Organisation / Entreprise</label>
+                                    <span class="field-hint">Optionnel</span>
+                                </div>
+                                <input type="text" id="senderOrg" class="input-control" placeholder="Ex. Entreprise, Université...">
+                                <span class="field-error" id="orgError"></span>
+                            </div>
+
+                            <div class="field-group">
+                                <div class="field-label-line">
+                                    <label for="messageSubject">Objet *</label>
+                                    <span class="field-hint" id="activeTopicLabel">Motif : Alternance / Stage</span>
+                                </div>
+                                <input type="text" id="messageSubject" class="input-control" placeholder="Objet de votre message">
+                                <span class="field-error" id="subjectError">Veuillez indiquer l'objet de votre message.</span>
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <div class="field-label-line">
+                                <label for="messageBody">Message *</label>
+                                <span class="field-hint">Décrivez votre besoin ou contexte</span>
+                            </div>
+                            <textarea id="messageBody" class="textarea-control" maxlength="1500" placeholder="Rédigez votre message ici..."></textarea>
+                            <span class="field-error" id="bodyError">Veuillez écrire un message (au moins 15 caractères).</span>
+                        </div>
+
+                        <div class="message-tools">
+                            <button type="button" class="template-btn" onclick="insertTemplateMessage()">
+                                <i class="fas fa-wand-magic-sparkles"></i> Préremplir un modèle selon le motif
+                            </button>
+                            <span class="char-counter" id="charCounter">0 / 1500 caractères</span>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">
+                                <i class="fas fa-paper-plane"></i> Préparer l'envoi
+                            </button>
+                            <button type="button" class="btn-secondary" onclick="resetContactForm()">
+                                <i class="fas fa-rotate-left"></i> Effacer
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Résumé dynamique généré après validation -->
+                    <div class="summary-box" id="summaryBox" aria-live="polite">
+                        <div class="summary-header">
+                            <span class="summary-badge">
+                                <i class="fas fa-check-circle"></i> Message prêt à être envoyé ou copié
+                            </span>
+                            <button type="button" class="copy-btn" onclick="copyFormattedMessage()">
+                                <i class="fas fa-copy"></i> Copier le message
+                            </button>
+                        </div>
+                        <pre class="summary-preview" id="summaryPreview"></pre>
+                        <div class="summary-links">
+                            <a href="#" id="mailtoActionBtn" class="btn-link-pill">
+                                <i class="fas fa-envelope-open-text"></i> Envoyer via ma messagerie
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Colonne latérale : Coordonnées directes & Infos -->
+                <aside class="side-column">
+                    <section class="glass-card info-card">
+                        <h3>Coordonnées <span>directes</span></h3>
+                        <div class="channel-list">
+                            <div class="channel-item">
+                                <div class="channel-meta">
+                                    <span class="channel-icon"><i class="fas fa-envelope"></i></span>
+                                    <div class="channel-texts">
+                                        <div class="channel-label">E-mail personnel</div>
+                                        <a href="mailto:claradecros@gmail.com" class="channel-value" id="emailPersoValue">claradecros@gmail.com</a>
+                                    </div>
+                                </div>
+                                <div class="channel-actions">
+                                    <button type="button" class="copy-btn" onclick="copyText('emailPersoValue', 'E-mail personnel copié !')">
+                                        <i class="fas fa-copy"></i> Copier
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="channel-item">
+                                <div class="channel-meta">
+                                    <span class="channel-icon"><i class="fas fa-graduation-cap"></i></span>
+                                    <div class="channel-texts">
+                                        <div class="channel-label">E-mail universitaire</div>
+                                        <a href="mailto:clara.decros@etu.univ-poitiers.fr" class="channel-value" id="emailUniValue">clara.decros@etu.univ-poitiers.fr</a>
+                                    </div>
+                                </div>
+                                <div class="channel-actions">
+                                    <button type="button" class="copy-btn" onclick="copyText('emailUniValue', 'E-mail universitaire copié !')">
+                                        <i class="fas fa-copy"></i> Copier
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="channel-item">
+                                <div class="channel-meta">
+                                    <span class="channel-icon"><i class="fas fa-phone"></i></span>
+                                    <div class="channel-texts">
+                                        <div class="channel-label">Téléphone</div>
+                                        <a href="tel:+33619200172" class="channel-value" id="phoneValue">06 19 20 01 72</a>
+                                    </div>
+                                </div>
+                                <div class="channel-actions">
+                                    <button type="button" class="copy-btn" onclick="copyText('phoneValue', 'Numéro copié !')">
+                                        <i class="fas fa-copy"></i> Copier
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="channel-item">
+                                <div class="channel-meta">
+                                    <span class="channel-icon"><i class="fab fa-linkedin-in"></i></span>
+                                    <div class="channel-texts">
+                                        <div class="channel-label">LinkedIn</div>
+                                        <a href="https://www.linkedin.com/in/clara-decros-345502342" target="_blank" rel="noopener noreferrer" class="channel-value" id="linkedinValue">linkedin.com/in/clara-decros-345502342</a>
+                                    </div>
+                                </div>
+                                <div class="channel-actions">
+                                    <a href="https://www.linkedin.com/in/clara-decros-345502342" target="_blank" rel="noopener noreferrer" class="copy-btn" title="Ouvrir LinkedIn">
+                                        <i class="fas fa-arrow-up-right-from-square"></i>
+                                    </a>
+                                    <button type="button" class="copy-btn" onclick="copyRawText('https://www.linkedin.com/in/clara-decros-345502342', 'Lien LinkedIn copié !')">
+                                        <i class="fas fa-copy"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="glass-card info-card">
+                        <h3>Informations <span>utiles</span></h3>
+                        <ul class="meta-list">
+                            <li>
+                                <i class="fas fa-university"></i>
+                                <span><strong>Formation :</strong> BUT Science des données — Université de Poitiers</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-laptop-house"></i>
+                                <span><strong>Modalités d'échange :</strong> Téléphone, visioconférence ou rencontre en présentiel</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-clock"></i>
+                                <span><strong>Réactivité :</strong> Réponse rapide par e-mail ou téléphone</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-folder-open"></i>
+                                <span><strong>Portfolio :</strong> Retrouvez tous mes rapports, tableaux de bord et livrables dans l'onglet <em>Projets</em></span>
+                            </li>
+                        </ul>
+                    </section>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast de confirmation -->
+    <div class="toast" id="toastBox" role="status" aria-live="polite">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Copié dans le presse-papiers</span>
+    </div>
+
+    <script>
+        // =========================================================
+        // 00. BARRE DE PROGRESSION DE LECTURE
+        // =========================================================
+        (function initReadingProgress() {
+            const bar = document.getElementById('readingProgressBar');
+            function updateProgress() {
+                const scrollTop = window.scrollY || document.documentElement.scrollTop;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+                bar.style.width = pct + '%';
+            }
+            window.addEventListener('scroll', updateProgress, { passive: true });
+            window.addEventListener('resize', updateProgress);
+            updateProgress();
+        })();
+
+        // =========================================================
+        // 0. TRANSITIONS DE PAGE ULTRA-FLUIDES (AVEC RESET CACHE)
+        // =========================================================
+        let isNavigating = false;
+
+        function resetTransitionState() {
+            isNavigating = false;
+            document.body.classList.remove('is-leaving', 'leave-to-right', 'leave-to-left');
+            if (window.resetNavPill) window.resetNavPill();
+        }
+
+        (function initPageEntrance() {
+            const incoming = sessionStorage.getItem('portfolioNavDir');
+            if (incoming === 'from-left') {
+                document.body.classList.add('enter-from-right');
+            } else if (incoming === 'from-right') {
+                document.body.classList.add('enter-from-left');
+            } else {
+                document.body.classList.add('enter-default');
+            }
+            sessionStorage.removeItem('portfolioNavDir');
+        })();
+
+        window.addEventListener('pageshow', resetTransitionState);
+
+        function smoothNavigate(url, direction, btnEl) {
+            if (direction === 'stay' || isNavigating) return;
+            isNavigating = true;
+
+            if (btnEl && window.moveNavPillTo) {
+                window.moveNavPillTo(btnEl);
+            }
+
+            document.body.classList.remove('enter-from-right', 'enter-from-left', 'enter-default');
+            document.body.classList.add('is-leaving');
+
+            if (direction === 'right') {
+                sessionStorage.setItem('portfolioNavDir', 'from-left');
+                document.body.classList.add('leave-to-right');
+            } else {
+                sessionStorage.setItem('portfolioNavDir', 'from-right');
+                document.body.classList.add('leave-to-left');
+            }
+
+            setTimeout(() => {
+                window.location.href = url;
+            }, 360);
+        }
+
+        // =========================================================
+        // 1. LOGIQUE DYNAMIQUE DU FORMULAIRE & COPIE
+        // =========================================================
+        let currentTopic = 'Alternance / Stage';
+
+        const topicConfigs = {
+            'Alternance / Stage': {
+                subject: 'Opportunité d\'alternance / stage — Data & Décisionnel',
+                body: 'Bonjour Clara,\n\nJ\'ai découvert votre parcours en BUT Science des données ainsi que vos projets et souhaiterais échanger avec vous au sujet d\'une opportunité d\'alternance ou de stage.\n\nCordialement,'
+            },
+            'Projet & Data / BI': {
+                subject: 'Question / échange autour de vos projets Data & BI',
+                body: 'Bonjour Clara,\n\nJ\'ai consulté vos travaux sur votre portfolio (modélisation, analyse de données, visualisation) et aimerais échanger avec vous sur leur démarche et les outils mobilisés.\n\nCordialement,'
+            },
+            'Échange professionnel': {
+                subject: 'Prise de contact professionnelle',
+                body: 'Bonjour Clara,\n\nJe souhaiterais prendre contact avec vous afin d\'échanger autour de vos compétences en science des données et de vos perspectives.\n\nCordialement,'
+            },
+            'Autre demande': {
+                subject: 'Prise de contact',
+                body: 'Bonjour Clara,\n\nJe me permets de vous contacter au sujet suivant :\n\nCordialement,'
+            }
+        };
+
+        const senderNameInput = document.getElementById('senderName');
+        const senderEmailInput = document.getElementById('senderEmail');
+        const targetEmailSelect = document.getElementById('targetEmailSelect');
+        const senderOrgInput = document.getElementById('senderOrg');
+        const preferredFormatSelect = document.getElementById('preferredFormat');
+        const messageSubjectInput = document.getElementById('messageSubject');
+        const messageBodyInput = document.getElementById('messageBody');
+        const charCounter = document.getElementById('charCounter');
+        const summaryBox = document.getElementById('summaryBox');
+        const summaryPreview = document.getElementById('summaryPreview');
+        const mailtoActionBtn = document.getElementById('mailtoActionBtn');
+        const activeTopicLabel = document.getElementById('activeTopicLabel');
+        const toastBox = document.getElementById('toastBox');
+        const toastMessage = document.getElementById('toastMessage');
+
+        let toastTimeout = null;
+
+        function showToast(msg) {
+            toastMessage.textContent = msg;
+            toastBox.classList.add('show');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toastBox.classList.remove('show');
+            }, 2600);
+        }
+
+        function selectTopic(topicName) {
+            currentTopic = topicName;
+            document.querySelectorAll('.topic-pill').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-topic') === topicName);
+            });
+            activeTopicLabel.textContent = 'Motif : ' + topicName;
+            if (!messageSubjectInput.value.trim()) {
+                messageSubjectInput.value = topicConfigs[topicName]?.subject || '';
+            }
+        }
+
+        function insertTemplateMessage() {
+            const cfg = topicConfigs[currentTopic];
+            if (!cfg) return;
+            messageSubjectInput.value = cfg.subject;
+            messageBodyInput.value = cfg.body;
+            updateCharCounter();
+            clearFieldError(messageSubjectInput, 'subjectError');
+            clearFieldError(messageBodyInput, 'bodyError');
+            showToast('Modèle inséré pour : ' + currentTopic);
+        }
+
+        function updateCharCounter() {
+            const len = messageBodyInput.value.length;
+            charCounter.textContent = `${len} / 1500 caractères`;
+        }
+
+        messageBodyInput.addEventListener('input', () => {
+            updateCharCounter();
+            clearFieldError(messageBodyInput, 'bodyError');
+        });
+
+        senderNameInput.addEventListener('input', () => clearFieldError(senderNameInput, 'nameError'));
+        senderEmailInput.addEventListener('input', () => clearFieldError(senderEmailInput, 'emailError'));
+        messageSubjectInput.addEventListener('input', () => clearFieldError(messageSubjectInput, 'subjectError'));
+
+        function setFieldError(inputEl, errorId, message) {
+            inputEl.classList.add('is-invalid');
+            const errEl = document.getElementById(errorId);
+            if (message) errEl.textContent = message;
+            errEl.classList.add('visible');
+        }
+
+        function clearFieldError(inputEl, errorId) {
+            inputEl.classList.remove('is-invalid');
+            const errEl = document.getElementById(errorId);
+            errEl.classList.remove('visible');
+        }
+
+        function validateForm() {
+            let valid = true;
+            const nameVal = senderNameInput.value.trim();
+            const emailVal = senderEmailInput.value.trim();
+            const subjectVal = messageSubjectInput.value.trim();
+            const bodyVal = messageBodyInput.value.trim();
+
+            if (!nameVal) {
+                setFieldError(senderNameInput, 'nameError', 'Veuillez renseigner votre nom.');
+                valid = false;
+            } else {
+                clearFieldError(senderNameInput, 'nameError');
+            }
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+            if (!emailVal || !emailRegex.test(emailVal)) {
+                setFieldError(senderEmailInput, 'emailError', 'Veuillez saisir une adresse e-mail valide.');
+                valid = false;
+            } else {
+                clearFieldError(senderEmailInput, 'emailError');
+            }
+
+            if (!subjectVal) {
+                setFieldError(messageSubjectInput, 'subjectError', 'Veuillez indiquer l\'objet de votre message.');
+                valid = false;
+            } else {
+                clearFieldError(messageSubjectInput, 'subjectError');
+            }
+
+            if (bodyVal.length < 15) {
+                setFieldError(messageBodyInput, 'bodyError', 'Veuillez écrire un message d\'au moins 15 caractères.');
+                valid = false;
+            } else {
+                clearFieldError(messageBodyInput, 'bodyError');
+            }
+
+            return valid;
+        }
+
+        document.getElementById('contactForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            if (!validateForm()) return;
+
+            const nameVal = senderNameInput.value.trim();
+            const emailVal = senderEmailInput.value.trim();
+            const targetEmail = targetEmailSelect.value;
+            const orgVal = senderOrgInput.value.trim();
+            const formatVal = preferredFormatSelect.value;
+            const subjectVal = messageSubjectInput.value.trim();
+            const bodyVal = messageBodyInput.value.trim();
+
+            const formatted = [
+                `Destinataire : ${targetEmail}`,
+                `Motif : ${currentTopic}`,
+                `De : ${nameVal} (${emailVal})`,
+                orgVal ? `Organisation : ${orgVal}` : null,
+                `Format souhaité : ${formatVal}`,
+                `Objet : ${subjectVal}`,
+                `---`,
+                bodyVal
+            ].filter(Boolean).join('\n');
+
+            summaryPreview.textContent = formatted;
+            summaryBox.classList.add('visible');
+
+            const mailtoUrl = `mailto:${encodeURIComponent(targetEmail)}?subject=${encodeURIComponent(`[${currentTopic}] ${subjectVal}`)}&body=${encodeURIComponent(formatted)}`;
+            mailtoActionBtn.href = mailtoUrl;
+
+            showToast('Message mis en forme avec succès !');
+        });
+
+        function resetContactForm() {
+            document.getElementById('contactForm').reset();
+            updateCharCounter();
+            summaryBox.classList.remove('visible');
+            [senderNameInput, senderEmailInput, messageSubjectInput, messageBodyInput].forEach(el => el.classList.remove('is-invalid'));
+            ['nameError', 'emailError', 'subjectError', 'bodyError'].forEach(id => document.getElementById(id).classList.remove('visible'));
+            selectTopic('Alternance / Stage');
+        }
+
+        function copyRawText(text, successLabel) {
+            if (!text) return;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => showToast(successLabel)).catch(() => fallbackCopy(text, successLabel));
+            } else {
+                fallbackCopy(text, successLabel);
+            }
+        }
+
+        function copyText(elementId, successLabel) {
+            const text = document.getElementById(elementId)?.textContent?.trim() || '';
+            copyRawText(text, successLabel);
+        }
+
+        function copyFormattedMessage() {
+            const text = summaryPreview.textContent || '';
+            copyRawText(text, 'Message complet copié !');
+        }
+
+        function fallbackCopy(text, label) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+            showToast(label);
+        }
+
+        updateCharCounter();
+
+        // =========================================================
+        // 2. MODE CLAIR / SOMBRE VIOLACÉ SYNCHRONISÉ
+        // =========================================================
+        let isDarkMode = false;
+        const themeSwitch = document.getElementById('themeSwitch');
+
+        function applyTheme(dark) {
+            isDarkMode = dark;
+            document.body.classList.toggle('dark-mode', dark);
+            try { localStorage.setItem('clara_portfolio_theme', dark ? 'dark' : 'light'); } catch (e) {}
+            if (window.updateConstellationTheme) window.updateConstellationTheme(dark);
+        }
+
+        try {
+            if (localStorage.getItem('clara_portfolio_theme') === 'dark') applyTheme(true);
+        } catch (e) {}
+
+        themeSwitch.addEventListener('click', () => applyTheme(!isDarkMode));
+
+        // =========================================================
+        // 3. PILULE GLISSANTE DU BANDEAU (ACTIVE SUR CONTACT)
+        // =========================================================
+        (function () {
+            const navLinks = document.getElementById('navLinks');
+            const navPill = document.getElementById('navPill');
+            const items = Array.from(navLinks.querySelectorAll('.nav-item'));
+            const activeItem = navLinks.querySelector('.nav-item[data-active="true"]') || items[items.length - 1];
+
+            function movePillTo(el) {
+                if (!el) return;
+                const parentRect = navLinks.getBoundingClientRect();
+                const rect = el.getBoundingClientRect();
+                navPill.style.width = rect.width + 'px';
+                navPill.style.height = rect.height + 'px';
+                navPill.style.transform = `translate(${rect.left - parentRect.left}px, ${rect.top - parentRect.top}px)`;
+            }
+
+            window.moveNavPillTo = movePillTo;
+            window.resetNavPill = () => movePillTo(activeItem);
+
+            items.forEach(item => item.addEventListener('mouseenter', () => {
+                if (!isNavigating) movePillTo(item);
+            }));
+            navLinks.addEventListener('mouseleave', () => {
+                if (!isNavigating) movePillTo(activeItem);
+            });
+            window.addEventListener('resize', () => movePillTo(activeItem));
+            requestAnimationFrame(() => movePillTo(activeItem));
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(() => movePillTo(activeItem));
+            }
+        })();
+
+        // =========================================================
+        // 4. CONSTELLATION DE PARTICULES
+        // =========================================================
+        (function () {
+            const canvas = document.getElementById('constellation-canvas');
+            const ctx = canvas.getContext('2d');
+            let width, height, particles = [], ripples = [];
+            const mouse = { x: -1000, y: -1000, radius: 175 };
+
+            const lightPalette = ['rgba(166, 112, 112, 0.92)', 'rgba(148, 96, 96, 0.85)', 'rgba(184, 126, 126, 0.88)', 'rgba(47, 47, 47, 0.45)'];
+            const darkPalette = ['rgba(188, 152, 245, 0.95)', 'rgba(156, 116, 224, 0.88)', 'rgba(218, 194, 255, 0.9)', 'rgba(130, 92, 198, 0.78)'];
+
+            window.updateConstellationTheme = function (dark) {
+                const pal = dark ? darkPalette : lightPalette;
+                particles.forEach((p, idx) => p.color = pal[idx % pal.length]);
+            };
+
+            function resize() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = width * dpr;
+                canvas.height = height * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                const count = Math.min(88, Math.max(44, Math.floor((width * height) / 14000)));
+                const pal = isDarkMode ? darkPalette : lightPalette;
+                particles = Array.from({ length: count }, (_, i) => ({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    vx: (Math.random() - 0.5) * 0.52,
+                    vy: (Math.random() - 0.5) * 0.52,
+                    r: Math.random() * 2.5 + 1.7,
+                    color: pal[i % pal.length],
+                    pulse: Math.random() * Math.PI * 2
+                }));
+            }
+
+            window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+            window.addEventListener('mouseout', () => { mouse.x = -1000; mouse.y = -1000; });
+            window.addEventListener('click', e => {
+                if (e.target.closest('button, a, input, textarea, select')) return;
+                ripples.push({ x: e.clientX, y: e.clientY, r: 0, alpha: 0.65 });
+                particles.forEach(p => {
+                    const dx = p.x - e.clientX, dy = p.y - e.clientY, dist = Math.hypot(dx, dy);
+                    if (dist < 220 && dist > 0) {
+                        const force = (220 - dist) / 220;
+                        p.vx += (dx / dist) * force * 2.6;
+                        p.vy += (dy / dist) * force * 2.6;
+                    }
+                });
+            });
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                const lineRgb = isDarkMode ? '176, 138, 238' : '166, 112, 112';
+                const mouseRgb = isDarkMode ? '212, 184, 255' : '148, 96, 96';
+
+                for (let i = ripples.length - 1; i >= 0; i--) {
+                    const rp = ripples[i];
+                    rp.r += 4; rp.alpha *= 0.955;
+                    ctx.beginPath(); ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+                    ctx.strokeStyle = `rgba(${lineRgb}, ${rp.alpha})`; ctx.lineWidth = 1.7; ctx.stroke();
+                    if (rp.alpha < 0.015) ripples.splice(i, 1);
+                }
+
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    p.pulse += 0.025;
+                    const dxm = p.x - mouse.x, dym = p.y - mouse.y, distMouse = Math.hypot(dxm, dym);
+                    if (distMouse < mouse.radius && distMouse > 0) {
+                        const force = (mouse.radius - distMouse) / mouse.radius;
+                        p.vx += (dxm / distMouse) * force * 0.14;
+                        p.vy += (dym / distMouse) * force * 0.14;
+                    }
+                    p.vx *= 0.986; p.vy *= 0.986;
+                    if (Math.abs(p.vx) < 0.14) p.vx += (Math.random() - 0.5) * 0.04;
+                    if (Math.abs(p.vy) < 0.14) p.vy += (Math.random() - 0.5) * 0.04;
+                    p.x += p.vx; p.y += p.vy;
+                    if (p.x < -15) p.x = width + 15; if (p.x > width + 15) p.x = -15;
+                    if (p.y < -15) p.y = height + 15; if (p.y > height + 15) p.y = -15;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r + Math.sin(p.pulse) * 0.5, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color; ctx.fill();
+
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const p2 = particles[j], dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+                        if (dist < 148) {
+                            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p2.x, p2.y);
+                            ctx.strokeStyle = `rgba(${lineRgb}, ${(1 - dist / 148) * (isDarkMode ? 0.55 : 0.52)})`;
+                            ctx.lineWidth = 1.15; ctx.stroke();
+                        }
+                    }
+
+                    if (distMouse < mouse.radius) {
+                        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y);
+                        ctx.strokeStyle = `rgba(${mouseRgb}, ${(1 - distMouse / mouse.radius) * 0.68})`;
+                        ctx.lineWidth = 1.35; ctx.stroke();
+                    }
+                }
+                requestAnimationFrame(animate);
+            }
+
+            window.addEventListener('resize', resize);
+            resize();
+            animate();
+        })();
+    </script>
+</body>
+</html>
