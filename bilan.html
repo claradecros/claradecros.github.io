@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Clara Decros | Bilan & Parcours EMS</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
         /* =========================================================
@@ -35,6 +35,7 @@
             --bg-end: #f1ebe5;
             --beige: #e8dfd8;
             --rose: #d4a3a3;
+            --rose-deep: #b57a7a;
             --rose-soft: #e7c8c8;
             --text: #2f2f2f;
             --white: #ffffff;
@@ -59,6 +60,7 @@
             --bg-end: #1c1629;
             --beige: #2c233f;
             --rose: #a882dd;
+            --rose-deep: #c4a4f2;
             --rose-soft: #6c4d9c;
             --text: #f3effa;
             --white: #241d35;
@@ -375,7 +377,7 @@
         .bilan-hero {
             padding: 34px 40px;
             display: grid;
-            grid-template-columns: 1.45fr 0.75fr;
+            grid-template-columns: 1.48fr 0.72fr;
             gap: 28px;
             align-items: center;
         }
@@ -439,47 +441,49 @@
             font-weight: 600;
         }
 
-        /* Jauge circulaire de moyenne générale (13,1 / 20) */
+        /* Jauge circulaire de moyenne générale (13,1 / 20) bien mise en valeur */
         .avg-showcase {
-            padding: 22px 24px;
-            border-radius: 24px;
+            padding: 26px 26px;
+            border-radius: 26px;
             background: var(--card-strong);
-            border: 1px solid var(--pill-border);
+            border: 1.5px solid var(--rose);
+            box-shadow: 0 14px 34px -10px var(--glow-color);
             display: flex;
             flex-direction: column;
             align-items: center;
             text-align: center;
-            gap: 10px;
+            gap: 12px;
         }
 
         .ring-wrap {
             position: relative;
-            width: 138px;
-            height: 138px;
+            width: 164px;
+            height: 164px;
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
         .ring-wrap svg {
-            width: 138px;
-            height: 138px;
+            width: 164px;
+            height: 164px;
             transform: rotate(-90deg);
+            filter: drop-shadow(0 6px 14px var(--glow-color));
         }
 
         .ring-bg {
             fill: none;
             stroke: var(--track-bg);
-            stroke-width: 11;
+            stroke-width: 13;
         }
 
         .ring-fill {
             fill: none;
             stroke: var(--rose);
-            stroke-width: 11;
+            stroke-width: 13;
             stroke-linecap: round;
-            stroke-dasharray: 364.4;
-            stroke-dashoffset: 364.4;
+            stroke-dasharray: 427.26;
+            stroke-dashoffset: 427.26;
             transition: stroke-dashoffset 1.2s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
@@ -488,34 +492,32 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            line-height: 1.1;
+            line-height: 1.05;
         }
 
         .ring-score {
             font-family: 'Playfair Display', serif;
-            font-size: 1.85rem;
+            font-size: 2.55rem;
             font-weight: 700;
+            color: var(--rose-deep);
+            letter-spacing: -0.02em;
         }
 
         .ring-sub {
-            font-size: 0.74rem;
-            opacity: 0.7;
+            font-size: 0.9rem;
+            opacity: 0.8;
             font-weight: 600;
+            margin-top: 2px;
         }
 
         .avg-title {
-            font-size: 0.86rem;
-            font-weight: 600;
-        }
-
-        .avg-caption {
-            font-size: 0.76rem;
-            opacity: 0.75;
-            line-height: 1.45;
+            font-size: 0.92rem;
+            font-weight: 700;
+            letter-spacing: 0.01em;
         }
 
         /* =========================================================
-           2. QU'EST-CE QUE LE PARCOURS EMS & MES ATOUTS CLÉS
+           2. MES 4 ATOUTS CLÉS
            ========================================================= */
         .ems-pillars-grid {
             display: grid;
@@ -936,72 +938,246 @@
         }
 
         /* =========================================================
-           4. SYNTHÈSE DE MES ATOUTS EMS & ÉVOLUTION BUT 2 -> BUT 3
+           4. MON PROFIL EMS — NUAGE INTERACTIF DE COMPÉTENCES RELIÉES
            ========================================================= */
-        .strengths-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 24px;
+        .ems-cloud-card {
+            padding: 32px 36px;
         }
 
-        .synth-card {
-            padding: 28px 32px;
+        .ems-cloud-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
         }
 
-        .synth-card h3 {
+        .ems-cloud-header h2 {
             font-family: 'Playfair Display', serif;
-            font-size: 1.32rem;
-            margin: 0 0 16px;
+            font-size: 1.55rem;
+            margin: 0;
         }
 
-        .synth-card h3 span {
+        .ems-cloud-header h2 span {
             color: var(--rose);
             font-style: italic;
         }
 
-        .atout-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            display: flex;
-            flex-direction: column;
-            gap: 13px;
-        }
-
-        .atout-list li {
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            font-size: 0.86rem;
-            line-height: 1.6;
-        }
-
-        .atout-icon {
-            width: 30px;
-            height: 30px;
-            border-radius: 10px;
-            background: var(--pill-bg);
-            border: 1px solid var(--pill-border);
-            color: var(--rose);
+        .cloud-hint-pill {
             display: inline-flex;
             align-items: center;
+            gap: 8px;
+            padding: 7px 14px;
+            border-radius: 999px;
+            background: var(--pill-bg);
+            border: 1px solid var(--pill-border);
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        .cloud-hint-pill i {
+            color: var(--rose);
+        }
+
+        .ems-cloud-layout {
+            display: grid;
+            grid-template-columns: 1.32fr 0.88fr;
+            gap: 22px;
+            align-items: stretch;
+        }
+
+        .cloud-stage {
+            position: relative;
+            min-height: 410px;
+            border-radius: 26px;
+            background: var(--card-strong);
+            border: 1px solid var(--pill-border);
+            overflow: hidden;
+            user-select: none;
+        }
+
+        #ems-lines-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .ems-link-line {
+            stroke: var(--rose);
+            stroke-opacity: 0.34;
+            stroke-width: 1.6;
+            transition: stroke-opacity 0.25s ease, stroke-width 0.25s ease;
+        }
+
+        .ems-link-line.highlighted {
+            stroke-opacity: 0.88;
+            stroke-width: 2.5;
+        }
+
+        .ems-node {
+            position: absolute;
+            top: 0;
+            left: 0;
+            border-radius: 50%;
+            border: 1.5px solid var(--pill-border);
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 12px 26px -10px var(--shadow-color), 0 4px 12px var(--glow-color);
+            color: var(--text);
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
             justify-content: center;
-            font-size: 0.82rem;
-            flex-shrink: 0;
-            margin-top: 2px;
+            text-align: center;
+            padding: 10px;
+            cursor: pointer;
+            transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+            will-change: transform;
+        }
+
+        .ems-node i {
+            color: var(--rose);
+            font-size: 1rem;
+            margin-bottom: 4px;
+            transition: color 0.25s ease, transform 0.25s ease;
+        }
+
+        .ems-node span {
+            font-size: 0.72rem;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .ems-node:hover {
+            border-color: var(--rose);
+            box-shadow: 0 16px 32px -8px var(--glow-color);
+        }
+
+        .ems-node:hover i {
+            transform: scale(1.12);
+        }
+
+        .ems-node.active {
+            background: linear-gradient(135deg, var(--rose), var(--rose-soft));
+            border-color: var(--rose);
+            color: #ffffff;
+            box-shadow: 0 16px 34px -8px var(--glow-color);
+            z-index: 4;
+        }
+
+        .ems-node.active i {
+            color: #ffffff;
+        }
+
+        /* Panneau de détail de la compétence sélectionnée */
+        .ems-detail-panel {
+            padding: 26px 26px;
+            border-radius: 26px;
+            background: var(--card-strong);
+            border: 1px solid var(--pill-border);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .detail-top-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .detail-axis-badge {
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: var(--pill-bg);
+            border: 1px solid var(--pill-border);
+            font-size: 0.73rem;
+            font-weight: 700;
+            color: var(--rose);
+        }
+
+        .detail-grade-badge {
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: var(--pill-bg);
+            border: 1px solid var(--pill-border);
+            font-size: 0.76rem;
+            font-weight: 700;
+        }
+
+        .ems-detail-panel h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.32rem;
+            margin: 8px 0 10px;
+            line-height: 1.25;
+        }
+
+        .ems-detail-panel p {
+            margin: 0 0 14px;
+            font-size: 0.86rem;
+            line-height: 1.66;
+            opacity: 0.9;
+        }
+
+        .detail-block-label {
+            font-size: 0.73rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--rose);
+            margin-bottom: 8px;
+        }
+
+        .detail-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-bottom: 14px;
+        }
+
+        .detail-tag {
+            padding: 5px 11px;
+            border-radius: 999px;
+            background: var(--bg);
+            border: 1px solid var(--pill-border);
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .detail-application {
+            padding: 12px 14px;
+            border-radius: 16px;
+            background: var(--bg);
+            border: 1px solid var(--pill-border);
+            font-size: 0.81rem;
+            line-height: 1.55;
+        }
+
+        .detail-application strong {
+            color: var(--rose);
         }
 
         @media (max-width: 1020px) {
             .nav-header { left: 14px; transform: none; width: calc(100% - 108px); }
             .theme-switch-wrapper { top: 15px; right: 14px; }
             .ems-pillars-grid, .comp-overview-bars { grid-template-columns: repeat(2, 1fr); }
+            .ems-cloud-layout { grid-template-columns: 1fr; }
         }
 
         @media (max-width: 900px) {
             .bilan-main { padding: 105px 18px 64px; }
             .bilan-hero { grid-template-columns: 1fr; padding: 26px 22px; }
-            .competences-grid, .strengths-grid { grid-template-columns: 1fr; }
-            .results-card, .synth-card { padding: 24px 20px; }
+            .competences-grid { grid-template-columns: 1fr; }
+            .results-card, .ems-cloud-card { padding: 24px 20px; }
+            .cloud-stage { min-height: 360px; }
         }
 
         @media (max-width: 600px) {
@@ -1076,17 +1252,16 @@
 
                 <div class="avg-showcase">
                     <div class="ring-wrap">
-                        <svg viewBox="0 0 138 138" aria-hidden="true">
-                            <circle class="ring-bg" cx="69" cy="69" r="58"></circle>
-                            <circle class="ring-fill" id="avgRingCircle" cx="69" cy="69" r="58"></circle>
+                        <svg viewBox="0 0 164 164" aria-hidden="true">
+                            <circle class="ring-bg" cx="82" cy="82" r="68"></circle>
+                            <circle class="ring-fill" id="avgRingCircle" cx="82" cy="82" r="68"></circle>
                         </svg>
                         <div class="ring-center">
                             <span class="ring-score">13,1</span>
                             <span class="ring-sub">/ 20</span>
                         </div>
                     </div>
-                    <div class="avg-title">Moyenne générale sur la formation</div>
-                    <div class="avg-caption">Constance sur la valorisation professionnelle (14,40 en BUT 2 → 14,39 en BUT 3) et excellence sur les projets appliqués.</div>
+                    <div class="avg-title">Moyenne générale</div>
                 </div>
             </section>
 
@@ -1167,43 +1342,24 @@
                 <div class="competences-grid" id="competencesGrid"></div>
             </section>
 
-            <!-- 4. Ce que le parcours EMS m'apporte & Bilan réflexif -->
-            <section class="strengths-grid anim-block anim-delay-3">
-                <article class="glass-card synth-card">
-                    <h3>Mes atouts <span>EMS</span> en entreprise</h3>
-                    <ul class="atout-list">
-                        <li>
-                            <span class="atout-icon"><i class="fas fa-search-plus"></i></span>
-                            <span><strong>Explorer et structurer des données complexes :</strong> formée à l'EMS dès le BUT 2 avec mes résultats en méthodes factorielles (20/20) et en études statistiques appliquées (15/20), je sais extraire des synthèses fiables à partir de grands volumes d'informations.</span>
-                        </li>
-                        <li>
-                            <span class="atout-icon"><i class="fas fa-map-marked-alt"></i></span>
-                            <span><strong>Allier approche territoriale et décisionnelle :</strong> de l'analyse géographique (19/20) en BUT 2 aux problématiques métiers du territoire (17/20) en BUT 3, je sais relier les indicateurs chiffrés à leur contexte opérationnel.</span>
-                        </li>
-                        <li>
-                            <span class="atout-icon"><i class="fas fa-comments"></i></span>
-                            <span><strong>Valoriser les résultats avec rigueur et éthique :</strong> mes acquis en communication responsable des données (15,17/20) et en anglais international (17,5 puis 15,88/20) facilitent le partage d'analyses auprès de publics variés.</span>
-                        </li>
-                    </ul>
-                </article>
+            <!-- 4. Mon profil EMS : Nuage interactif de compétences reliées -->
+            <section class="glass-card ems-cloud-card anim-block anim-delay-3">
+                <div class="ems-cloud-header">
+                    <h2>Mon profil <span>EMS</span> · Nuage de compétences</h2>
+                    <span class="cloud-hint-pill">
+                        <i class="fas fa-hand-pointer"></i> Cliquez sur une bulle pour afficher le détail
+                    </span>
+                </div>
 
-                <article class="glass-card synth-card">
-                    <h3>Bilan de l'évolution <span>BUT 2 → BUT 3</span></h3>
-                    <ul class="atout-list">
-                        <li>
-                            <span class="atout-icon"><i class="fas fa-check-double"></i></span>
-                            <span><strong>Une montée en gamme sur les projets appliqués :</strong> entre le BUT 2 (stage à 15/20, portfolio à 15,5/20) et le BUT 3 (SAÉ territoriale à 17/20, migration NoSQL à 14,75/20, étude statistique EMS à 15/20), mes résultats confirment ma capacité à livrer des projets concrets.</span>
-                        </li>
-                        <li>
-                            <span class="atout-icon"><i class="fas fa-chart-line"></i></span>
-                            <span><strong>Approfondissement technique en BUT 3 :</strong> la deuxième année de spécialisation EMS introduit des enseignements très théoriques (modélisation statistique avancée, bases NoSQL, compléments mathématiques) qui renforcent mon bagage scientifique tout en constituant mes principaux axes de consolidation.</span>
-                        </li>
-                        <li>
-                            <span class="atout-icon"><i class="fas fa-rocket"></i></span>
-                            <span><strong>Cap sur la suite :</strong> capitaliser sur ces deux années de spécialisation EMS et sur ma capacité à valoriser les données pour accompagner les équipes métiers dans leurs prises de décision.</span>
-                        </li>
-                    </ul>
-                </article>
+                <div class="ems-cloud-layout">
+                    <!-- Espace interactif des ronds reliés qui flottent -->
+                    <div class="cloud-stage" id="emsCloudStage" aria-label="Nuage interactif des compétences EMS">
+                        <svg id="ems-lines-svg" aria-hidden="true"></svg>
+                    </div>
+
+                    <!-- Carte détaillée dynamique -->
+                    <aside class="ems-detail-panel" id="emsDetailPanel" aria-live="polite"></aside>
+                </div>
             </section>
 
         </div>
@@ -1496,11 +1652,11 @@
             }).join('');
         }
 
-        // Animation de la jauge circulaire 13,1 / 20
+        // Animation de la jauge circulaire 13,1 / 20 (rayon 68 => circonférence 427.26)
         requestAnimationFrame(() => {
             const ring = document.getElementById('avgRingCircle');
             if (ring) {
-                const circumference = 2 * Math.PI * 58;
+                const circumference = 2 * Math.PI * 68;
                 const offset = circumference * (1 - 13.1 / 20);
                 ring.style.strokeDashoffset = offset.toFixed(1);
             }
@@ -1509,7 +1665,207 @@
         renderCompetences();
 
         // =========================================================
-        // 2. MODE CLAIR / SOMBRE VIOLACÉ SYNCHRONISÉ
+        // 2. MON PROFIL EMS — NUAGE DE COMPÉTENCES FLOTTANTES RELIÉES
+        // =========================================================
+        (function initEmsSkillCloud() {
+            const stage = document.getElementById('emsCloudStage');
+            const svg = document.getElementById('ems-lines-svg');
+            const detailPanel = document.getElementById('emsDetailPanel');
+
+            const skills = [
+                {
+                    id: 'factoriel',
+                    shortTitle: 'Méthodes factorielles',
+                    title: 'Analyse factorielle & réduction de dimension',
+                    axis: 'Exploration EMS',
+                    grade: '20 / 20',
+                    icon: 'fa-project-diagram',
+                    rx: 0.24, ry: 0.26, radius: 54,
+                    description: 'Synthèse de tableaux de données complexes (ACP, AFC, ACM) pour révéler les structures latentes, identifier les profils types et visualiser les proximités entre individus et variables.',
+                    tools: ['ACP / AFC / ACM', 'R (FactoMineR)', 'Analyse multivariée', 'Interprétation géométrique'],
+                    application: '<strong>En pratique :</strong> structuration de jeux de données multidimensionnels avant segmentation ou modélisation.'
+                },
+                {
+                    id: 'etudes',
+                    shortTitle: 'Études statistiques',
+                    title: 'Conduite d\'études statistiques appliquées',
+                    axis: 'Cœur de métier EMS',
+                    grade: '15 / 20',
+                    icon: 'fa-microscope',
+                    rx: 0.52, ry: 0.44, radius: 60,
+                    description: 'Définition de la problématique métier, préparation et contrôle qualité des données, choix du protocole statistique adapté et interprétation rigoureuse des résultats.',
+                    tools: ['R & Python', 'Tests d\'hypothèses', 'Échantillonnage', 'Synthèse décisionnelle'],
+                    application: '<strong>En pratique :</strong> réponse complète à un besoin terrain en autonomie, de la donnée brute aux recommandations.'
+                },
+                {
+                    id: 'spatial',
+                    shortTitle: 'Analyse géographique',
+                    title: 'Analyse spatiale & données territoriales',
+                    axis: 'Traitement & Territoire',
+                    grade: '19 / 20 · SAÉ 17 / 20',
+                    icon: 'fa-map-marked-alt',
+                    rx: 0.80, ry: 0.25, radius: 54,
+                    description: 'Croisement d\'indicateurs socio-économiques et géographiques pour cartographier les dynamiques d\'un territoire et éclairer les décisions locales.',
+                    tools: ['Cartographie statistique', 'SIG / QGIS', 'Indicateurs territoriaux', 'R / Python'],
+                    application: '<strong>En pratique :</strong> diagnostic territorial et aide à la décision pour répondre aux besoins des acteurs locaux.'
+                },
+                {
+                    id: 'prediction',
+                    shortTitle: 'Prédiction & Mining',
+                    title: 'Modélisation prédictive & data mining',
+                    axis: 'Modélisation EMS',
+                    grade: '14 / 20',
+                    icon: 'fa-chart-line',
+                    rx: 0.22, ry: 0.72, radius: 52,
+                    description: 'Construction et évaluation de modèles explicatifs et prédictifs (régression, classification automatique, fouille de données) pour anticiper les comportements et tendances.',
+                    tools: ['Classification automatique', 'Régression', 'Data mining', 'Validation de modèles'],
+                    application: '<strong>En pratique :</strong> segmentation de profils et estimation de variables cibles sur données réelles.'
+                },
+                {
+                    id: 'dataeng',
+                    shortTitle: 'Automatisation & NoSQL',
+                    title: 'Automatisation & migration NoSQL',
+                    axis: 'Architecture & Flux',
+                    grade: '14,75 / 20',
+                    icon: 'fa-database',
+                    rx: 0.54, ry: 0.78, radius: 50,
+                    description: 'Automatisation des chaînes de préparation de données et migration fiable entre bases relationnelles et environnements NoSQL.',
+                    tools: ['SQL & NoSQL', 'Scripts Python / R', 'ETL & Migration', 'Qualité des données'],
+                    application: '<strong>En pratique :</strong> fiabilisation des flux en amont des analyses statistiques et tableaux de bord.'
+                },
+                {
+                    id: 'valorisation',
+                    shortTitle: 'Restitution & Éthique',
+                    title: 'Communication des données, éthique & anglais',
+                    axis: 'Valorisation Pro',
+                    grade: '17,5 / 20 · 15,17 / 20',
+                    icon: 'fa-comments',
+                    rx: 0.82, ry: 0.68, radius: 53,
+                    description: 'Traduction d\'analyses statistiques complexes en supports clairs, responsables et accessibles en français comme en anglais dans un cadre international.',
+                    tools: ['Data storytelling', 'Éthique & RGPD', 'Anglais professionnel', 'Reporting'],
+                    application: '<strong>En pratique :</strong> vulgarisation des résultats auprès de décideurs non-spécialistes et valorisation en stage (15/20).'
+                }
+            ];
+
+            const connections = [
+                [0, 1], [0, 3], [0, 2],
+                [1, 2], [1, 3], [1, 4], [1, 5],
+                [2, 5], [3, 4], [4, 5]
+            ];
+
+            let selectedIndex = 1;
+            const nodeEls = [];
+            const lineEls = [];
+
+            const nodesState = skills.map((sk, idx) => ({
+                ...sk,
+                idx,
+                x: 0,
+                y: 0,
+                baseX: 0,
+                baseY: 0,
+                phaseX: idx * 1.15,
+                phaseY: idx * 1.65,
+                speedX: 0.011 + (idx % 3) * 0.0025,
+                speedY: 0.013 + ((idx + 1) % 3) * 0.0025,
+                ampX: 11 + (idx % 2) * 5,
+                ampY: 10 + ((idx + 1) % 2) * 5
+            }));
+
+            function layoutNodes() {
+                const rect = stage.getBoundingClientRect();
+                const w = rect.width || 620;
+                const h = rect.height || 410;
+                const scale = w < 520 ? 0.82 : 1;
+
+                nodesState.forEach((n, i) => {
+                    const r = Math.round(n.radius * scale);
+                    n.currentRadius = r;
+                    n.baseX = Math.max(r + 14, Math.min(w - r - 14, n.rx * w));
+                    n.baseY = Math.max(r + 14, Math.min(h - r - 14, n.ry * h));
+                    nodeEls[i].style.width = (r * 2) + 'px';
+                    nodeEls[i].style.height = (r * 2) + 'px';
+                });
+            }
+
+            function renderDetail(index) {
+                selectedIndex = index;
+                const sk = skills[index];
+
+                nodeEls.forEach((el, idx) => {
+                    el.classList.toggle('active', idx === index);
+                });
+
+                lineEls.forEach((line, lIdx) => {
+                    const [a, b] = connections[lIdx];
+                    line.classList.toggle('highlighted', a === index || b === index);
+                });
+
+                detailPanel.innerHTML = `
+                    <div>
+                        <div class="detail-top-meta">
+                            <span class="detail-axis-badge">${sk.axis}</span>
+                            <span class="detail-grade-badge">${sk.grade}</span>
+                        </div>
+                        <h3>${sk.title}</h3>
+                        <p>${sk.description}</p>
+                        <div class="detail-block-label">Outils & méthodes mobilisés</div>
+                        <div class="detail-tags">
+                            ${sk.tools.map(t => `<span class="detail-tag">${t}</span>`).join('')}
+                        </div>
+                    </div>
+                    <div class="detail-application">${sk.application}</div>
+                `;
+            }
+
+            connections.forEach(() => {
+                const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                line.setAttribute('class', 'ems-link-line');
+                svg.appendChild(line);
+                lineEls.push(line);
+            });
+
+            nodesState.forEach((sk, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'ems-node';
+                btn.setAttribute('aria-label', sk.title);
+                btn.innerHTML = `<i class="fas ${sk.icon}"></i><span>${sk.shortTitle}</span>`;
+                btn.addEventListener('click', () => renderDetail(idx));
+                stage.appendChild(btn);
+                nodeEls.push(btn);
+            });
+
+            function animateCloud() {
+                nodesState.forEach((n, idx) => {
+                    n.phaseX += n.speedX;
+                    n.phaseY += n.speedY;
+                    n.x = n.baseX + Math.cos(n.phaseX) * n.ampX;
+                    n.y = n.baseY + Math.sin(n.phaseY) * n.ampY;
+
+                    const r = n.currentRadius || n.radius;
+                    nodeEls[idx].style.transform = `translate(${(n.x - r).toFixed(1)}px, ${(n.y - r).toFixed(1)}px)`;
+                });
+
+                connections.forEach(([a, b], lIdx) => {
+                    const line = lineEls[lIdx];
+                    line.setAttribute('x1', nodesState[a].x.toFixed(1));
+                    line.setAttribute('y1', nodesState[a].y.toFixed(1));
+                    line.setAttribute('x2', nodesState[b].x.toFixed(1));
+                    line.setAttribute('y2', nodesState[b].y.toFixed(1));
+                });
+
+                requestAnimationFrame(animateCloud);
+            }
+
+            window.addEventListener('resize', layoutNodes);
+            layoutNodes();
+            renderDetail(selectedIndex);
+            animateCloud();
+        })();
+
+        // =========================================================
+        // 3. MODE CLAIR / SOMBRE VIOLACÉ SYNCHRONISÉ
         // =========================================================
         let isDarkMode = false;
         const themeSwitch = document.getElementById('themeSwitch');
@@ -1528,7 +1884,7 @@
         themeSwitch.addEventListener('click', () => applyTheme(!isDarkMode));
 
         // =========================================================
-        // 3. PILULE GLISSANTE DU BANDEAU (ACTIVE SUR BILAN)
+        // 4. PILULE GLISSANTE DU BANDEAU (ACTIVE SUR BILAN)
         // =========================================================
         (function () {
             const navLinks = document.getElementById('navLinks');
@@ -1562,7 +1918,7 @@
         })();
 
         // =========================================================
-        // 4. CONSTELLATION DE PARTICULES
+        // 5. CONSTELLATION DE PARTICULES
         // =========================================================
         (function () {
             const canvas = document.getElementById('constellation-canvas');
